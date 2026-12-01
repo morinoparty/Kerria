@@ -3,13 +3,14 @@ title: パーミッション
 description: Kerriaで使用されるパーミッションノードの一覧
 ---
 
-Kerria のパーミッションは、Paper サーバーのコマンド（`/kerria ...`・`/balance`・`/pay` など）にのみ設定されています。
-プロキシ（Velocity）の `/vkerria` コマンドはパーミッションを確認しません。
+Kerria のパーミッションは、主に Paper サーバーのコマンド（`/kerria ...`・`/balance`・`/pay` など）に設定されています。
+プロキシ（Velocity）の `/vkerria` コマンドでは、`/vkerria pay` だけが `kerria.pay` を確認します。
 
 | 実行場所 | コマンド | パーミッション |
 |---------|---------|--------------|
 | Paper | `/kerria ...`・`/balance`・`/bal`・`/pay` | 下記の `kerria.*` ノードで制御 |
-| プロキシ（Velocity） | `/vkerria balance`・`/vkerria pay` | なし（プロキシに接続している全プレイヤーが実行可能） |
+| プロキシ（Velocity） | `/vkerria balance` | なし（プロキシに接続している全プレイヤーが実行可能） |
+| プロキシ（Velocity） | `/vkerria pay` | `kerria.pay`（プロキシ側のパーミッション管理プラグインで付与が必要） |
 
 各コマンドの詳細は[管理者コマンド](/docs/commands)と[プレイヤー向けコマンド](/docs/player/commands)を参照してください。
 
@@ -79,9 +80,16 @@ flowchart LR
 
 ## プロキシ（Velocity）のパーミッション
 
-Velocity 版の Kerria には、パーミッションノードはありません。
-`/vkerria balance` と `/vkerria pay` は、プロキシに接続しているプレイヤーであれば誰でも実行できます（コンソールからは実行できません）。
+Velocity 版の Kerria では、`/vkerria pay` が Paper の `/pay` と同じ `kerria.pay` を確認します。
+`/vkerria balance` はパーミッションを確認せず、プロキシに接続しているプレイヤーであれば誰でも実行できます。
+どちらもコンソールからは実行できません。
 
-:::warning
-プロキシ側で送金を制限したい場合でも、現在は Kerria のパーミッションで制御することはできません。
+| パーミッション | コマンド | 説明 |
+|--------------|---------|------|
+| `kerria.pay` | `/vkerria pay` | プロキシ上で他のプレイヤーへ送金する |
+
+:::warning[プロキシ側での付与が必要]
+Velocity は Paper とは別にパーミッションを管理します。Paper 側の `plugin.yml` の既定値（全員に許可）はプロキシには反映されません。
+Velocity は、パーミッション管理プラグインが導入されていない場合、プレイヤーにパーミッションを付与しません。そのため、`/vkerria pay` を使わせるには、LuckPerms（Velocity 版）などでプロキシ側の `kerria.pay` を付与してください。
+Paper 側で `kerria.pay` を剥奪しても、プロキシ側の `kerria.pay` は自動では剥奪されません。送金を制限する場合は、Paper とプロキシの両方で設定してください。
 :::

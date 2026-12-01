@@ -88,9 +88,11 @@ Velocity 上では、`/vkerria` コマンドが利用できます。
 
 これらはプロキシ上で動作するため、送金相手が別のサーバーにいても送金できます。送金相手がプロキシに接続していれば、受け取りの通知が届きます。
 いずれのコマンドもプレイヤーのみが実行でき、コンソールからは実行できません。
+`/vkerria pay` には `kerria.pay` が必要です。Velocity はパーミッション管理プラグインが無いとプレイヤーにパーミッションを付与しないため、LuckPerms（Velocity 版）などでプロキシ側に付与してください。詳しくは[パーミッション](/docs/permissions#プロキシvelocityのパーミッション)を参照してください。
 
 :::warning[Paper の `/pay` との違い]
-`/vkerria pay` は通貨IDや `--message` を指定できず、現在は取引ログに記録されないため `/kerria log` にも表示されません。詳しくは[管理者コマンド](/docs/commands#プロキシvelocityのコマンド)と[プレイヤー向けコマンド](/docs/player/commands#proxy-pay)を参照してください。
+`/vkerria pay` は通貨IDや `--message` を指定できません。送金は残高の更新と同じトランザクションで取引ログに記録され（処理元プラグイン名は `Kerria-Velocity`、メッセージなし）、`/kerria log` に表示されます。
+ただしプロキシ上では Paper のイベントを発火できないため、`KerriaTransactionEvent` と `KerriaTransactionCompletedEvent` は発火しません。Paper 側のプラグインは `/vkerria pay` による送金を検知できません。詳しくは[管理者コマンド](/docs/commands#プロキシvelocityのコマンド)と[プレイヤー向けコマンド](/docs/player/commands#proxy-pay)を参照してください。
 :::
 
 :::info[/kerria ではなく /vkerria である理由]
