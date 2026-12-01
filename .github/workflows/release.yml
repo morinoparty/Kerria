@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - main
+  # PR ではタイトル・ブランチ・変更ファイルからラベルを付ける（autolabeler のみ）
+  pull_request:
+    types: [opened, reopened, synchronize, edited]
 
 permissions:
   contents: write
@@ -16,5 +19,8 @@ jobs:
       - uses: release-drafter/release-drafter@b1476f6e6eb133afa41ed8589daba6dc69b4d3f5 # v6.1.0
         with:
           publish: false
+          # 下書きリリースの更新は main への push のときだけ行い、autolabeler は PR のときだけ動かす
+          disable-releaser: ${{ github.event_name != 'push' }}
+          disable-autolabeler: ${{ github.event_name != 'pull_request' }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -40,9 +40,9 @@ jobs:
         run: |
           sed -i "s/VersionPlaceholder/${{ env.PLUGIN_VERSION }}/" ./gradle.properties
 
-      # 並列ビルド
+      # 並列ビルド（テストが失敗した JAR はリリースに添付しない）
       - name: Build with Gradle (parallel)
-        run: ./gradlew build -x test --parallel
+        run: ./gradlew build --parallel
 
       # ファイル名を変更
       - name: Rename artifacts
@@ -63,19 +63,19 @@ jobs:
 
       # GitHub Attestations で署名（Paper）
       - name: Attest Paper JAR artifact
-        uses: actions/attest-build-provenance@v2
+        uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2.4.0
         with:
           subject-path: './paper/build/libs/Kerria-paper-${{ env.PLUGIN_VERSION }}.jar'
 
       # GitHub Attestations で署名（Velocity）
       - name: Attest Velocity JAR artifact
-        uses: actions/attest-build-provenance@v2
+        uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2.4.0
         with:
           subject-path: './velocity/build/libs/Kerria-velocity-${{ env.PLUGIN_VERSION }}.jar'
 
       # GitHub Attestations で署名（アドオン - 動的に検出）
       - name: Attest addon JAR artifacts
-        uses: actions/attest-build-provenance@v2
+        uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2.4.0
         with:
           subject-path: './addons/*/build/libs/Kerria-addon-*-${{ env.PLUGIN_VERSION }}.jar'
 
