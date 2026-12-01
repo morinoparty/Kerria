@@ -11,7 +11,6 @@ import party.morino.kerria.api.error.KerriaError
  * アクセスされます。
  */
 interface ConfigManager {
-
     /**
      * 現在の設定を取得します
      *

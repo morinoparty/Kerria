@@ -17,7 +17,6 @@ import party.morino.kerria.api.files.MessageManager
  * /kerria balance [currencyId]
  */
 class BalanceCommand : KoinComponent {
-
     private val api: KerriaAPI by inject()
     private val messages: MessageManager by inject()
 
@@ -26,7 +25,10 @@ class BalanceCommand : KoinComponent {
     @Command("kerria balance [currencyId]")
     @Permission("kerria.balance")
     @Suppress("UnstableApiUsage")
-    fun balance(stack: CommandSourceStack, currencyId: Int?) {
+    fun balance(
+        stack: CommandSourceStack,
+        currencyId: Int?,
+    ) {
         val sender = stack.sender
         if (sender !is Player) {
             sender.sendMessage(messages.get("common.player-only"))
@@ -34,22 +36,25 @@ class BalanceCommand : KoinComponent {
         }
 
         // プレイヤーのアカウントを取得
-        val account = api.getAccountManager().getAccount(sender.uniqueId).getOrNull() ?: run {
-            sender.sendMessage(messages.get("common.account-not-found"))
-            return
-        }
+        val account =
+            api.getAccountManager().getAccount(sender.uniqueId).getOrNull() ?: run {
+                sender.sendMessage(messages.get("common.account-not-found"))
+                return
+            }
 
         // 通貨を取得（省略時はデフォルト通貨）
-        val currency = api.getCurrencyManager().getCurrencyOrDefault(currencyId).getOrNull() ?: run {
-            sender.sendMessage(messages.get("common.currency-not-found"))
-            return
-        }
+        val currency =
+            api.getCurrencyManager().getCurrencyOrDefault(currencyId).getOrNull() ?: run {
+                sender.sendMessage(messages.get("common.currency-not-found"))
+                return
+            }
 
         // 残高を取得
-        val balance = api.getAccountManager().getBalance(account.accountId, currency.id).getOrNull() ?: run {
-            sender.sendMessage(messages.get("balance.fetch-failed"))
-            return
-        }
+        val balance =
+            api.getAccountManager().getBalance(account.accountId, currency.id).getOrNull() ?: run {
+                sender.sendMessage(messages.get("balance.fetch-failed"))
+                return
+            }
 
         // フォーマットして表示
         val formatted = currency.format(balance)

@@ -1,5 +1,619 @@
-<?xml version="1.0" ?>
+<?xml version='1.0' encoding='UTF-8'?>
 <SmellBaseline>
-    <ManuallySuppressedIssues/>
-    <CurrentIssues/>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>AlsoCouldBeApply:KerriaVelocity.kt:KerriaVelocity$also</ID>
+    <ID>BracesOnWhenStatements:CurrencyCommand.kt:CurrencyCommand$when</ID>
+    <ID>BracesOnWhenStatements:DatabaseInitializer.kt:DatabaseInitializer$when</ID>
+    <ID>BracesOnWhenStatements:VKerriaCommand.kt:VKerriaCommand$when</ID>
+    <ID>CascadingCallWrapping:AccountManagerImpl.kt:AccountManagerImpl$AmountScale .normalizePositive(BigDecimal.valueOf(config.economy.initialBalance)) .getOrNull() ?: return</ID>
+    <ID>CascadingCallWrapping:AccountManagerImpl.kt:AccountManagerImpl$left()</ID>
+    <ID>CascadingCallWrapping:AccountRepository.kt:AccountRepository$AccountBalanceTable .selectAll() .where { (AccountBalanceTable.accountId eq accountId) and (AccountBalanceTable.currencyId eq currencyId) }.map { it[AccountBalanceTable.balance] } .firstOrNull() ?: BigDecimal.ZERO</ID>
+    <ID>CascadingCallWrapping:AccountRepository.kt:AccountRepository$map { it[AccountBalanceTable.balance] }</ID>
+    <ID>CascadingCallWrapping:BankRepository.kt:BankRepository$AccountTable .selectAll() .where { (AccountTable.name eq name) and (AccountTable.accountType eq AccountType.BANK.name) } .firstOrNull() ?: return null</ID>
+    <ID>CascadingCallWrapping:BankRepository.kt:BankRepository$any()</ID>
+    <ID>CascadingCallWrapping:BankRepository.kt:BankRepository$map { it[BankMemberTable.memberUniqueId] }</ID>
+    <ID>CascadingCallWrapping:CurrencyManagerImpl.kt:CurrencyManagerImpl$left()</ID>
+    <ID>CascadingCallWrapping:CurrencyManagerImpl.kt:CurrencyManagerImpl$right()</ID>
+    <ID>CascadingCallWrapping:DatabaseInitializer.kt:DatabaseInitializer$toSet()</ID>
+    <ID>CascadingCallWrapping:EconomyManagerImpl.kt:EconomyManagerImpl$onLeft { throw it }</ID>
+    <ID>CascadingCallWrapping:ExchangeRateManagerImpl.kt:ExchangeRateManagerImpl$onLeft { throw it }</ID>
+    <ID>CascadingCallWrapping:ExchangeRateRepository.kt:ExchangeRateRepository$map { it[ExchangeRateTable.rate] }</ID>
+    <ID>CascadingCallWrapping:KerriaPlaceholders.kt:KerriaPlaceholders$audiencePlaceholder("balance_raw") { audience, queue, _ -> text(resolveBalance(source, audience, queue, BalancePlaceholderFormatter::raw)) }</ID>
+    <ID>CascadingCallWrapping:KerriaVelocity.kt:KerriaVelocity$version</ID>
+    <ID>CascadingCallWrapping:PayCommand.kt:PayCommand$fold( ifLeft = { error -> sender.sendMessage(messages.get("pay.failed", "error" to (error.message ?: ""))) }, ifRight = { val formatted = currency.format(bigAmount) // 送金者への通知（メッセージがあれば同じ行に添える） sender.sendMessage( withTransactionMessage( "pay.success", storedMessage, "player" to (toAccount.name ?: player), "amount" to formatted, ), ) // 送金先がオンラインなら受取通知を送信 toAccount.playerUniqueId?.let { Bukkit.getPlayer(it) }?.sendMessage( withTransactionMessage("pay.received", storedMessage, "player" to sender.name, "amount" to formatted), ) }, )</ID>
+    <ID>CascadingCallWrapping:TransactionLogRepository.kt:TransactionLogRepository$orderBy(TransactionLogTable.timestamp, SortOrder.DESC)</ID>
+    <ID>CascadingCallWrapping:TransactionMessageFormatter.kt:TransactionMessageFormatter$build()</ID>
+    <ID>CascadingCallWrapping:VaultEconomy.kt:VaultEconomy$fold( ifLeft = { error -> val balance = getBalanceByUuid(uuid) EconomyResponse(amount, balance, EconomyResponse.ResponseType.FAILURE, error.message) }, ifRight = { newBalance -> EconomyResponse( appliedAmount(amount), scaled(newBalance), EconomyResponse.ResponseType.SUCCESS, null, ) }, )</ID>
+    <ID>ClassOrdering:AmountScale.kt:AmountScale$// 上限以上の金額を拒否するときの理由 private val TOO_LARGE_REASON: String = "Amount must be less than ${UPPER_BOUND_EXCLUSIVE.toPlainString()}"</ID>
+    <ID>ClassOrdering:AmountScale.kt:AmountScale$// 最小の正の金額（小数点以下 SCALE 桁の 1） private val MIN_POSITIVE_TEXT: String = BigDecimal.ONE.movePointLeft(SCALE).toPlainString()</ID>
+    <ID>ClassOrdering:DatabaseInitializer.kt:DatabaseInitializer$fun connect: ConnectResult</ID>
+    <ID>ClassOrdering:DatabaseInitializer.kt:DatabaseInitializer$fun createTables: List&lt;String></ID>
+    <ID>ClassOrdering:KerriaBootstrap.kt:KerriaBootstrap$Companion</ID>
+    <ID>ComplexInterface:BankManager.kt:BankManager</ID>
+    <ID>CyclomaticComplexMethod:PayCommand.kt:PayCommand$@Command("pay &lt;player> &lt;amount> [currencyId]") @Command("kerria pay &lt;player> &lt;amount> [currencyId]") @Permission("kerria.pay") @Suppress("UnstableApiUsage") fun pay</ID>
+    <ID>DataClassContainsFunctions:Currency.kt:Currency$fun format: String</ID>
+    <ID>DataClassContainsFunctions:Currency.kt:Currency$fun round: BigDecimal</ID>
+    <ID>DestructuringDeclarationWithTooManyEntries:HoconConfigLoader.kt:HoconConfigLoader$val (indent, key, separator, trailing) = match.destructured</ID>
+    <ID>DocumentationOverPrivateFunction:AccountManagerImpl.kt:AccountManagerImpl$private fun grantInitialBalance</ID>
+    <ID>DocumentationOverPrivateFunction:AccountManagerImpl.kt:AccountManagerImpl$private fun syncPlayerName: Account</ID>
+    <ID>DocumentationOverPrivateFunction:AccountRepository.kt:AccountRepository$private fun ResultRow.toAccount: Account</ID>
+    <ID>DocumentationOverPrivateFunction:AccountRepository.kt:AccountRepository$private fun playerNameMatches: Op&lt;Boolean></ID>
+    <ID>DocumentationOverPrivateFunction:AdminEconomyCommand.kt:AdminEconomyCommand$@Suppress("LongParameterList") private fun applyTo: Boolean</ID>
+    <ID>DocumentationOverPrivateFunction:AdminEconomyCommand.kt:AdminEconomyCommand$@Suppress("UnstableApiUsage") private fun execute</ID>
+    <ID>DocumentationOverPrivateFunction:AdminEconomyCommand.kt:AdminEconomyCommand$private fun notifyReceiver</ID>
+    <ID>DocumentationOverPrivateFunction:BalancePlaceholderFormatter.kt:BalancePlaceholderFormatter$private fun truncate: BigDecimal</ID>
+    <ID>DocumentationOverPrivateFunction:BankManagerImpl.kt:BankManagerImpl$private inline fun &lt;T> dbCatching: Either&lt;KerriaError, T></ID>
+    <ID>DocumentationOverPrivateFunction:BankRepository.kt:BankRepository$private fun ResultRow.toBank: Bank</ID>
+    <ID>DocumentationOverPrivateFunction:CurrencyCommand.kt:CurrencyCommand$private fun invalidDecimalsMessage</ID>
+    <ID>DocumentationOverPrivateFunction:CurrencyFormatter.kt:CurrencyFormatter$private fun groupIntegerPart: String</ID>
+    <ID>DocumentationOverPrivateFunction:CurrencyManagerImpl.kt:CurrencyManagerImpl$private fun updateCurrencyInDb: Either&lt;KerriaError, Currency></ID>
+    <ID>DocumentationOverPrivateFunction:CurrencyManagerImpl.kt:CurrencyManagerImpl$private fun validateFractionalDigits: KerriaError?</ID>
+    <ID>DocumentationOverPrivateFunction:CurrencyRepository.kt:CurrencyRepository$private fun ResultRow.toCurrency: Currency</ID>
+    <ID>DocumentationOverPrivateFunction:EconomyManagerImpl.kt:EconomyManagerImpl$private fun fireCompleted</ID>
+    <ID>DocumentationOverPrivateFunction:ExchangeRateManagerImpl.kt:ExchangeRateManagerImpl$private fun fireCompleted</ID>
+    <ID>DocumentationOverPrivateFunction:HoconConfigLoader.kt:HoconConfigLoader$private fun appendValue: String</ID>
+    <ID>DocumentationOverPrivateFunction:HoconConfigLoader.kt:HoconConfigLoader$private fun defaultConfig: Config</ID>
+    <ID>DocumentationOverPrivateFunction:HoconConfigLoader.kt:HoconConfigLoader$private fun flatten: Map&lt;String, String></ID>
+    <ID>DocumentationOverPrivateFunction:HoconConfigLoader.kt:HoconConfigLoader$private fun isExpected: Boolean</ID>
+    <ID>DocumentationOverPrivateFunction:HoconConfigLoader.kt:HoconConfigLoader$private fun parseText: Config</ID>
+    <ID>DocumentationOverPrivateFunction:HoconConfigLoader.kt:HoconConfigLoader$private fun renderOptions: ConfigRenderOptions</ID>
+    <ID>DocumentationOverPrivateFunction:HoconConfigLoader.kt:HoconConfigLoader$private fun replaceValue: String?</ID>
+    <ID>DocumentationOverPrivateFunction:HoconConfigLoader.kt:HoconConfigLoader$private fun strictParseOptions: ConfigParseOptions</ID>
+    <ID>DocumentationOverPrivateFunction:HoconConfigLoader.kt:HoconConfigLoader$private fun writeDefault</ID>
+    <ID>DocumentationOverPrivateFunction:Kerria.kt:Kerria$@Suppress("UnstableApiUsage") private fun createCommandManager: PaperCommandManager&lt;CommandSourceStack></ID>
+    <ID>DocumentationOverPrivateFunction:Kerria.kt:Kerria$@Suppress("UnstableApiUsage") private fun registerPlayerTargetParser</ID>
+    <ID>DocumentationOverPrivateFunction:Kerria.kt:Kerria$private fun registerCommands</ID>
+    <ID>DocumentationOverPrivateFunction:Kerria.kt:Kerria$private fun registerPlaceholders</ID>
+    <ID>DocumentationOverPrivateFunction:Kerria.kt:Kerria$private fun registerVaultEconomy</ID>
+    <ID>DocumentationOverPrivateFunction:Kerria.kt:Kerria$private fun setupKoin</ID>
+    <ID>DocumentationOverPrivateFunction:KerriaPlaceholders.kt:KerriaPlaceholders$private fun playerUniqueId: UUID?</ID>
+    <ID>DocumentationOverPrivateFunction:KerriaPlaceholders.kt:KerriaPlaceholders$private fun resolveBalance: String</ID>
+    <ID>DocumentationOverPrivateFunction:KerriaPlaceholders.kt:KerriaPlaceholders$private fun resolveCurrency: Currency?</ID>
+    <ID>DocumentationOverPrivateFunction:KerriaPlaceholders.kt:KerriaPlaceholders$private fun text: Tag</ID>
+    <ID>DocumentationOverPrivateFunction:KerriaVelocity.kt:KerriaVelocity$private fun closeDataSource</ID>
+    <ID>DocumentationOverPrivateFunction:KerriaVelocity.kt:KerriaVelocity$private fun registerPlaceholders</ID>
+    <ID>DocumentationOverPrivateFunction:LogCommand.kt:LogCommand$private fun showLogs</ID>
+    <ID>DocumentationOverPrivateFunction:MessageManagerImpl.kt:MessageManagerImpl$private fun load: Either&lt;KerriaError, Unit></ID>
+    <ID>DocumentationOverPrivateFunction:MessageManagerImpl.kt:MessageManagerImpl$private fun loadProperties: Properties</ID>
+    <ID>DocumentationOverPrivateFunction:MessageManagerImpl.kt:MessageManagerImpl$private fun resolveDefaultLocale: Locale</ID>
+    <ID>DocumentationOverPrivateFunction:PayCommand.kt:PayCommand$private fun withTransactionMessage: Component</ID>
+    <ID>DocumentationOverPrivateFunction:ShopTradeListener.kt:ShopTradeListener$private fun itemName: String</ID>
+    <ID>DocumentationOverPrivateFunction:ShopTradeListener.kt:ShopTradeListener$private fun tradeType: ShopTradeType</ID>
+    <ID>DocumentationOverPrivateFunction:TargetAccountResolver.kt:TargetAccountResolver$private fun selectPlayers: List&lt;Player></ID>
+    <ID>DocumentationOverPrivateFunction:TransactionLogRepository.kt:TransactionLogRepository$private fun ResultRow.toTransactionLog: TransactionLog</ID>
+    <ID>DocumentationOverPrivateFunction:VKerriaCommand.kt:VKerriaCommand$private fun format: String</ID>
+    <ID>DocumentationOverPrivateFunction:VKerriaCommand.kt:VKerriaCommand$private fun resolveTarget: PayTarget?</ID>
+    <ID>DocumentationOverPrivateFunction:VaultEconomy.kt:VaultEconomy$private fun appliedAmount: Double</ID>
+    <ID>DocumentationOverPrivateFunction:VaultEconomy.kt:VaultEconomy$private fun contextMessage: String?</ID>
+    <ID>DocumentationOverPrivateFunction:VaultEconomy.kt:VaultEconomy$private fun createBankByUuid: EconomyResponse</ID>
+    <ID>DocumentationOverPrivateFunction:VaultEconomy.kt:VaultEconomy$private fun depositByUuid: EconomyResponse</ID>
+    <ID>DocumentationOverPrivateFunction:VaultEconomy.kt:VaultEconomy$private fun ensureAccount: Boolean</ID>
+    <ID>DocumentationOverPrivateFunction:VaultEconomy.kt:VaultEconomy$private fun failure: EconomyResponse</ID>
+    <ID>DocumentationOverPrivateFunction:VaultEconomy.kt:VaultEconomy$private fun getBalanceByUuid: Double</ID>
+    <ID>DocumentationOverPrivateFunction:VaultEconomy.kt:VaultEconomy$private fun hasByUuid: Boolean</ID>
+    <ID>DocumentationOverPrivateFunction:VaultEconomy.kt:VaultEconomy$private fun isBankMemberByUuid: EconomyResponse</ID>
+    <ID>DocumentationOverPrivateFunction:VaultEconomy.kt:VaultEconomy$private fun isBankOwnerByUuid: EconomyResponse</ID>
+    <ID>DocumentationOverPrivateFunction:VaultEconomy.kt:VaultEconomy$private fun rawBalanceByUuid: BigDecimal?</ID>
+    <ID>DocumentationOverPrivateFunction:VaultEconomy.kt:VaultEconomy$private fun scaled: Double</ID>
+    <ID>DocumentationOverPrivateFunction:VaultEconomy.kt:VaultEconomy$private fun success: EconomyResponse</ID>
+    <ID>DocumentationOverPrivateFunction:VaultEconomy.kt:VaultEconomy$private fun withdrawByUuid: EconomyResponse</ID>
+    <ID>DocumentationOverPrivateProperty:VaultEconomy.kt:VaultEconomy$/** デフォルト通貨IDを取得するヘルパー */ private val defaultCurrencyId: Int get() = configManager.getConfig().economy.defaultCurrencyId</ID>
+    <ID>EndOfSentenceFormat:Account.kt:Account$* アカウント情報を表現する不変スナップショット * * プレイヤーアカウントとサービスアカウントの両方を表現する。 * プレイヤーアカウントの場合は playerUniqueId が設定される。 * * </ID>
+    <ID>EndOfSentenceFormat:AccountBalanceTable.kt:AccountBalanceTable$* アカウント残高テーブルの定義 * * 通貨ごとの残高を管理する中間テーブル。 * (accountId, currencyId) の組み合わせで一意。</ID>
+    <ID>EndOfSentenceFormat:AccountCreateListener.kt:AccountCreateListener$* プレイヤーの参加時に Kerria のアカウントを作成するリスナー * * これまでアカウントは Vault 経由の操作でしか作成されず、Vault を使うプラグインが無い環境では * 参加したプレイヤーが /pay や /kerria give の対象にならなかった。参加時に作成しておくことで、 * 一度でも参加したプレイヤーは常にコマンドの対象にできる。</ID>
+    <ID>EndOfSentenceFormat:AccountCreateListener.kt:AccountCreateListener$* ログイン前（非同期スレッド）にアカウントを作成する * * DB へのアクセスを伴うため、メインスレッドをブロックしない AsyncPlayerPreLoginEvent で行う。 * ログインが拒否された場合は作成しないよう、他プラグインの判定後（MONITOR）に処理する。</ID>
+    <ID>EndOfSentenceFormat:AccountManager.kt:AccountManager$* アカウントIDと通貨IDから残高を取得します * * @param accountId アカウントのUUID * @param currencyId 通貨のID * @return 残高の取得結果</ID>
+    <ID>EndOfSentenceFormat:AccountManager.kt:AccountManager$* アカウント管理機能を提供するインターフェース * * プレイヤーおよびサービスのアカウント情報を管理し、 * 残高の取得機能を提供します。 * すべての操作は[Either]を返し、エラーハンドリングを型安全に行います。</ID>
+    <ID>EndOfSentenceFormat:AccountManager.kt:AccountManager$* サービス名からサービスアカウントを取得し、存在しない場合は作成します * * プラグインやシステムが通貨の発行・回収を行う際に使用するアカウントです。 * * @param serviceName サービス名（例: "shop_plugin", "lottery"） * 同名のアカウントが別の種別（プレイヤー、銀行、別種別のサービス）で既に存在する場合は、 * そのアカウントを返さずにエラーになります。 * * @param accountType アカウント種別（SERVER, PLUGIN, SYSTEMのいずれか） * @return サービスアカウントの取得または作成結果</ID>
+    <ID>EndOfSentenceFormat:AccountManager.kt:AccountManager$* プレイヤーのUUIDからアカウントを取得し、存在しない場合は作成します * * @param playerUniqueId プレイヤーのUUID * @param playerName プレイヤー名（新規作成時に使用） * @return アカウントの取得または作成結果</ID>
+    <ID>EndOfSentenceFormat:AccountManager.kt:AccountManager$* プレイヤーのUUIDからアカウントを取得します * * @param playerUniqueId プレイヤーのUUID * @return アカウントの取得結果。成功時は[Account]、失敗時は[KerriaError]を返します</ID>
+    <ID>EndOfSentenceFormat:AccountManager.kt:AccountManager$* プレイヤー名からアカウントを取得します（大文字小文字を区別しません） * * Bukkit のプロファイルキャッシュに依存せずに解決するため、 * サーバーにキャッシュされていないオフラインプレイヤーでも取得できます。 * * @param playerName プレイヤー名 * @return アカウントの取得結果。成功時は[Account]、失敗時は[KerriaError]を返します</ID>
+    <ID>EndOfSentenceFormat:AccountManager.kt:AccountManager$* 指定通貨の残高ランキングを取得します * * @param currencyId 通貨のID * @param limit 取得する最大件数 * @param offset 取得開始位置 * @return アカウントと残高のペアのリスト（残高降順）</ID>
+    <ID>EndOfSentenceFormat:AccountManagerImpl.kt:AccountManagerImpl$* アカウント管理機能の実装クラス * * Repository を通じてDB操作を行い、API 層の data class を返す。 * 全ての操作でDB例外をKerriaErrorに変換して返す。</ID>
+    <ID>EndOfSentenceFormat:AccountManagerImpl.kt:AccountManagerImpl$* 既存の PLAYER アカウントに現在のプレイヤー名を割り当てる * * 名前が変わっていなくても、他の PLAYER 行に同じ名前が残っていれば外すため毎回割り当てる。 * トランザクション内から呼び出すこと。 * * @return 名前を更新したアカウント</ID>
+    <ID>EndOfSentenceFormat:AccountManagerImpl.kt:AccountManagerImpl$* 設定された初期残高をデフォルト通貨で付与する * * デフォルト通貨が DB に存在しない場合は外部キー違反でログインごと失敗させないよう、 * 警告を出して付与をスキップする。トランザクション内から呼び出すこと。</ID>
+    <ID>EndOfSentenceFormat:AccountRepository.kt:AccountRepository$* PLAYER アカウントに現在のプレイヤー名を割り当てる * * 名前変更後に古い名前が残ると、同じ名前を取得した別プレイヤーと名前検索で衝突する。 * そのため、同じ名前（大文字小文字を区別しない）を持つ PLAYER 行の名前を NULL にしてから、 * 対象アカウントに名前を設定する。トランザクション内から呼び出すこと。 * * @param accountId 名前を設定する PLAYER アカウントのID * @param playerName 現在のプレイヤー名</ID>
+    <ID>EndOfSentenceFormat:AccountRepository.kt:AccountRepository$* PLAYER 行のうち名前が一致するもの（大文字小文字を区別しない）を表す条件</ID>
+    <ID>EndOfSentenceFormat:AccountRepository.kt:AccountRepository$* ResultRow を Account data class に変換する</ID>
+    <ID>EndOfSentenceFormat:AccountRepository.kt:AccountRepository$* アカウントIDからアカウントを検索する</ID>
+    <ID>EndOfSentenceFormat:AccountRepository.kt:AccountRepository$* アカウントのDB操作を集約するリポジトリ</ID>
+    <ID>EndOfSentenceFormat:AccountRepository.kt:AccountRepository$* アカウント名と種別からアカウントを検索する * * name には一意制約がないため、同名・同種別の行が複数ある場合は最も古い行（UUID v7 の昇順）を返す。</ID>
+    <ID>EndOfSentenceFormat:AccountRepository.kt:AccountRepository$* アカウント名に一致するアカウントを種別を問わず検索する * * 同名で別種別のアカウントがあるかの確認に使う。最も古い行（UUID v7 の昇順）を返す。</ID>
+    <ID>EndOfSentenceFormat:AccountRepository.kt:AccountRepository$* プレイヤーUUIDからアカウントを検索する</ID>
+    <ID>EndOfSentenceFormat:AccountRepository.kt:AccountRepository$* プレイヤー名からPLAYERアカウントを検索する（大文字小文字を区別しない） * * Bukkit のプロファイルキャッシュに依存せず、Kerria が保持するアカウント名から * オフラインプレイヤーを解決するために使用する。 * 同じ名前の PLAYER 行が複数ある場合はどれが目的のプレイヤーか判断できないため、 * 誤送金を防ぐために null（見つからない）を返す。</ID>
+    <ID>EndOfSentenceFormat:AccountRepository.kt:AccountRepository$* 指定アカウント・通貨の残高を取得する（未登録なら0）</ID>
+    <ID>EndOfSentenceFormat:AccountRepository.kt:AccountRepository$* 指定通貨の残高ランキングを取得する（残高降順）</ID>
+    <ID>EndOfSentenceFormat:AccountRepository.kt:AccountRepository$* 新しいサービスアカウントを作成する</ID>
+    <ID>EndOfSentenceFormat:AccountRepository.kt:AccountRepository$* 新しいプレイヤーアカウントを作成する</ID>
+    <ID>EndOfSentenceFormat:AccountRepository.kt:AccountRepository$* 残高をアトミックに加算する（balance = balance + delta） * * @return 更新された行数（0の場合は行が存在しない）</ID>
+    <ID>EndOfSentenceFormat:AccountRepository.kt:AccountRepository$* 残高をアトミックに減算する（残高チェック付き） * * balance >= amount の場合のみ balance = balance - amount を実行する。 * @return 更新された行数（0の場合は残高不足または行が存在しない）</ID>
+    <ID>EndOfSentenceFormat:AccountRepository.kt:AccountRepository$* 残高を直接設定する * * @return 更新された行数</ID>
+    <ID>EndOfSentenceFormat:AccountRepository.kt:AccountRepository$* 残高行が存在しなければ初期値0で作成する（既にあれば何もしない）</ID>
+    <ID>EndOfSentenceFormat:AccountTable.kt:AccountTable$* アカウントテーブルの定義 * * プレイヤーアカウントとサービスアカウントの両方を格納するテーブル。 * 残高は AccountBalanceTable で通貨ごとに管理する。</ID>
+    <ID>EndOfSentenceFormat:AccountType.kt:AccountType$* アカウントの種類を表す列挙型 * * アカウントの用途に応じて種類を区別する。</ID>
+    <ID>EndOfSentenceFormat:AccountType.kt:AccountType.BANK$ 共有の銀行アカウント（ギルド・町の金庫など。Vault の Bank API に対応） </ID>
+    <ID>EndOfSentenceFormat:AccountType.kt:AccountType.PLAYER$ Minecraftプレイヤーのアカウント </ID>
+    <ID>EndOfSentenceFormat:AccountType.kt:AccountType.PLUGIN$ 外部プラグインが使用するアカウント </ID>
+    <ID>EndOfSentenceFormat:AccountType.kt:AccountType.SERVER$ サーバー全体を代表するアカウント </ID>
+    <ID>EndOfSentenceFormat:AccountType.kt:AccountType.SYSTEM$ システム内部で使用するアカウント（税金・手数料など） </ID>
+    <ID>EndOfSentenceFormat:AdminBalanceOperation.kt:AdminBalanceOperation$* 1つのアカウントに対して操作を実行する * * @param economy 経済操作のマネージャー * @param accountId 対象アカウントのUUID * @param currencyId 通貨のID * @param amount 操作する金額 * @param message 取引ログに記録するメッセージ * @return 操作後の残高、もしくはエラー</ID>
+    <ID>EndOfSentenceFormat:AdminBalanceOperation.kt:AdminBalanceOperation$* 管理者用残高操作（set / give / take）の種類 * * 操作ごとの違い（経済操作・メッセージキー・既定のログメッセージ）だけをまとめた Strategy。 * 対象の解決やメッセージ送信といった共通の流れは [AdminEconomyCommand] が担う。 * * </ID>
+    <ID>EndOfSentenceFormat:AdminBalanceOperation.kt:AdminBalanceOperation.GIVE$ 指定額を入金する </ID>
+    <ID>EndOfSentenceFormat:AdminBalanceOperation.kt:AdminBalanceOperation.SET$ 残高を指定額に設定する </ID>
+    <ID>EndOfSentenceFormat:AdminBalanceOperation.kt:AdminBalanceOperation.TAKE$ 指定額を出金する </ID>
+    <ID>EndOfSentenceFormat:AdminEconomyCommand.kt:AdminEconomyCommand$* 1つのアカウントに操作を実行し、結果を通知する * * 複数対象の一括処理中（bulk）は、個別の成功通知を送らない。 * 成功した場合は true を返す。</ID>
+    <ID>EndOfSentenceFormat:AdminEconomyCommand.kt:AdminEconomyCommand$* give の受取人がオンラインであれば、受け取った金額とメッセージを通知する</ID>
+    <ID>EndOfSentenceFormat:AdminEconomyCommand.kt:AdminEconomyCommand$* 管理者用残高操作の共通処理 * * 対象を解決し、各アカウントに操作を実行して結果を送信者へ通知する。 * セレクタ（`@s` / `@p` など）は `/execute as ...` で変更された実行者を基準に解決する。</ID>
+    <ID>EndOfSentenceFormat:AdminEconomyCommand.kt:AdminEconomyCommand$* 管理者用残高操作コマンド * * /kerria set &lt;player|selector> &lt;amount> [currencyId] [--message &lt;text>] * /kerria give &lt;player|selector> &lt;amount> [currencyId] [--message &lt;text>] * /kerria take &lt;player|selector> &lt;amount> [currencyId] [--message &lt;text>] * * 対象にはプレイヤー名（オフライン可）または `@a` などのセレクタを指定できる。 * `--message` は取引ログに記録される。give のみ MiniMessage 形式に対応し、受取人にも通知される。</ID>
+    <ID>EndOfSentenceFormat:AmountScale.kt:AmountScale$ 扱える金額の絶対値の上限（この値ちょうども含めて拒否する） </ID>
+    <ID>EndOfSentenceFormat:AmountScale.kt:AmountScale$ 通貨の小数桁数として設定できる最大値（金額カラムの小数点以下の桁数と同じ） </ID>
+    <ID>EndOfSentenceFormat:AmountScale.kt:AmountScale$ 金額カラムの全体の桁数 </ID>
+    <ID>EndOfSentenceFormat:AmountScale.kt:AmountScale$ 金額カラムの小数点以下の桁数 </ID>
+    <ID>EndOfSentenceFormat:AmountScale.kt:AmountScale$* 0 以上の金額として切り捨て・検証する（残高設定用） * * @param amount 元の金額 * @return 切り捨て後の金額。負の場合や上限以上の場合は [KerriaError.InvalidAmount]</ID>
+    <ID>EndOfSentenceFormat:AmountScale.kt:AmountScale$* 正の金額として切り捨て・検証する（入金・出金・送金・変換用） * * @param amount 元の金額 * @return 切り捨て後の金額。0 以下になる場合や上限以上の場合は [KerriaError.InvalidAmount]</ID>
+    <ID>EndOfSentenceFormat:AmountScale.kt:AmountScale$* 通貨の小数桁数として有効な値か判定する * * @param digits 小数桁数 * @return 0 以上 [MAX_FRACTIONAL_DIGITS] 以下なら true</ID>
+    <ID>EndOfSentenceFormat:AmountScale.kt:AmountScale$* 通貨の小数桁数を、金額の切り捨てに使える範囲（0〜[SCALE]）に収める * * 既存データに範囲外の小数桁数が残っている場合でも安全に扱うために使う。 * * @param digits 通貨の小数桁数 * @return 0〜[SCALE] に収めた桁数</ID>
+    <ID>EndOfSentenceFormat:AmountScale.kt:AmountScale$* 金額の桁数に関する共通ルール * * 残高・取引ログの金額カラムは `decimal(PRECISION, SCALE)` で定義されている。 * DB へ書き込む前に金額をこの桁数へ切り捨てておくことで、残高の変化・取引ログ・イベントの * 金額が常に一致するようにする（DB 側の丸めで「出金したのに残高が減らない」状態を防ぐ）。 * * 通貨の小数桁数（fractionalDigits）は表示用の設定であり、金額の丸めには使わない。</ID>
+    <ID>EndOfSentenceFormat:AmountScale.kt:AmountScale$* 金額の絶対値が DB に保存できる範囲内か判定する * * @param amount 判定する金額 * @return 範囲内なら true</ID>
+    <ID>EndOfSentenceFormat:AmountScale.kt:AmountScale$* 金額を DB の小数桁数に切り捨てる * * @param amount 元の金額 * @return 小数点以下 [SCALE] 桁に切り捨てた金額</ID>
+    <ID>EndOfSentenceFormat:BalanceCommand.kt:BalanceCommand$* 残高確認コマンド * * /balance [currencyId] * /bal [currencyId] * /kerria balance [currencyId]</ID>
+    <ID>EndOfSentenceFormat:BalancePlaceholderFormatter.kt:BalancePlaceholderFormatter$ 桁数として指定できる最大値（通貨の桁数より大きい値は意味が無いが、異常値は弾く） </ID>
+    <ID>EndOfSentenceFormat:BalancePlaceholderFormatter.kt:BalancePlaceholderFormatter$* プレースホルダーの引数から桁数を読み取る * * @param value 引数の文字列 * @return 0 以上 [MAX_DIGITS] 以下の整数であればその値、それ以外は null</ID>
+    <ID>EndOfSentenceFormat:BalancePlaceholderFormatter.kt:BalancePlaceholderFormatter$* 指定した桁数で切り捨てる * * 実際の所持金より多く見えないよう、四捨五入ではなく切り捨てにする。</ID>
+    <ID>EndOfSentenceFormat:BalancePlaceholderFormatter.kt:BalancePlaceholderFormatter$* 残高を数値のみの文字列にする * * @param currency 通貨 * @param balance 残高 * @param digits 表示する小数点以下の桁数。null なら通貨の桁数 * @return 数値のみの文字列（例: `1234.56`）</ID>
+    <ID>EndOfSentenceFormat:BalancePlaceholderFormatter.kt:BalancePlaceholderFormatter$* 残高を通貨フォーマット付きで表示する文字列にする * * @param currency 通貨 * @param balance 残高 * @param digits 表示する小数点以下の桁数。null なら通貨の桁数 * @return 通貨フォーマットを適用した文字列（例: `1,234.56 円`）</ID>
+    <ID>EndOfSentenceFormat:BalancePlaceholderFormatter.kt:BalancePlaceholderFormatter$* 残高プレースホルダーの表示文字列を組み立てる純粋関数群</ID>
+    <ID>EndOfSentenceFormat:Bank.kt:Bank$* 共有の銀行アカウントを表す不変データクラス * * 銀行は [AccountType.BANK] のアカウントとして表現され、残高は通常のアカウントと同じ * 残高テーブルで管理される。所有者・メンバーは別途メンバーシップとして保持される。 * * </ID>
+    <ID>EndOfSentenceFormat:BankManager.kt:BankManager$* すべての銀行を取得する * * @return 銀行のリスト、もしくはエラー</ID>
+    <ID>EndOfSentenceFormat:BankManager.kt:BankManager$* 共有の銀行アカウントを管理するインターフェース * * ギルドや町の金庫のような、複数プレイヤーで共有する残高を扱う。 * Vault の Bank API のバックエンドとして利用される。 * すべての操作は [Either] を返し、型安全にエラーを扱う。</ID>
+    <ID>EndOfSentenceFormat:BankManager.kt:BankManager$* 指定プレイヤーが銀行のメンバー（所有者を含む）かどうかを返す * * @param name 銀行名 * @param uuid プレイヤーのUUID * @return メンバーなら true、もしくはエラー</ID>
+    <ID>EndOfSentenceFormat:BankManager.kt:BankManager$* 指定プレイヤーが銀行の所有者かどうかを返す * * @param name 銀行名 * @param uuid プレイヤーのUUID * @return 所有者なら true、もしくはエラー</ID>
+    <ID>EndOfSentenceFormat:BankManager.kt:BankManager$* 銀行からメンバーを削除する（所有者は削除できない） * * @param name 銀行名 * @param uuid プレイヤーのUUID * @return 成功時はUnit、失敗時はエラー</ID>
+    <ID>EndOfSentenceFormat:BankManager.kt:BankManager$* 銀行から出金する * * @param name 銀行名 * @param currencyId 通貨のID * @param amount 出金額 * @param treatePluginName 操作を実行したプラグイン名（任意） * @return 出金後の残高、もしくはエラー</ID>
+    <ID>EndOfSentenceFormat:BankManager.kt:BankManager$* 銀行にメンバーを追加する * * @param name 銀行名 * @param uuid プレイヤーのUUID * @return 成功時はUnit、失敗時はエラー</ID>
+    <ID>EndOfSentenceFormat:BankManager.kt:BankManager$* 銀行に入金する * * @param name 銀行名 * @param currencyId 通貨のID * @param amount 入金額 * @param treatePluginName 操作を実行したプラグイン名（任意） * @return 入金後の残高、もしくはエラー</ID>
+    <ID>EndOfSentenceFormat:BankManager.kt:BankManager$* 銀行の残高を取得する * * @param name 銀行名 * @param currencyId 通貨のID * @return 残高、もしくはエラー</ID>
+    <ID>EndOfSentenceFormat:BankManager.kt:BankManager$* 銀行を作成する * * @param name 銀行名（一意） * @param ownerUuid 所有者プレイヤーのUUID * @return 作成された銀行、もしくはエラー（同名が存在する場合は [KerriaError.BankAlreadyExists]）</ID>
+    <ID>EndOfSentenceFormat:BankManager.kt:BankManager$* 銀行を削除する * * @param name 銀行名 * @return 成功時はUnit、失敗時はエラー</ID>
+    <ID>EndOfSentenceFormat:BankManager.kt:BankManager$* 銀行名から銀行を取得する * * @param name 銀行名 * @return 銀行、もしくはエラー（見つからない場合は [KerriaError.BankNotFound]）</ID>
+    <ID>EndOfSentenceFormat:BankManagerImpl.kt:BankManagerImpl$* DB 例外を [KerriaError.DatabaseError] に変換する共通ラッパー</ID>
+    <ID>EndOfSentenceFormat:BankManagerImpl.kt:BankManagerImpl$* 銀行管理機能の実装クラス * * 銀行のメタデータ（存在・所有者・メンバー）は [BankRepository] を通じて管理し、 * 残高の入出金は [EconomyManager] に委譲する。これにより、残高操作は通常のアカウントと * 同じアトミックな経路（ログ記録・イベント発火を含む）を通る。</ID>
+    <ID>EndOfSentenceFormat:BankMemberTable.kt:BankMemberTable$* 銀行メンバーシップテーブルの定義 * * 銀行アカウントに所属するプレイヤー（所有者・メンバー）を管理する。 * (bankAccountId, memberUniqueId) の組み合わせで一意。</ID>
+    <ID>EndOfSentenceFormat:BankRepository.kt:BankRepository$* すべての銀行を取得する</ID>
+    <ID>EndOfSentenceFormat:BankRepository.kt:BankRepository$* 指定プレイヤーが銀行のメンバー（役割を問わない）かどうかを返す</ID>
+    <ID>EndOfSentenceFormat:BankRepository.kt:BankRepository$* 指定プレイヤーが銀行の所有者かどうかを返す</ID>
+    <ID>EndOfSentenceFormat:BankRepository.kt:BankRepository$* 新しい銀行を作成し、所有者をメンバーとして登録する</ID>
+    <ID>EndOfSentenceFormat:BankRepository.kt:BankRepository$* 銀行からメンバーを削除する（所有者は削除しない） * * @return 削除された行数</ID>
+    <ID>EndOfSentenceFormat:BankRepository.kt:BankRepository$* 銀行にメンバーを追加する（既に存在する場合は何もしない）</ID>
+    <ID>EndOfSentenceFormat:BankRepository.kt:BankRepository$* 銀行を削除する（メンバー・残高・アカウント行をまとめて削除）</ID>
+    <ID>EndOfSentenceFormat:BankRepository.kt:BankRepository$* 銀行アカウントとメンバーシップのDB操作を集約するリポジトリ</ID>
+    <ID>EndOfSentenceFormat:BankRepository.kt:BankRepository$* 銀行アカウント行を Bank data class に変換する（所有者を付随して取得）</ID>
+    <ID>EndOfSentenceFormat:BankRepository.kt:BankRepository$* 銀行名から銀行を検索する</ID>
+    <ID>EndOfSentenceFormat:CallerPluginIdentifier.kt:CallerPluginIdentifier$* 呼び出し元のプラグイン名を特定する * * コールスタック上のClassLoaderを、登録済みプラグインのClassLoaderと照合し、 * Kerria以外で最初に一致したプラグインの名前を返す。 * * @return 特定できたプラグイン名、特定できない場合は null</ID>
+    <ID>EndOfSentenceFormat:CallerPluginIdentifier.kt:CallerPluginIdentifier$* 呼び出し元プラグインを特定するユーティリティ * * StackWalker を使ってコールスタックを辿り、 * Vault API 経由で操作を実行した外部プラグインを特定する。</ID>
+    <ID>EndOfSentenceFormat:Config.kt:Config$* プラグインの設定を表現するデータクラス * * </ID>
+    <ID>EndOfSentenceFormat:Config.kt:ConnectionPoolConfig$* HikariCP接続プールの設定（PostgreSQL使用時に有効） * * </ID>
+    <ID>EndOfSentenceFormat:Config.kt:DatabaseConfig$* データベースの設定を表現するデータクラス * * </ID>
+    <ID>EndOfSentenceFormat:Config.kt:EconomyConfig$* 経済機能の設定を表現するデータクラス * * 通貨そのもの（名前・記号・複数形・フォーマットなど）はデータベースの通貨テーブルで管理し、 * 設定ファイルにはサーバーごとに変えたい値だけを持たせる。 * * </ID>
+    <ID>EndOfSentenceFormat:ConfigManager.kt:ConfigManager$* 現在の設定を取得します * * @return 現在適用されている[Config]インスタンス</ID>
+    <ID>EndOfSentenceFormat:ConfigManager.kt:ConfigManager$* 設定を更新し、ディスクへ永続化します * * 現在の設定を指定した[config]で置き換え、設定ファイルへ書き出します。 * ランタイムでの設定変更（例: デフォルト通貨の切り替え）に使用します。 * * @param config 新しい設定 * @return 更新の結果。成功時はUnit、失敗時は[KerriaError]を返します</ID>
+    <ID>EndOfSentenceFormat:ConfigManager.kt:ConfigManager$* 設定ファイルを再読み込みします * * ディスク上の設定ファイルを読み込み、現在の設定を更新します。 * この操作は既存の設定値をすべて上書きします。 * * @return リロードの結果。成功時はUnit、失敗時は[KerriaError]を返します * @throws DatabaseError 設定ファイルの読み込みに失敗した場合</ID>
+    <ID>EndOfSentenceFormat:ConfigManager.kt:ConfigManager$* 設定管理機能を提供するインターフェース * * プラグインの設定ファイルの読み込み、保存、リロードなどの * 設定管理機能を提供します。設定値はすべて[Config]クラスを通じて * アクセスされます。</ID>
+    <ID>EndOfSentenceFormat:ConfigManagerImpl.kt:ConfigManagerImpl$* 設定管理機能の実装クラス * * HOCON形式の設定ファイル（config.conf）の読み込み・保存・リロードを提供する。</ID>
+    <ID>EndOfSentenceFormat:ConvertCommand.kt:ConvertCommand$* 通貨変換・為替レート管理コマンド * * /kerria convert &lt;amount> &lt;fromCurrency> &lt;toCurrency> * /kerria rate set &lt;fromCurrency> &lt;toCurrency> &lt;rate> * /kerria rate delete &lt;fromCurrency> &lt;toCurrency> * /kerria rate list</ID>
+    <ID>EndOfSentenceFormat:CrossServerEconomy.kt:CrossServerEconomy$ プレイヤーUUIDからアカウントを取得する（アカウントが無ければ null） </ID>
+    <ID>EndOfSentenceFormat:CrossServerEconomy.kt:CrossServerEconomy$ プレイヤーUUIDから残高を取得する（アカウントが無ければ null） </ID>
+    <ID>EndOfSentenceFormat:CrossServerEconomy.kt:CrossServerEconomy$ 通貨名から通貨情報を取得する </ID>
+    <ID>EndOfSentenceFormat:CrossServerEconomy.kt:CrossServerEconomy$ 通貨情報を取得する </ID>
+    <ID>EndOfSentenceFormat:CrossServerEconomy.kt:CrossServerEconomy$* プレイヤー間で送金する（アトミック） * * 送金元の残高から減算し、送金先へ加算する。減算・加算を単一トランザクションで実行する。</ID>
+    <ID>EndOfSentenceFormat:CrossServerEconomy.kt:CrossServerEconomy$* 保存されたアカウント名からプレイヤーのアカウントを解決する（大文字小文字を区別しない） * * 名前が見つからない、または複数のアカウントに一致して曖昧な場合は null を返す。 * オンラインのプレイヤーは UUID で解決し、これはオフラインの相手にだけ使う。</ID>
+    <ID>EndOfSentenceFormat:CrossServerEconomy.kt:CrossServerEconomy$* 共有データベースを直接参照して、クロスサーバーの残高照会・送金を行う * * Paper 側と同じテーブル・リポジトリ（[common] モジュール）を利用するため、 * PostgreSQL を共有していれば、どのサーバーからでも同じ残高を参照・更新できる。 * Bukkit のイベントには依存しないため、Velocity 上でも動作する。</ID>
+    <ID>EndOfSentenceFormat:CrossServerEconomy.kt:CrossServerEconomy.TransferResult$ 送金結果 </ID>
+    <ID>EndOfSentenceFormat:Currency.kt:Currency$* 通貨を表す不変データクラス * * </ID>
+    <ID>EndOfSentenceFormat:Currency.kt:Currency$* 金額をこの通貨のフォーマットで文字列に変換する * * フォーマットパターンで利用できるプレースホルダ: * - `%amount%` : 桁区切り済みの金額（例: `1,234.56`） * - `%plural%` : 通貨の複数形 * - `%symbol%` : 通貨の記号 * - `%name%` : 通貨の名前 * * @param amount フォーマットする金額 * @return フォーマットされた金額文字列</ID>
+    <ID>EndOfSentenceFormat:Currency.kt:Currency$* 金額をこの通貨の小数点桁数に丸める * * @param amount 丸める金額 * @return 丸められた金額</ID>
+    <ID>EndOfSentenceFormat:CurrencyCommand.kt:CurrencyCommand$ 小数桁数が範囲外のときのメッセージ（上限は金額カラムの桁数） </ID>
+    <ID>EndOfSentenceFormat:CurrencyCommand.kt:CurrencyCommand$* 通貨管理コマンド * * /kerria currency create &lt;name> &lt;symbol> [decimals] * /kerria currency edit &lt;name> &lt;property> &lt;newValue> * /kerria currency default &lt;name> * /kerria currency delete &lt;name> * /kerria currency list * /kerria currency info &lt;name></ID>
+    <ID>EndOfSentenceFormat:CurrencyFormatter.kt:CurrencyFormatter$* 整数部の文字列に 3 桁ごとの区切り文字を挿入する * * @param integerPart 区切りを適用する整数部（符号なし） * @param separator 区切り文字（空文字なら何もしない） * @return 桁区切り済みの整数部</ID>
+    <ID>EndOfSentenceFormat:CurrencyFormatter.kt:CurrencyFormatter$* 金額の数値部分を桁区切り付きで整形する純粋なユーティリティ * * ロケールに依存せず決定的に整形するため、[java.text.DecimalFormat] は用いず * [BigDecimal.toPlainString] を分解して自前で桁区切り・小数点記号を適用する。</ID>
+    <ID>EndOfSentenceFormat:CurrencyFormatter.kt:CurrencyFormatter$* 金額を桁区切り付きの数値文字列へ整形する * * 例: `format(BigDecimal("1234567.89"), 2, ",", ".")` は `"1,234,567.89"` を返す。 * * @param amount 整形する金額 * @param fractionalDigits 小数点以下の桁数（丸めは HALF_UP） * @param thousandsSeparator 3 桁ごとの区切り文字（空文字なら桁区切りしない） * @param decimalSeparator 小数点記号 * @return 桁区切り済みの数値文字列</ID>
+    <ID>EndOfSentenceFormat:CurrencyManager.kt:CurrencyManager$* デフォルトの通貨を取得する * * @return デフォルトの通貨、もしくはエラー</ID>
+    <ID>EndOfSentenceFormat:CurrencyManager.kt:CurrencyManager$* 全ての通貨を取得する * * @return 通貨のリスト、もしくはエラー</ID>
+    <ID>EndOfSentenceFormat:CurrencyManager.kt:CurrencyManager$* 既存の通貨を更新する * * `currency.id` で対象を特定し、名前・記号・フォーマット等を上書きする。 * 別の通貨が同名の場合はエラーを返す。 * * @param currency 更新後の内容を持つ通貨 * @return 更新された通貨、もしくはエラー</ID>
+    <ID>EndOfSentenceFormat:CurrencyManager.kt:CurrencyManager$* 通貨IDから通貨を取得する * * @param id 通貨のID * @return 通貨、もしくはエラー</ID>
+    <ID>EndOfSentenceFormat:CurrencyManager.kt:CurrencyManager$* 通貨を作成する * * @param name 通貨の名前 * @param symbol 通貨のシンボル * @param format 通貨のフォーマット * @param decimals 小数点以下の桁数 * @param plural 通貨の複数形 * @param thousandsSeparator 3桁ごとの桁区切り文字 * @param decimalSeparator 小数点記号 * @return 作成された通貨、もしくはエラー</ID>
+    <ID>EndOfSentenceFormat:CurrencyManager.kt:CurrencyManager$* 通貨を削除する * * @param id 削除する通貨のID * @return 成功時はUnit、失敗時はエラー</ID>
+    <ID>EndOfSentenceFormat:CurrencyManager.kt:CurrencyManager$* 通貨を管理するインターフェース * * 通貨の取得・作成・一覧取得の機能を提供します。</ID>
+    <ID>EndOfSentenceFormat:CurrencyManager.kt:CurrencyManager$* 通貨名から通貨を取得する * * @param name 通貨の名前 * @return 通貨、もしくはエラー</ID>
+    <ID>EndOfSentenceFormat:CurrencyManagerExtensions.kt:* コマンドの通貨ID引数から通貨を解決する * * 引数が省略された場合（null）は、設定ファイルの `economy.default-currency-id` が示すデフォルト通貨を使う。 * * @param currencyId コマンドで指定された通貨ID（省略時は null） * @return 解決した通貨。見つからない場合は [KerriaError]</ID>
+    <ID>EndOfSentenceFormat:CurrencyManagerImpl.kt:CurrencyManagerImpl$ 通貨を DB 上で更新する（同名チェック・存在チェック付き） </ID>
+    <ID>EndOfSentenceFormat:CurrencyManagerImpl.kt:CurrencyManagerImpl$* 小数桁数が有効か検証する * * @param digits 小数桁数 * @return 不正な場合は [KerriaError.InvalidAmount]、有効な場合は null</ID>
+    <ID>EndOfSentenceFormat:CurrencyManagerImpl.kt:CurrencyManagerImpl$* 通貨管理機能の実装クラス * * DB例外をKerriaErrorに変換して返す。</ID>
+    <ID>EndOfSentenceFormat:CurrencyRepository.kt:CurrencyRepository$* IDから通貨を検索する</ID>
+    <ID>EndOfSentenceFormat:CurrencyRepository.kt:CurrencyRepository$* ResultRow を Currency data class に変換する</ID>
+    <ID>EndOfSentenceFormat:CurrencyRepository.kt:CurrencyRepository$* 全ての通貨を取得する</ID>
+    <ID>EndOfSentenceFormat:CurrencyRepository.kt:CurrencyRepository$* 新しい通貨を作成する</ID>
+    <ID>EndOfSentenceFormat:CurrencyRepository.kt:CurrencyRepository$* 既存の通貨を更新する * * `currency.id` で対象を特定し、全フィールドを上書きする。 * * @return 更新された行数</ID>
+    <ID>EndOfSentenceFormat:CurrencyRepository.kt:CurrencyRepository$* 通貨のDB操作を集約するリポジトリ</ID>
+    <ID>EndOfSentenceFormat:CurrencyRepository.kt:CurrencyRepository$* 通貨を削除する * * @return 削除された行数</ID>
+    <ID>EndOfSentenceFormat:CurrencyRepository.kt:CurrencyRepository$* 通貨名から通貨を検索する</ID>
+    <ID>EndOfSentenceFormat:CurrencyTable.kt:CurrencyTable$* 通貨テーブルの定義</ID>
+    <ID>EndOfSentenceFormat:DatabaseInitializer.kt:DatabaseInitializer$ Kerria が管理する全テーブル </ID>
+    <ID>EndOfSentenceFormat:DatabaseInitializer.kt:DatabaseInitializer$* データベースの接続・スキーマ作成を行うプラットフォーム非依存のヘルパー * * Paper・Velocity の両プラグインが同じ共有データベースへ接続するために利用する。 * ログ出力は呼び出し側から渡す関数に委譲することで、Bukkit/Velocity いずれのロガーにも対応する。</ID>
+    <ID>EndOfSentenceFormat:DatabaseInitializer.kt:DatabaseInitializer$* データベースへ接続する * * SQLite は直接接続、PostgreSQL は HikariCP 接続プールを使用する。 * モードは前後の空白を除き、大文字小文字を区別せずに判定する。 * * @param config データベース設定 * @param dataDir SQLite ファイルを配置するディレクトリ * @param log ログ出力関数 * @throws IllegalArgumentException モードが sqlite・postgresql のいずれでもない場合 * （DB 無しで起動を続けないよう、呼び出し側で起動失敗として扱わせる） * @throws com.zaxxer.hikari.pool.HikariPool.PoolInitializationException PostgreSQL へ接続できない場合</ID>
+    <ID>EndOfSentenceFormat:DatabaseInitializer.kt:DatabaseInitializer$* 全テーブルを作成し、既存テーブルに不足しているカラム・インデックス等を追加する * * 起動時に実行するのは追加系の DDL（[isAdditiveStatement] が true を返すもの）だけに限定する。 * Paper と Velocity は同じ共有 DB に対してそれぞれ起動時にこの処理を行うため、 * バージョンの異なるバイナリが混在すると、古い側が新しい側のカラムを「未定義」とみなして * DROP COLUMN や型変更を実行し、データを失う恐れがある。 * そのため DROP・型/NULL 制約/デフォルト値の変更などの破壊的な文は実行せず、警告としてログに残す。 * これらが必要な場合は手動でマイグレーションを行うこと（バージョン管理されたマイグレーションは #87 で検討中）。 * * @param warn スキップした文を通知する警告ログ出力関数（既定は Exposed のロガー） * @param database 対象データベース（null の場合は既定の接続） * @return 実行せずにスキップした DDL 文の一覧</ID>
+    <ID>EndOfSentenceFormat:DatabaseInitializer.kt:DatabaseInitializer$* 通貨が1つも無ければ初期通貨（[DefaultCurrencySeed]）を作成する（通貨が1つでも存在すればスキップ）</ID>
+    <ID>EndOfSentenceFormat:DatabaseInitializer.kt:DatabaseInitializer.ConnectResult$* 接続結果 * * </ID>
+    <ID>EndOfSentenceFormat:DatabaseManager.kt:DatabaseManager$* データベースの接続・テーブル作成を管理するクラス（Paper 用） * * 実際の接続・スキーマ作成はプラットフォーム非依存の [DatabaseInitializer] へ委譲する。</ID>
+    <ID>EndOfSentenceFormat:DatabaseManager.kt:DatabaseManager$* データベースを初期化する * * 設定ファイルに基づいてDB接続を確立し、全テーブルを作成する。</ID>
+    <ID>EndOfSentenceFormat:DatabaseManager.kt:DatabaseManager$* データベース接続を安全に閉じる</ID>
+    <ID>EndOfSentenceFormat:DefaultCurrencySeed.kt:DefaultCurrencySeed$* 通貨テーブルが空のときに作成する初期通貨の値 * * 通貨の情報はデータベースだけで管理するため、設定ファイルではなくここに初期値を持つ。 * 作成後の変更は `/kerria currency edit` で行う。</ID>
+    <ID>EndOfSentenceFormat:EconomyManager.kt:EconomyManager$* アカウント間で送金する * * @param fromAccountId 送金元アカウントのUUID * @param toAccountId 送金先アカウントのUUID * @param currencyId 通貨のID * @param amount 送金額 * @param message 取引メモ（任意） * @param treatePluginName 取引を実行したプラグイン名（任意） * @return 成功時はUnit、失敗時はエラー</ID>
+    <ID>EndOfSentenceFormat:EconomyManager.kt:EconomyManager$* 指定アカウントから出金する * * @param accountId 出金元アカウントのUUID * @param currencyId 通貨のID * @param amount 出金額 * @param message 取引メモ（任意） * @param treatePluginName 取引を実行したプラグイン名（任意） * @return 出金後の残高、もしくはエラー</ID>
+    <ID>EndOfSentenceFormat:EconomyManager.kt:EconomyManager$* 指定アカウントに入金する * * @param accountId 入金先アカウントのUUID * @param currencyId 通貨のID * @param amount 入金額 * @param message 取引メモ（任意） * @param treatePluginName 取引を実行したプラグイン名（任意） * @return 入金後の残高、もしくはエラー</ID>
+    <ID>EndOfSentenceFormat:EconomyManager.kt:EconomyManager$* 指定アカウントの残高を直接設定する（管理者用） * * @param accountId 対象アカウントのUUID * @param currencyId 通貨のID * @param amount 設定する残高 * @param message 取引メモ（任意） * @param treatePluginName 取引を実行したプラグイン名（任意） * @return 設定後の残高、もしくはエラー</ID>
+    <ID>EndOfSentenceFormat:EconomyManager.kt:EconomyManager$* 経済操作の中心となるインターフェース * * 入金・出金・送金のビジネスロジックを提供します。 * バリデーション、残高チェック、取引ログ記録を一元管理します。</ID>
+    <ID>EndOfSentenceFormat:EconomyManagerImpl.kt:EconomyManagerImpl$* 取引確定後のイベントを発火する * * DB トランザクションの外側（コミット成功後）で呼び出すことで、 * リスナーがコミット済みの変更をロールバックできないようにする。</ID>
+    <ID>EndOfSentenceFormat:EconomyManagerImpl.kt:EconomyManagerImpl$* 経済操作のビジネスロジックを実装するクラス * * アトミックなDB操作で入金・出金・送金を行い、ログ記録の結果も確認する。 * ログ失敗時はトランザクション全体をロールバックする。 * * 金額はイベント発火前に [AmountScale.normalize] で DB の小数桁数（4 桁）に切り捨て、 * 以降の残高更新・取引ログ・イベント・戻り値にはすべて切り捨て後の金額を使う。</ID>
+    <ID>EndOfSentenceFormat:ExchangeRate.kt:ExchangeRate$* 通貨ペアの為替レートを表す不変データクラス * * `fromCurrency * rate = toCurrency` の関係を表す。レートは方向ごとに保持される。 * * </ID>
+    <ID>EndOfSentenceFormat:ExchangeRateManager.kt:ExchangeRateManager$* 為替レートを設定する（既存の場合は更新） * * @param fromCurrencyId 変換元通貨ID * @param toCurrencyId 変換先通貨ID * @param rate 為替レート * @return 成功時はUnit、失敗時はエラー</ID>
+    <ID>EndOfSentenceFormat:ExchangeRateManager.kt:ExchangeRateManager$* 設定されている全ての為替レートを取得する * * @return 為替レートのリスト、もしくはエラー</ID>
+    <ID>EndOfSentenceFormat:ExchangeRateManager.kt:ExchangeRateManager$* 通貨ペアの為替レートを削除する * * @param fromCurrencyId 変換元通貨ID * @param toCurrencyId 変換先通貨ID * @return 成功時はUnit、レートが存在しない場合は[KerriaError.CurrencyNotFound]、その他の失敗時はエラー</ID>
+    <ID>EndOfSentenceFormat:ExchangeRateManager.kt:ExchangeRateManager$* 通貨ペアの為替レートを取得する * * @param fromCurrencyId 変換元通貨ID * @param toCurrencyId 変換先通貨ID * @return 為替レート、もしくはエラー</ID>
+    <ID>EndOfSentenceFormat:ExchangeRateManager.kt:ExchangeRateManager$* 通貨変換を実行する * * 変換元通貨から出金し、レートに基づいて変換先通貨に入金する。 * * @param accountId 対象アカウントID * @param fromCurrencyId 変換元通貨ID * @param toCurrencyId 変換先通貨ID * @param amount 変換する金額（変換元通貨の額） * @return 変換先通貨で受け取った金額、もしくはエラー</ID>
+    <ID>EndOfSentenceFormat:ExchangeRateManager.kt:ExchangeRateManager$* 通貨間の為替レートを管理するインターフェース * * レートの取得・設定・削除の機能を提供します。</ID>
+    <ID>EndOfSentenceFormat:ExchangeRateManagerImpl.kt:ExchangeRateManagerImpl$* 為替レート管理機能の実装クラス * * レートの取得・設定と通貨変換を行う。 * * 通貨変換では、変換元の金額を DB の小数桁数（4 桁）に切り捨ててから、 * 変換後の金額を変換先通貨の小数桁数（最大 4 桁）に切り捨てる。 * 切り捨ては常に利用者に不利な向き（資金が増えない向き）で行い、変換による資金の生成を防ぐ。</ID>
+    <ID>EndOfSentenceFormat:ExchangeRateManagerImpl.kt:ExchangeRateManagerImpl$* 通貨変換の確定イベントを発火する * * DB トランザクションの外側（コミット成功後）で呼び出すことで、 * リスナーがコミット済みの変更をロールバックできないようにする。</ID>
+    <ID>EndOfSentenceFormat:ExchangeRateRepository.kt:ExchangeRateRepository$* 全ての為替レートを取得する</ID>
+    <ID>EndOfSentenceFormat:ExchangeRateRepository.kt:ExchangeRateRepository$* 為替レートのDB操作を集約するリポジトリ</ID>
+    <ID>EndOfSentenceFormat:ExchangeRateRepository.kt:ExchangeRateRepository$* 為替レートを削除する</ID>
+    <ID>EndOfSentenceFormat:ExchangeRateRepository.kt:ExchangeRateRepository$* 為替レートを設定する（既に存在する場合は更新）</ID>
+    <ID>EndOfSentenceFormat:ExchangeRateRepository.kt:ExchangeRateRepository$* 通貨ペアの為替レートを取得する</ID>
+    <ID>EndOfSentenceFormat:ExchangeRateTable.kt:ExchangeRateTable$* 為替レートテーブルの定義 * * 通貨ペア間の交換レートを管理する。</ID>
+    <ID>EndOfSentenceFormat:HoconConfigLoader.kt:HoconConfigLoader$* HOCON 形式の設定ファイルを読み書きするローダー * * Paper と Velocity の両方で同じ読み込み規則を使うために共通化している。 * - 設定ファイルが無ければ、コメント付きの既定ファイル（リソース）をそのままコピーする * - 読み込み時はリソースの既定値をフォールバックにするので、古い設定ファイルに無いキーも既定値で補われる * - キー名は HOCON の慣習に合わせて kebab-case（例: `default-currency-id`）を使う * * </ID>
+    <ID>EndOfSentenceFormat:HoconConfigLoader.kt:HoconConfigLoader$* キーの行がファイル内に 1 つだけある場合、その行の値部分を置き換える * * 対象は「インデント・キー・区切り（= か :）・単一の値・行末コメント」だけで構成された行に限る。 * 値の後ろに `,` や `}` など別の要素が続く行は、値の範囲を安全に特定できないため対象外とする。 * * @return 置き換え後の文字列。対象の行が見つからない・複数ある場合は null</ID>
+    <ID>EndOfSentenceFormat:HoconConfigLoader.kt:HoconConfigLoader$* ファイル末尾に `パス = 値` を追記する</ID>
+    <ID>EndOfSentenceFormat:HoconConfigLoader.kt:HoconConfigLoader$* ファイル（リソース）が存在しない場合に空として扱わず、エラーにする読み込みオプション</ID>
+    <ID>EndOfSentenceFormat:HoconConfigLoader.kt:HoconConfigLoader$* リソースの既定ファイルを読み込む（読み込み時のフォールバック用）</ID>
+    <ID>EndOfSentenceFormat:HoconConfigLoader.kt:HoconConfigLoader$* 既定ファイル（リソース）をそのままコピーする * * エンコード結果ではなく原文をコピーするのは、リソースに書いたコメントや並び順を保つため。</ID>
+    <ID>EndOfSentenceFormat:HoconConfigLoader.kt:HoconConfigLoader$* 書き戻し時の出力形式（JSON ではなく HOCON で、コメントを残し、origin コメントは出さない）</ID>
+    <ID>EndOfSentenceFormat:HoconConfigLoader.kt:HoconConfigLoader$* 書き換え後の内容が「変更したキーだけが新しい値になり、他のキーは元のまま」になっているかを確認する</ID>
+    <ID>EndOfSentenceFormat:HoconConfigLoader.kt:HoconConfigLoader$* 設定の変更点をファイルへ書き戻す * * ファイル全体を描画し直すとキーの並びが変わり、`${?ENV}` で読み込んだ値（パスワード等）が * 平文で書き出されてしまうため、[previous] から [value] で値が変わったキーの行だけを書き換える。 * ディスク上のファイルとの差分ではなく呼び出し側の変更点だけを書くので、 * サーバー稼働中にファイルを手で編集していても、無関係なキーが巻き戻されることはない。 * - 変更されたキーが「キー = 単一の値（# コメント）」の形の行としてファイル内に 1 つだけあれば、その値だけを置き換える * - それ以外（見つからない・複数ある・1 行に複数のキーがある等）は、ファイル末尾に `パス = 値` を追記する * （HOCON では後の定義が優先される） * - 置き換え後の内容を読み直して意図どおりにならなければ、置き換えをやめて追記に切り替える * * @param file 設定ファイル * @param serializer 設定クラスのシリアライザ * @param previous 変更前の設定（現在メモリ上にある設定） * @param value 書き出す設定 * @throws com.typesafe.config.ConfigException 現在の設定ファイルの構文が不正な場合</ID>
+    <ID>EndOfSentenceFormat:HoconConfigLoader.kt:HoconConfigLoader$* 設定を「パス → HOCON 表記の値」の平坦な表へ変換する</ID>
+    <ID>EndOfSentenceFormat:HoconConfigLoader.kt:HoconConfigLoader$* 設定ファイルの文字列を、リソースの既定値で補完したうえで読み込む（置換は環境変数も含めて解決する）</ID>
+    <ID>EndOfSentenceFormat:HoconConfigLoader.kt:HoconConfigLoader$* 設定ファイルを読み込む（無ければ既定ファイルを書き出してから読み込む） * * @param file 設定ファイル * @param serializer 設定クラスのシリアライザ * @return 読み込んだ設定 * @throws com.typesafe.config.ConfigException HOCON の構文が不正な場合 * @throws kotlinx.serialization.SerializationException 値の型が設定クラスと一致しない場合</ID>
+    <ID>EndOfSentenceFormat:Kerria.kt:Kerria$* Cloud Annotations を使ってコマンドを登録する</ID>
+    <ID>EndOfSentenceFormat:Kerria.kt:Kerria$* Cloud のコマンドマネージャーを作成する</ID>
+    <ID>EndOfSentenceFormat:Kerria.kt:Kerria$* Kerriaプラグインのメインクラス * * DI設定、DB初期化、Vault登録を行うエントリーポイント。</ID>
+    <ID>EndOfSentenceFormat:Kerria.kt:Kerria$* Koin DI コンテナの初期化</ID>
+    <ID>EndOfSentenceFormat:Kerria.kt:Kerria$* MiniPlaceholders が存在する場合に Kerria のプレースホルダーを登録する * * MiniPlaceholders は任意依存のため、未導入でもプラグインは正常に動作する。</ID>
+    <ID>EndOfSentenceFormat:Kerria.kt:Kerria$* Vault が存在する場合に Kerria の Economy を Vault のサービスとして登録する * * Vault は任意依存のため、未導入の環境では Vault のクラスを読み込まないようガードする。</ID>
+    <ID>EndOfSentenceFormat:Kerria.kt:Kerria$* [PlayerTarget] のパーサーを Cloud と Brigadier に登録する * * Brigadier 上では Paper のプレイヤーセレクタ引数として扱うことで、`@a` などの入力が * Brigadier の解析で拒否されず、クライアントでもセレクタの補完が表示されるようにする。 * 実際の値の解析とプレイヤーの解決は Cloud 側（[PlayerTargetParser]）で行う。</ID>
+    <ID>EndOfSentenceFormat:KerriaAPI.kt:KerriaAPI$* KerriaプラグインのメインAPIファサード * * このインターフェースを通じて、Kerriaの主要な機能にアクセスできます。 * アカウント管理、通貨管理、経済操作、為替レート、ログ管理の機能を提供します。</ID>
+    <ID>EndOfSentenceFormat:KerriaAPI.kt:KerriaAPI$* アカウント管理機能へのアクセスを提供します * * @return [AccountManager]のインスタンス</ID>
+    <ID>EndOfSentenceFormat:KerriaAPI.kt:KerriaAPI$* ログ管理機能へのアクセスを提供します * * @return [LogManager]のインスタンス</ID>
+    <ID>EndOfSentenceFormat:KerriaAPI.kt:KerriaAPI$* 為替レート管理・通貨変換機能へのアクセスを提供します * * @return [ExchangeRateManager]のインスタンス</ID>
+    <ID>EndOfSentenceFormat:KerriaAPI.kt:KerriaAPI$* 経済操作機能へのアクセスを提供します * * @return [EconomyManager]のインスタンス</ID>
+    <ID>EndOfSentenceFormat:KerriaAPI.kt:KerriaAPI$* 通貨管理機能へのアクセスを提供します * * @return [CurrencyManager]のインスタンス</ID>
+    <ID>EndOfSentenceFormat:KerriaAPI.kt:KerriaAPI$* 銀行管理機能へのアクセスを提供します * * @return [BankManager]のインスタンス</ID>
+    <ID>EndOfSentenceFormat:KerriaBootstrap.kt:KerriaBootstrap$* Kerria の Bootstrap * * コマンドマネージャーは Bootstrap で作成すると onEnable 時点で登録を受け付けなくなるため、 * [Kerria] の onEnable で作成する。ここではプラグインのインスタンス生成のみを行う。</ID>
+    <ID>EndOfSentenceFormat:KerriaError.kt:KerriaError$* Kerriaプラグインの全エラー型を定義する sealed hierarchy * * 各サブクラスはエラーの種類ごとに分類され、 * Either&lt;KerriaError, T> パターンで型安全なエラーハンドリングを実現します。</ID>
+    <ID>EndOfSentenceFormat:KerriaError.kt:KerriaError.AccountNotFound$ 指定されたIDのアカウントが見つからない </ID>
+    <ID>EndOfSentenceFormat:KerriaError.kt:KerriaError.BankAlreadyExists$ 同名の銀行が既に存在する </ID>
+    <ID>EndOfSentenceFormat:KerriaError.kt:KerriaError.BankNotFound$ 指定された名前の銀行が見つからない </ID>
+    <ID>EndOfSentenceFormat:KerriaError.kt:KerriaError.ConfigLoadError$ 設定ファイル読み込みエラー </ID>
+    <ID>EndOfSentenceFormat:KerriaError.kt:KerriaError.CurrencyAlreadyExists$ 同名の通貨が既に存在する </ID>
+    <ID>EndOfSentenceFormat:KerriaError.kt:KerriaError.CurrencyNotFound$ 通貨が見つからない </ID>
+    <ID>EndOfSentenceFormat:KerriaError.kt:KerriaError.DatabaseError$ データベース操作エラー </ID>
+    <ID>EndOfSentenceFormat:KerriaError.kt:KerriaError.InsufficientBalance$ 残高不足 </ID>
+    <ID>EndOfSentenceFormat:KerriaError.kt:KerriaError.InvalidAmount$ 不正な金額 </ID>
+    <ID>EndOfSentenceFormat:KerriaError.kt:KerriaError.PlayerAlreadyExists$ 指定されたUUIDのプレイヤーが既に存在する </ID>
+    <ID>EndOfSentenceFormat:KerriaError.kt:KerriaError.TransferToSelf$ 自分自身への送金 </ID>
+    <ID>EndOfSentenceFormat:KerriaError.kt:KerriaError.UnexpectedError$ 予期しないエラー </ID>
+    <ID>EndOfSentenceFormat:KerriaPlaceholders.kt:KerriaPlaceholders$ 文字列をプレースホルダーの結果（挿入されるテキスト）にする </ID>
+    <ID>EndOfSentenceFormat:KerriaPlaceholders.kt:KerriaPlaceholders$* Audience からプレイヤーの UUID を取得する * * Paper / Velocity のプレイヤーは [Identified] を実装しているためそれを優先し、 * それ以外は Audience のポインター（[Identity.UUID]）から取得する。</ID>
+    <ID>EndOfSentenceFormat:KerriaPlaceholders.kt:KerriaPlaceholders$* MiniPlaceholders に登録する Kerria のプレースホルダー * * Paper と Velocity で共通の定義を使い、残高の取得元だけを [PlaceholderBalanceSource] で差し替える。 * 提供するプレースホルダー（引数はいずれも省略可能）: * - `&lt;kerria_balance[:通貨][:桁数]&gt;` 残高（通貨フォーマット適用） * - `&lt;kerria_balance_raw[:通貨][:桁数]&gt;` 残高（数値のみ） * - `&lt;kerria_currency_default>` デフォルト通貨の名前 * * 通貨には通貨ID・通貨名・`default` を指定できる。桁数を指定すると、小数点以下をその桁数で切り捨てて表示する。 * * MiniPlaceholders が無い環境ではこのクラスを読み込まないよう、呼び出し側でプラグインの有無を確認すること。</ID>
+    <ID>EndOfSentenceFormat:KerriaPlaceholders.kt:KerriaPlaceholders$* プレースホルダーを定義したエクスパンションを作成する * * @param source 残高・通貨の取得元 * @param version エクスパンションのバージョン（プラグインのバージョン） * @return 未登録のエクスパンション（[Expansion.register] で登録する）</ID>
+    <ID>EndOfSentenceFormat:KerriaPlaceholders.kt:KerriaPlaceholders$* 引数を読み取り、対象プレイヤーの残高を表示文字列にする * * プレイヤー以外（コンソールなど）や、通貨が見つからない場合は空文字にする。 * アカウントが無いプレイヤーの残高は 0 として扱う。</ID>
+    <ID>EndOfSentenceFormat:KerriaPlaceholders.kt:KerriaPlaceholders$* 通貨の引数から通貨を解決する（省略・`default` ならデフォルト通貨、数値なら ID、それ以外は名前）</ID>
+    <ID>EndOfSentenceFormat:KerriaTransactionCompletedEvent.kt:KerriaTransactionCompletedEvent$* 経済操作（入金・出金・送金・残高設定）がデータベースにコミットされた後に発火するイベント * * [KerriaTransactionEvent] が操作の実行「前」に発火するキャンセル可能なイベントであるのに対し、 * このイベントは操作が「成功して確定した後」に発火する。既に確定した事実を通知するため * キャンセルはできない。ロールバックされた（失敗した）操作では発火しない。 * * スコアボードの更新・通知・外部システムへの同期など、確定した残高変更を観測する用途に用いる。 * * 経済操作を呼び出したスレッドでそのまま発火するため、非同期スレッドで発火することがある * （Kerria 自身のコマンドは非同期で実行され、Vault 経由の呼び出し元も非同期の場合がある）。 * その場合 [isAsynchronous] は true になる。スコアボードの更新など Bukkit API を操作する場合は、 * `Bukkit.getScheduler().runTask` などでメインスレッドに移すこと。 * * </ID>
+    <ID>EndOfSentenceFormat:KerriaTransactionEvent.kt:KerriaTransactionEvent$* 経済操作（入金・出金・送金）が実行される前に発火するイベント * * キャンセル可能。キャンセルされた場合、操作は実行されない。 * * 経済操作を呼び出したスレッドでそのまま発火するため、非同期スレッドで発火することがある * （Kerria 自身のコマンドは非同期で実行され、Vault 経由の呼び出し元も非同期の場合がある）。 * その場合 [isAsynchronous] は true になる。リスナーでワールド・プレイヤー・スコアボードなど * Bukkit API を操作する場合は、`Bukkit.getScheduler().runTask` などでメインスレッドに移すこと。 * * </ID>
+    <ID>EndOfSentenceFormat:KerriaTransactionEvent.kt:KerriaTransactionEvent.TransactionType$* 取引の種類</ID>
+    <ID>EndOfSentenceFormat:KerriaVelocity.kt:KerriaVelocity$* Kerria の Velocity プロキシプラグイン * * Paper 側と同じ共有データベース（PostgreSQL 推奨）へ接続し、 * プロキシ上でクロスサーバーの残高照会・送金コマンドを提供する。</ID>
+    <ID>EndOfSentenceFormat:KerriaVelocity.kt:KerriaVelocity$* MiniPlaceholders が存在する場合に Kerria のプレースホルダーを登録する * * プロキシ上のプラグイン（タブリストなど）から、共有データベースの残高を表示できるようにする。</ID>
+    <ID>EndOfSentenceFormat:KerriaVelocity.kt:KerriaVelocity$* プロキシ停止時にエクスパンションの登録を解除し、接続プールを閉じる</ID>
+    <ID>EndOfSentenceFormat:KerriaVelocity.kt:KerriaVelocity$* 接続プールを閉じる（SQLite の場合は何もしない）</ID>
+    <ID>EndOfSentenceFormat:LogCommand.kt:LogCommand$* 取引ログの表示処理 * * @param nextPageCommand 次ページのページ番号から、クリック時に実行するコマンドを組み立てる関数</ID>
+    <ID>EndOfSentenceFormat:LogCommand.kt:LogCommand$* 取引履歴コマンド * * /kerria log [page] - 自分の取引履歴 * /kerria log player &lt;player> [page] - 他人の取引履歴（管理者権限が必要） * /kerria log clear &lt;days> [--confirm] - 指定日数より前の取引ログを削除（管理者権限が必要）</ID>
+    <ID>EndOfSentenceFormat:LogCommand.kt:LogCommand.Companion$* 入力されたページ番号を 1..[MAX_PAGE] の範囲に収める * * 上限を超えるページはオフセットが負の値にオーバーフローし、取得に失敗するため、 * 範囲外のページは空のページとして扱われる位置に丸める。</ID>
+    <ID>EndOfSentenceFormat:LogCommand.kt:LogCommand.Companion$* 取引ログ 1 件の表示に使うテンプレートのキーと、表示用の金額を決める * * 入金・出金・残高設定・通貨変換は送金元と送金先が同じアカウントで記録され、 * 出金側は負の金額で保存されるため、方向ではなく金額の符号でテンプレートを選ぶ。 * テンプレート側で +/- を付けるため、金額は絶対値で返す。 * * @param log 表示する取引ログ * @param accountId 履歴を表示しているアカウントの UUID * @return テンプレートのキーと表示用の金額の組</ID>
+    <ID>EndOfSentenceFormat:LogManager.kt:LogManager$* アカウントの取引履歴を取得します * * @param accountId アカウントのUUID * @param limit 取得する最大件数 * @param offset 取得開始位置 * @return 取引履歴のリスト、もしくはエラー</ID>
+    <ID>EndOfSentenceFormat:LogManager.kt:LogManager$* 取引ログを記録します * * @param fromAccountId 送金元アカウントのUUID * @param toAccountId 送金先アカウントのUUID * @param currencyId 通貨のID * @param amount 取引金額 * @param message 取引メモ（任意） * @param treatePluginName 取引を実行したプラグイン名（任意） * @param timestamp 取引時刻 * @return 成功時はUnit、失敗時はエラー</ID>
+    <ID>EndOfSentenceFormat:LogManager.kt:LogManager$* 取引ログ管理機能を提供するインターフェース * * 取引の記録と履歴取得を行います。</ID>
+    <ID>EndOfSentenceFormat:LogManager.kt:LogManager$* 指定日時より前の取引ログの件数を取得します * * @param cutoff 基準日時（この日時より前のログが対象） * @return 対象の件数、もしくはエラー</ID>
+    <ID>EndOfSentenceFormat:LogManager.kt:LogManager$* 指定日時より前の取引ログを削除します * * データベースの肥大化を防ぐため、古い取引ログを整理する用途を想定しています。 * * @param cutoff 基準日時（この日時より前のログを削除） * @return 削除した件数、もしくはエラー</ID>
+    <ID>EndOfSentenceFormat:LogManagerImpl.kt:LogManagerImpl$* 取引ログ管理機能の実装クラス * * DB例外をKerriaErrorに変換して返す。</ID>
+    <ID>EndOfSentenceFormat:MessageManager.kt:MessageManager$* すべてのロケールバンドルをディスクから再読み込みする * * 読み込みに失敗した場合、既存のメッセージはそのまま維持されます。 * * @return リロードの結果。成功時はUnit、失敗時は[KerriaError]</ID>
+    <ID>EndOfSentenceFormat:MessageManager.kt:MessageManager$* メッセージキーと、装飾済みコンポーネントを含むプレースホルダから翻訳可能な [Component] を生成する * * [components] の値はコンポーネントとしてそのまま埋め込まれるため、呼び出し側で * MiniMessage などを用いて装飾した内容（例: 取引メッセージ）を表示できます。 * 文字列のプレースホルダは [get] と同様に安全に埋め込まれます。 * * @param key メッセージキー（例: "transaction.message"） * @param components プレースホルダ名とコンポーネントの対応 * @param placeholders プレースホルダ名と文字列値のペア * @return 翻訳可能なコンポーネント、もしくは欠落キーのフォールバック</ID>
+    <ID>EndOfSentenceFormat:MessageManager.kt:MessageManager$* メッセージキーとプレースホルダから翻訳可能な [Component] を生成する * * 返り値は未解決の translatable component であり、送信時に受信者のロケールで解決されます。 * プレースホルダの値は文字列として安全に埋め込まれ、MiniMessage タグとしては解釈されません * （タグ注入を防止します）。キーが存在しない場合は、視認できるフォールバックを返します。 * * @param key メッセージキー（例: "pay.success"） * @param placeholders プレースホルダ名と値のペア（例: "player" to "Steve"） * @return 翻訳可能なコンポーネント、もしくは欠落キーのフォールバック</ID>
+    <ID>EndOfSentenceFormat:MessageManager.kt:MessageManager$* ユーザー向けメッセージを管理するインターフェース * * Adventure の翻訳フレームワークを利用したロケール対応のメッセージ生成を行います。 * [get] が返す [Component] は「翻訳可能コンポーネント（translatable component）」であり、 * 送信時に各受信者のクライアントロケールへ自動的に解決されます。 * これにより、1つのメッセージがプレイヤーごとに異なる言語で表示されます。 * * メッセージ本文は `translation/&lt;locale>.properties`（例: `ja_JP`, `en_US`）で管理され、 * MiniMessage 形式で記述します。プレースホルダは `&lt;name>` 形式で埋め込み、 * [get] の引数として名前と値のペアで渡します。</ID>
+    <ID>EndOfSentenceFormat:MessageManagerImpl.kt:MessageManagerImpl$* メッセージ管理機能の実装クラス * * Adventure の [MiniMessageTranslationStore] を [GlobalTranslator] に登録することで、 * ロケール対応の翻訳可能メッセージを提供する。[get] は未解決の translatable component を返し、 * 送信時に受信者のクライアントロケールへ自動的に解決される。 * * メッセージは `translation/&lt;locale>.properties`（例: `ja_JP`, `en_US`）で管理し、 * 初回起動時にバンドル済みのデフォルトをデータフォルダへ書き出す。以降はディスク上の * ファイルを読み込むため、サーバー管理者が編集できる。</ID>
+    <ID>EndOfSentenceFormat:MessageManagerImpl.kt:MessageManagerImpl$* 全ロケールのバンドルを読み込み、成功時のみ GlobalTranslator のソースを差し替える * * 読み込みに失敗した場合は差し替えを行わず、直前のメッセージを維持する。</ID>
+    <ID>EndOfSentenceFormat:MessageManagerImpl.kt:MessageManagerImpl$* 指定ロケールの properties を読み込む（無ければバンドル済みリソースから書き出す） * * バンドル済みの値を土台にディスク上の値で上書きする。これにより、プラグイン更新で * 追加されたキーは、既存のファイルを持つサーバーでもバンドルの既定値で表示される。</ID>
+    <ID>EndOfSentenceFormat:MessageManagerImpl.kt:MessageManagerImpl$* 設定のデフォルトロケール文字列を、バンドル済みロケールに解決する（不明なら日本語） * * バンドルは [Locale.JAPAN]（ja_JP）等の完全なロケールで登録するため、 * フォールバックが正しく機能するよう、設定値の言語が一致する登録済みロケールを選ぶ。</ID>
+    <ID>EndOfSentenceFormat:PaperPlaceholderBalanceSource.kt:PaperPlaceholderBalanceSource$* Paper 用のプレースホルダーの残高取得元 * * Kerria の各マネージャーから取得し、[arrow.core.Either] の失敗は null に畳み込む。</ID>
+    <ID>EndOfSentenceFormat:PayCommand.kt:PayCommand$* プレイヤー間送金コマンド * * /pay &lt;player> &lt;amount> [currencyId] [--message &lt;text>] * /kerria pay &lt;player> &lt;amount> [currencyId] [--message &lt;text>] * * `--message` はプレーンテキストとして扱い、MiniMessage のタグは解釈しない。</ID>
+    <ID>EndOfSentenceFormat:PayCommand.kt:PayCommand$* 取引メッセージの有無に応じて、通知メッセージを1行で組み立てる * * メッセージがある場合は `&lt;key>-with-message` を使い、末尾に「(メッセージ: ...)」を添える。 * 保存形式はエスケープ済みのため、装飾系タグのみの解釈でもプレーンテキストとして表示される。</ID>
+    <ID>EndOfSentenceFormat:PlaceholderBalanceSource.kt:PlaceholderBalanceSource$* ID で通貨を取得する * * @param id 通貨ID * @return 通貨。存在しなければ null</ID>
+    <ID>EndOfSentenceFormat:PlaceholderBalanceSource.kt:PlaceholderBalanceSource$* デフォルト通貨を取得する * * @return デフォルト通貨。取得できなければ null</ID>
+    <ID>EndOfSentenceFormat:PlaceholderBalanceSource.kt:PlaceholderBalanceSource$* プレイヤーの残高を取得する * * @param playerUniqueId プレイヤーの Minecraft UUID * @param currencyId 通貨ID * @return 残高。アカウントが無い・取得に失敗した場合は null</ID>
+    <ID>EndOfSentenceFormat:PlaceholderBalanceSource.kt:PlaceholderBalanceSource$* プレースホルダーが参照する残高・通貨の取得元 * * Paper と Velocity で残高の取得方法が異なるため、プラットフォームごとに実装する（Strategy パターン）。 * プレースホルダーの描画中に呼ばれるため、実装は例外を投げずに null を返すこと。</ID>
+    <ID>EndOfSentenceFormat:PlaceholderBalanceSource.kt:PlaceholderBalanceSource$* 名前で通貨を取得する * * @param name 通貨名 * @return 通貨。存在しなければ null</ID>
+    <ID>EndOfSentenceFormat:PlayerTarget.kt:PlayerTarget$ 入力がエンティティセレクタ（`@` で始まる）かどうか </ID>
+    <ID>EndOfSentenceFormat:PlayerTarget.kt:PlayerTarget$* コマンドの対象プレイヤーの指定（プレイヤー名、またはエンティティセレクタ） * * 入力の解析時点ではプレイヤーを解決せず、実行時に [TargetAccountResolver] で解決する。 * これにより、オフラインプレイヤーの名前とセレクタ（`@a` など）の両方を受け付けられる。 * * </ID>
+    <ID>EndOfSentenceFormat:PlayerTargetParser.kt:PlayerTargetParser$* [PlayerTarget] を解析する Cloud のパーサー * * 空白までの1単語をそのまま受け取る。Brigadier 上では Paper のプレイヤーセレクタ引数に * 対応付けて登録するため（[party.morino.kerria.paper.Kerria] 参照）、クライアントでは * セレクタやプレイヤー名の補完が表示され、`@` を含む入力も Brigadier の解析を通過できる。 * * @param C コマンド送信者の型</ID>
+    <ID>EndOfSentenceFormat:QuickShopHikariAddon.kt:QuickShopHikariAddon$* QuickShop-Hikari 連携アドオン * * QuickShop のショップでの購入・売却の内容（誰が・誰のショップで・何を・何個）を、 * Kerria の取引ログのメッセージとして記録する。 * Kerria と QuickShop-Hikari は paper-plugin.yml の dependencies で必須にしているため、ここでは存在確認をしない。</ID>
+    <ID>EndOfSentenceFormat:ReloadCommand.kt:ReloadCommand$* プラグイン再読み込みコマンド * * /kerria reload - 設定ファイルとメッセージファイルをディスクから再読み込みする</ID>
+    <ID>EndOfSentenceFormat:ShopTrade.kt:ShopTrade$* QuickShop のショップで行われた 1 回の取引の内容 * * QuickShop の型に依存させず、取引メッセージの組み立てを単体でテストできるようにするためのデータクラス。 * * </ID>
+    <ID>EndOfSentenceFormat:ShopTradeListener.kt:* ログに使うアイテム名を決める * * custom_name、item_name の順に使い、どちらも無ければアイテムの ID を使う。 * 翻訳キーになってしまうため、バニラの名前（effectiveName など）は使わない。 * * @param customName custom_name コンポーネント * @param itemName item_name コンポーネント * @param typeKey アイテムの ID * @return ログに使うアイテム名</ID>
+    <ID>EndOfSentenceFormat:ShopTradeListener.kt:* 取引されたアイテムの個数を求める * * QuickShop のイベントの数量はショップの単位（スタックショップではまとまりの数）なので、 * 1 単位あたりのアイテム数を掛けてアイテムの個数にする。 * * @param tradeAmount イベントの取引数量（ショップの単位） * @param stackingAmount 1 単位あたりのアイテム数（スタックショップでなければ 1） * @return 取引されたアイテムの個数</ID>
+    <ID>EndOfSentenceFormat:ShopTradeListener.kt:ShopTradeListener$* アイテムの表示名を取得する * * custom_name、item_name の順に使い、どちらも無ければアイテムの ID を使う。</ID>
+    <ID>EndOfSentenceFormat:ShopTradeListener.kt:ShopTradeListener$* プレイヤーから見た取引の種類を判定する * * 買取ショップ（isBuying）ではプレイヤーがアイテムを売り、それ以外（販売ショップ）では購入する。</ID>
+    <ID>EndOfSentenceFormat:ShopTradeListener.kt:ShopTradeListener$* 取引前に、これから行われる Vault 取引のメッセージを設定する * * 他のプラグインによるキャンセルや金額の変更が確定した後に動くよう、MONITOR で受け取る。</ID>
+    <ID>EndOfSentenceFormat:ShopTradeListener.kt:ShopTradeListener$* 取引成功後に、設定したメッセージを解除する * * このイベントは送金の完了後に呼ばれるため、他のリスナーより先に解除する。</ID>
+    <ID>EndOfSentenceFormat:ShopTradeMessageFactory.kt:ShopTradeMessageFactory$* QuickShop の取引内容から、Kerria の取引ログに記録するメッセージを組み立てる * * 1 回の取引で、購入者の引き落とし・オーナーへの入金・税金の支払いがそれぞれ別の取引ログになるため、 * どのログから見ても誰と誰の何の取引か分かるよう、両者の名前を含める。</ID>
+    <ID>EndOfSentenceFormat:ShopTradeMessageFactory.kt:ShopTradeMessageFactory$* 取引ログに記録するメッセージを組み立てる * * @param trade 取引の内容 * @return 取引ログに記録するメッセージ（プレーンテキスト）</ID>
+    <ID>EndOfSentenceFormat:ShopTradeType.kt:ShopTradeType$* ショップを利用したプレイヤーから見た取引の種類</ID>
+    <ID>EndOfSentenceFormat:TargetAccountResolver.kt:TargetAccountResolver$* コマンドの実行コンテキストから、対象アカウントの一覧を解決する * * `/execute as &lt;entity> run ...` で実行者が変更されている場合も `@s` や `@p` が * 実行者を基準に解決されるよう、セレクタの基準には [CommandSourceStack.getExecutor] を優先し、 * 実行者がいない場合のみ [CommandSourceStack.getSender] を使う。 * なお `Bukkit.selectEntities` は送信者の位置を基準にするため、`at` / `positioned` で * 実行者と異なる位置を指定した場合の位置は反映されない。 * * @param api Kerria の公開API * @param stack コマンドの実行コンテキスト * @param target 対象の指定 * @return 解決したアカウントの一覧（該当なしの場合は空） * @throws IllegalArgumentException セレクタの構文が不正な場合</ID>
+    <ID>EndOfSentenceFormat:TargetAccountResolver.kt:TargetAccountResolver$* コマンドの対象プレイヤーをアカウントとして解決するヘルパー * * Bukkit の `getOfflinePlayerIfCached` はプロファイルキャッシュに無いオフラインプレイヤーに対して * null を返すため、キャッシュされていないプレイヤーをコマンドの対象にできない問題があった。 * このヘルパーは Kerria が保持するアカウント名から解決することで、その問題を回避する。</ID>
+    <ID>EndOfSentenceFormat:TargetAccountResolver.kt:TargetAccountResolver$* セレクタの基準となる送信者を返す（実行者がいればそれを優先する）</ID>
+    <ID>EndOfSentenceFormat:TargetAccountResolver.kt:TargetAccountResolver$* セレクタをメインスレッドで解決してプレイヤーの一覧を返す * * コマンドは非同期に実行されるため、エンティティへアクセスするセレクタの解決は * メインスレッドに委ねる（非同期スレッドからの呼び出しはブロックして結果を待つ）。</ID>
+    <ID>EndOfSentenceFormat:TargetAccountResolver.kt:TargetAccountResolver$* プレイヤー名から対象アカウントを解決する * * オンラインプレイヤーは最新の UUID から、オフラインプレイヤーは Kerria のアカウント名から * 解決する。これにより、サーバーのプロファイルキャッシュに無いオフラインプレイヤーでも、 * Kerria のアカウントを持っていれば対象にできる。 * * @param api Kerria の公開API * @param name 対象プレイヤー名 * @return 解決したアカウント。存在しない場合は null</ID>
+    <ID>EndOfSentenceFormat:TargetAccountResolver.kt:TargetAccountResolver$* プレイヤー名またはセレクタから対象アカウントの一覧を解決する * * プレイヤー名の場合は [resolve] と同じく最大1件を返す。セレクタの場合は該当する * オンラインプレイヤーのうち、Kerria のアカウントを持つプレイヤーをすべて返す。 * * @param api Kerria の公開API * @param sender セレクタの基準となるコマンド送信者（`@p` や `@s` の解決に使う） * @param target 対象の指定 * @return 解決したアカウントの一覧（該当なしの場合は空） * @throws IllegalArgumentException セレクタの構文が不正な場合</ID>
+    <ID>EndOfSentenceFormat:TopCommand.kt:TopCommand$* 残高ランキングコマンド * * /kerria top [currencyId] [page]</ID>
+    <ID>EndOfSentenceFormat:TopCommand.kt:TopCommand.Companion$* 入力されたページ番号を 1..[MAX_PAGE] の範囲に収める * * 上限を超えるページはオフセットが負の値にオーバーフローし、DB によってはエラーや * 1ページ目の誤表示になるため、範囲外のページは空のページとして扱われる位置に丸める。</ID>
+    <ID>EndOfSentenceFormat:TransactionContext.kt:TransactionContext$* ブロックの実行中だけメッセージを設定する * * ブロックの終了後は、入れ子で呼ばれた場合も含めて元のメッセージに戻す。 * * @param message 取引に付けるメッセージ（プレーンテキスト） * @param block メッセージを付けたい取引を行う処理 * @return ブロックの戻り値</ID>
+    <ID>EndOfSentenceFormat:TransactionContext.kt:TransactionContext$* 取引に付けるメッセージを、呼び出し元のスレッドに一時的に設定するためのコンテキスト * * Vault 経由の取引（`depositPlayer` / `withdrawPlayer` など）にはメッセージを渡す引数が無いため、 * ショッププラグインのアドオンなどが「この後の取引は何のための取引か」をここに設定しておくと、 * Kerria が取引ログを記録するときにそのメッセージを付ける。 * * メッセージはスレッドごとに保持されるため、別スレッドで行われる他のプラグインの取引には付かない。 * メッセージはプレーンテキストとして扱われ、MiniMessage のタグは解釈されない。 * * ```kotlin * // ブロック内で行われた取引にメッセージを付ける * TransactionContext.withMessage("ダイヤモンド ×16 を購入") { * economy.withdrawPlayer(player, 100.0) * } * ``` * * イベントをまたいで処理が進む場合（取引前イベントで設定し、取引後イベントで解除する等）は、 * [setMessage] と [clear] を使う。解除し忘れると後続の取引にもメッセージが付くため、必ず [clear] を呼ぶこと。</ID>
+    <ID>EndOfSentenceFormat:TransactionContext.kt:TransactionContext$* 現在のスレッドで以降に行われる取引のメッセージを設定する * * @param message 取引に付けるメッセージ（プレーンテキスト）</ID>
+    <ID>EndOfSentenceFormat:TransactionContext.kt:TransactionContext$* 現在のスレッドに設定されているメッセージを取得する * * @return 設定されているメッセージ。未設定なら null</ID>
+    <ID>EndOfSentenceFormat:TransactionContext.kt:TransactionContext$* 現在のスレッドに設定されているメッセージを解除する</ID>
+    <ID>EndOfSentenceFormat:TransactionLog.kt:TransactionLog$* 取引ログを表現する不変データクラス * * </ID>
+    <ID>EndOfSentenceFormat:TransactionLogRepository.kt:TransactionLogRepository$* ResultRow を TransactionLog data class に変換する</ID>
+    <ID>EndOfSentenceFormat:TransactionLogRepository.kt:TransactionLogRepository$* 取引ログのDB操作を集約するリポジトリ</ID>
+    <ID>EndOfSentenceFormat:TransactionLogRepository.kt:TransactionLogRepository$* 取引ログを記録する</ID>
+    <ID>EndOfSentenceFormat:TransactionLogRepository.kt:TransactionLogRepository$* 指定アカウントの取引履歴を取得する（送金元 or 送金先のいずれか）</ID>
+    <ID>EndOfSentenceFormat:TransactionLogRepository.kt:TransactionLogRepository$* 指定日時より前の取引ログの件数を数える</ID>
+    <ID>EndOfSentenceFormat:TransactionLogRepository.kt:TransactionLogRepository$* 指定日時より前の取引ログを削除する * * @return 削除した件数</ID>
+    <ID>EndOfSentenceFormat:TransactionLogTable.kt:TransactionLogTable$* 取引ログテーブルの定義 * * 送金元・送金先のアカウント、通貨、金額、時刻を記録する。</ID>
+    <ID>EndOfSentenceFormat:TransactionMessageFormatter.kt:TransactionMessageFormatter$ 取引ログの message カラム（varchar(512)）に収まる最大文字数 </ID>
+    <ID>EndOfSentenceFormat:TransactionMessageFormatter.kt:TransactionMessageFormatter$* プレイヤーが入力したプレーンテキストを保存形式に変換する * * MiniMessage のタグをエスケープし、表示時にタグとして解釈されないようにする。 * * @param raw プレイヤーが入力したメッセージ * @return 保存形式（エスケープ済み MiniMessage）の文字列</ID>
+    <ID>EndOfSentenceFormat:TransactionMessageFormatter.kt:TransactionMessageFormatter$* 保存形式の文字列が取引ログに保存できる長さかどうかを判定する * * @param stored 保存形式の文字列 * @return 空でなく最大長以下であれば true</ID>
+    <ID>EndOfSentenceFormat:TransactionMessageFormatter.kt:TransactionMessageFormatter$* 保存形式の文字列を、全タグを解釈してコンポーネントに変換する * * 管理者が指定したメッセージを受取人へ通知する際に使う。 * * @param stored 保存形式の文字列 * @return 装飾済みのコンポーネント</ID>
+    <ID>EndOfSentenceFormat:TransactionMessageFormatter.kt:TransactionMessageFormatter$* 保存形式の文字列を、装飾系タグのみ解釈してコンポーネントに変換する * * 取引履歴など、記録元を問わずメッセージを表示する際に使う。 * * @param stored 保存形式の文字列 * @return 装飾済みのコンポーネント</ID>
+    <ID>EndOfSentenceFormat:TransactionMessageFormatter.kt:TransactionMessageFormatter$* 取引メッセージ（`--message` で指定するメモ）の保存形式への変換と表示を担うヘルパー * * 取引メッセージは MiniMessage 形式の文字列として取引ログに保存する。 * - プレイヤーが指定したメッセージ（/pay）はタグをエスケープして保存し、プレーンテキストとして扱う * - 管理者が指定したメッセージ（/kerria give など）はそのまま保存し、MiniMessage として扱う * * 保存形式を MiniMessage に統一することで、取引履歴ではどちらも同じ方法で表示できる。</ID>
+    <ID>EndOfSentenceFormat:TransactionMessageFormatter.kt:TransactionMessageFormatter$* 管理者が入力した MiniMessage を保存形式に変換する * * @param raw 管理者が入力した MiniMessage 文字列 * @return 保存形式の文字列（前後の空白のみ除去する）</ID>
+    <ID>EndOfSentenceFormat:UuidV7.kt:UuidV7$* UUID v7（RFC 9562）を生成するユーティリティ * * 先頭 48 ビットが Unix 時刻（ミリ秒）になるため、作成順に並び、主キーとして使ったときにインデックスが断片化しにくい。 * Kerria が採番する ID（アカウントID など）に使い、Minecraft のプレイヤー UUID（v4）と区別できるようにする。</ID>
+    <ID>EndOfSentenceFormat:UuidV7.kt:UuidV7$* 現在時刻を元に UUID v7 を生成する * * @param epochMillis 埋め込む Unix 時刻（ミリ秒）。テスト用に指定できる * @return 生成した UUID v7</ID>
+    <ID>EndOfSentenceFormat:VKerriaCommand.kt:VKerriaCommand$ 金額を通貨フォーマットで文字列化する（通貨情報が無ければ素の数値） </ID>
+    <ID>EndOfSentenceFormat:VKerriaCommand.kt:VKerriaCommand$* Velocity 側の `/vkerria` コマンド * * `balance` と `pay` のサブコマンドを提供し、共有DBを通じてクロスサーバーで動作する。 * Paper 側の `/kerria` とラベルを分けるのは、プロキシに同名のコマンドがあると * プロキシがコマンドを先に処理し、Paper 側の `/kerria` が実行できなくなるため。 * * `pay` は Paper の `/pay` と同じ `kerria.pay` パーミッションを要求する。 * `balance` はパーミッションを確認しない。</ID>
+    <ID>EndOfSentenceFormat:VKerriaCommand.kt:VKerriaCommand$* 送金先のプレイヤーを解決する * * プロキシにオンラインのプレイヤーは現在の UUID でアカウントを引く。 * 保存されたアカウント名は改名後も更新されないため、名前だけで引くと * 同じ名前を以前使っていた別プレイヤーのアカウントを選ぶおそれがある。 * オフラインのプレイヤーに限り、保存されたアカウント名で検索する * （名前が曖昧な場合は null が返り、見つからない扱いになる）。</ID>
+    <ID>EndOfSentenceFormat:VKerriaCommand.kt:VKerriaCommand.Companion$ `/vkerria pay` に必要なパーミッション（Paper の `/pay` と同じノード） </ID>
+    <ID>EndOfSentenceFormat:VKerriaCommand.kt:VKerriaCommand.Companion$ プロキシに登録するコマンドのラベル </ID>
+    <ID>EndOfSentenceFormat:VKerriaCommand.kt:VKerriaCommand.PayTarget$ 送金先として解決したプレイヤー </ID>
+    <ID>EndOfSentenceFormat:VaultEconomy.kt:VaultEconomy$ UUID からアカウントの実際の残高（丸める前）を取得する。取得できなければ null </ID>
+    <ID>EndOfSentenceFormat:VaultEconomy.kt:VaultEconomy$ UUID からアカウントの残高を取得する </ID>
+    <ID>EndOfSentenceFormat:VaultEconomy.kt:VaultEconomy$ UUID から入金する </ID>
+    <ID>EndOfSentenceFormat:VaultEconomy.kt:VaultEconomy$ UUID から出金する </ID>
+    <ID>EndOfSentenceFormat:VaultEconomy.kt:VaultEconomy$ UUID が銀行のメンバーか判定する </ID>
+    <ID>EndOfSentenceFormat:VaultEconomy.kt:VaultEconomy$ UUID が銀行の所有者か判定する </ID>
+    <ID>EndOfSentenceFormat:VaultEconomy.kt:VaultEconomy$ UUID を所有者として銀行を作成する </ID>
+    <ID>EndOfSentenceFormat:VaultEconomy.kt:VaultEconomy$ デフォルト通貨IDを取得するヘルパー </ID>
+    <ID>EndOfSentenceFormat:VaultEconomy.kt:VaultEconomy$ 失敗レスポンスを生成する </ID>
+    <ID>EndOfSentenceFormat:VaultEconomy.kt:VaultEconomy$ 実際に増減した金額（DB の桁数で切り捨て後）を Double で返す </ID>
+    <ID>EndOfSentenceFormat:VaultEconomy.kt:VaultEconomy$ 成功レスポンスを生成する </ID>
+    <ID>EndOfSentenceFormat:VaultEconomy.kt:VaultEconomy$* UUID のアカウントが指定額以上を所持しているか判定する * * 出金時と同じく、金額を DB の桁数で切り捨ててから実際の残高と比較する。</ID>
+    <ID>EndOfSentenceFormat:VaultEconomy.kt:VaultEconomy$* Vault Economy API のブリッジ実装 * * EconomyManager に委譲して Vault API を実現する。 * * Vault から渡される double の金額は [BigDecimal.valueOf] で変換し、EconomyManager 側で * DB の小数桁数（4 桁）に切り捨てる。Vault へ返す残高は通貨の小数桁数で切り捨て、 * 実際の残高より多く見えないようにする。</ID>
+    <ID>EndOfSentenceFormat:VaultEconomy.kt:VaultEconomy$* アカウントが無い場合だけ作成する * * 既存アカウントに対して getOrCreateAccount を呼ぶと、Bukkit のキャッシュにある古い名前で * アカウント名が上書きされ、現在その名前を使っているプレイヤーから名前を奪ってしまう。 * 名前の更新は参加時の処理に任せ、ここでは存在確認だけを行う。</ID>
+    <ID>EndOfSentenceFormat:VaultEconomy.kt:VaultEconomy$* 残高を通貨の小数桁数で切り捨てて Double に変換する * * 四捨五入すると実際より多い残高を返し、has() が true でも出金に失敗することがあるため切り捨てる。</ID>
+    <ID>EndOfSentenceFormat:VaultEconomy.kt:VaultEconomy$* 現在のスレッドの [TransactionContext] に設定されたメッセージを、取引ログの保存形式に変換する * * 他のプラグインが設定したメッセージのため、プレーンテキストとして扱い（タグはエスケープ）、 * 取引ログのカラムに収まらない長さは切り詰める。 * * @return 保存形式のメッセージ。未設定・空の場合は null</ID>
+    <ID>EndOfSentenceFormat:VelocityConfig.kt:VelocityConfig$* Velocity プラグインの設定 * * Paper 側と同じ共有データベース（PostgreSQL 推奨）へ接続することで、 * サーバーをまたいだ残高の参照・送金を可能にする。 * * </ID>
+    <ID>EndOfSentenceFormat:VelocityConfigManager.kt:VelocityConfigManager$* Velocity の設定ファイル（config.conf）の読み込みを行う</ID>
+    <ID>EndOfSentenceFormat:VelocityConfigManager.kt:VelocityConfigManager$* データディレクトリから設定を読み込む（無ければコメント付きの既定ファイルを書き出す）</ID>
+    <ID>EndOfSentenceFormat:VelocityPlaceholderBalanceSource.kt:VelocityPlaceholderBalanceSource$* Velocity 用のプレースホルダーの残高取得元 * * 共有データベースから直接取得する。デフォルト通貨はプロキシの設定（default-currency-id）に従う。 * * </ID>
+    <ID>ExpressionBodySyntax:PlayerTargetParser.kt:PlayerTargetParser$return SELECTORS + Bukkit.getOnlinePlayers().map { it.name }</ID>
+    <ID>LabeledExpression:AccountManagerImpl.kt:AccountManagerImpl$@transaction</ID>
+    <ID>LabeledExpression:BankManagerImpl.kt:BankManagerImpl$@transaction</ID>
+    <ID>LabeledExpression:CrossServerEconomy.kt:CrossServerEconomy$@transaction</ID>
+    <ID>LabeledExpression:CurrencyManagerImpl.kt:CurrencyManagerImpl$@transaction</ID>
+    <ID>LabeledExpression:DatabaseInitializer.kt:DatabaseInitializer$@transaction</ID>
+    <ID>LateinitUsage:Kerria.kt:Kerria$private lateinit var accountManager: AccountManager</ID>
+    <ID>LateinitUsage:Kerria.kt:Kerria$private lateinit var bankManager: BankManager</ID>
+    <ID>LateinitUsage:Kerria.kt:Kerria$private lateinit var currencyManager: CurrencyManager</ID>
+    <ID>LateinitUsage:Kerria.kt:Kerria$private lateinit var economyManager: EconomyManager</ID>
+    <ID>LateinitUsage:Kerria.kt:Kerria$private lateinit var exchangeRateManager: ExchangeRateManager</ID>
+    <ID>LateinitUsage:Kerria.kt:Kerria$private lateinit var logManager: LogManager</ID>
+    <ID>LongMethod:ExchangeRateManagerImpl.kt:ExchangeRateManagerImpl$override fun convert: Either&lt;KerriaError, BigDecimal></ID>
+    <ID>LongMethod:PayCommand.kt:PayCommand$@Command("pay &lt;player> &lt;amount> [currencyId]") @Command("kerria pay &lt;player> &lt;amount> [currencyId]") @Permission("kerria.pay") @Suppress("UnstableApiUsage") fun pay</ID>
+    <ID>MagicNumber:CurrencyFormatter.kt:CurrencyFormatter$3</ID>
+    <ID>MaxLineLength:BalancePlaceholderFormatter.kt:BalancePlaceholderFormatter$)</ID>
+    <ID>MaxLineLength:BankManagerImpl.kt:BankManagerImpl$)</ID>
+    <ID>MaxLineLength:CrossServerEconomy.kt:CrossServerEconomy$fun</ID>
+    <ID>MaxLineLength:DatabaseInitializer.kt:DatabaseInitializer$fun</ID>
+    <ID>MaxLineLength:DatabaseInitializer.kt:DatabaseInitializer$log("PostgreSQL database connected with HikariCP! (pool: ${pool.maximumPoolSize} max, ${pool.minimumIdle} idle)")</ID>
+    <ID>MaxLineLength:HoconConfigLoader.kt:HoconConfigLoader$private</ID>
+    <ID>MaxLineLength:HoconConfigLoader.kt:HoconConfigLoader$val changed = flatten(hocon.encodeToConfig(serializer, value)).filter { (path, rendered) -> before[path] != rendered }</ID>
+    <ID>MaxLineLength:PayCommand.kt:PayCommand$withTransactionMessage("pay.received", storedMessage, "player" to sender.name, "amount" to formatted)</ID>
+    <ID>MaxLineLength:ShopTradeListener.kt:ShopTradeListener$private</ID>
+    <ID>MaxLineLength:TransactionLogRepository.kt:TransactionLogRepository$fun</ID>
+    <ID>MaxLineLength:VKerriaCommand.kt:VKerriaCommand$private</ID>
+    <ID>MaxLineLength:VaultEconomy.kt:VaultEconomy$override</ID>
+    <ID>MaxLineLength:VaultEconomy.kt:VaultEconomy$private</ID>
+    <ID>OutdatedDocumentation:Config.kt:DatabaseConfig</ID>
+    <ID>OutdatedDocumentation:HoconConfigLoader.kt:HoconConfigLoader</ID>
+    <ID>OutdatedDocumentation:HoconConfigLoader.kt:HoconConfigLoader$fun &lt;T> load: T</ID>
+    <ID>OutdatedDocumentation:HoconConfigLoader.kt:HoconConfigLoader$fun &lt;T> save</ID>
+    <ID>OutdatedDocumentation:LogCommand.kt:LogCommand$private fun showLogs</ID>
+    <ID>OutdatedDocumentation:ShopTradeListener.kt:ShopTradeListener : Listener</ID>
+    <ID>OutdatedDocumentation:TransactionContext.kt:TransactionContext$@JvmStatic fun &lt;T> withMessage: T</ID>
+    <ID>OutdatedDocumentation:VelocityPlaceholderBalanceSource.kt:VelocityPlaceholderBalanceSource : PlaceholderBalanceSource</ID>
+    <ID>ReturnCount:AdminEconomyCommand.kt:AdminEconomyCommand$@Suppress("UnstableApiUsage") private fun execute</ID>
+    <ID>ReturnCount:BalanceCommand.kt:BalanceCommand$@Command("balance [currencyId]") @Command("bal [currencyId]") @Command("kerria balance [currencyId]") @Permission("kerria.balance") @Suppress("UnstableApiUsage") fun balance</ID>
+    <ID>ReturnCount:ConvertCommand.kt:ConvertCommand$@Command("convert &lt;amount> &lt;fromCurrency> &lt;toCurrency>") @Permission("kerria.convert") @Suppress("UnstableApiUsage") fun convert</ID>
+    <ID>ReturnCount:CurrencyCommand.kt:CurrencyCommand$@Command("edit &lt;name> &lt;property> &lt;newValue>") @Permission("kerria.admin.currency") @Suppress("UnstableApiUsage") fun edit</ID>
+    <ID>ReturnCount:EconomyManagerImpl.kt:EconomyManagerImpl$override fun deposit: Either&lt;KerriaError, BigDecimal></ID>
+    <ID>ReturnCount:EconomyManagerImpl.kt:EconomyManagerImpl$override fun setBalance: Either&lt;KerriaError, BigDecimal></ID>
+    <ID>ReturnCount:EconomyManagerImpl.kt:EconomyManagerImpl$override fun transfer: Either&lt;KerriaError, Unit></ID>
+    <ID>ReturnCount:EconomyManagerImpl.kt:EconomyManagerImpl$override fun withdraw: Either&lt;KerriaError, BigDecimal></ID>
+    <ID>ReturnCount:ExchangeRateManagerImpl.kt:ExchangeRateManagerImpl$override fun convert: Either&lt;KerriaError, BigDecimal></ID>
+    <ID>ReturnCount:ExchangeRateManagerImpl.kt:ExchangeRateManagerImpl$override fun setRate: Either&lt;KerriaError, Unit></ID>
+    <ID>ReturnCount:HoconConfigLoader.kt:HoconConfigLoader$private fun isExpected: Boolean</ID>
+    <ID>ReturnCount:KerriaPlaceholders.kt:KerriaPlaceholders$private fun resolveBalance: String</ID>
+    <ID>ReturnCount:KerriaVelocity.kt:KerriaVelocity$@Subscribe fun onProxyInitialize</ID>
+    <ID>ReturnCount:LogCommand.kt:LogCommand$@Command("log clear &lt;days>") // ログの削除は取り消せないため、他プレイヤーの履歴の閲覧（kerria.admin.log）とは別の権限にする @Permission("kerria.admin.log.clear") @Suppress("UnstableApiUsage") fun clear</ID>
+    <ID>ReturnCount:PayCommand.kt:PayCommand$@Command("pay &lt;player> &lt;amount> [currencyId]") @Command("kerria pay &lt;player> &lt;amount> [currencyId]") @Permission("kerria.pay") @Suppress("UnstableApiUsage") fun pay</ID>
+    <ID>ReturnCount:TopCommand.kt:TopCommand$@Command("top [currencyId] [page]") @Permission("kerria.top") @Suppress("UnstableApiUsage") fun top</ID>
+    <ID>ReturnCount:VKerriaCommand.kt:VKerriaCommand$private fun handlePay</ID>
+    <ID>ReturnCount:VaultEconomy.kt:VaultEconomy$override fun createBank: EconomyResponse</ID>
+    <ID>ReturnCount:VaultEconomy.kt:VaultEconomy$override fun depositPlayer: EconomyResponse</ID>
+    <ID>ReturnCount:VaultEconomy.kt:VaultEconomy$override fun format: String</ID>
+    <ID>ReturnCount:VaultEconomy.kt:VaultEconomy$override fun isBankOwner: EconomyResponse</ID>
+    <ID>ReturnCount:VaultEconomy.kt:VaultEconomy$override fun withdrawPlayer: EconomyResponse</ID>
+    <ID>ReturnCount:VaultEconomy.kt:VaultEconomy$private fun contextMessage: String?</ID>
+    <ID>ReturnCount:VaultEconomy.kt:VaultEconomy$private fun depositByUuid: EconomyResponse</ID>
+    <ID>ReturnCount:VaultEconomy.kt:VaultEconomy$private fun withdrawByUuid: EconomyResponse</ID>
+    <ID>StringLiteralDuplication:AdminEconomyCommand.kt:AdminEconomyCommand$"amount"</ID>
+    <ID>StringLiteralDuplication:AdminEconomyCommand.kt:AdminEconomyCommand$"player"</ID>
+    <ID>StringLiteralDuplication:ConvertCommand.kt:ConvertCommand$"currency.not-found"</ID>
+    <ID>StringLiteralDuplication:ConvertCommand.kt:ConvertCommand$"error"</ID>
+    <ID>StringLiteralDuplication:CurrencyCommand.kt:CurrencyCommand$"currency.not-found"</ID>
+    <ID>StringLiteralDuplication:CurrencyCommand.kt:CurrencyCommand$"error"</ID>
+    <ID>StringLiteralDuplication:CurrencyCommand.kt:CurrencyCommand$"symbol"</ID>
+    <ID>StringLiteralDuplication:EconomyManagerImpl.kt:EconomyManagerImpl$"Transaction cancelled by event"</ID>
+    <ID>StringLiteralDuplication:ExchangeRateManagerImpl.kt:ExchangeRateManagerImpl$"Kerria"</ID>
+    <ID>StringLiteralDuplication:PayCommand.kt:PayCommand$"player"</ID>
+    <ID>StringLiteralDuplication:VaultEconomy.kt:VaultEconomy$"Player name is null"</ID>
+    <ID>StringLiteralDuplication:VaultEconomy.kt:VaultEconomy$"Player not found"</ID>
+    <ID>StringLiteralDuplication:VaultEconomy.kt:VaultEconomy$"Vault"</ID>
+    <ID>ThrowsCount:EconomyManagerImpl.kt:EconomyManagerImpl$override fun transfer: Either&lt;KerriaError, Unit></ID>
+    <ID>ThrowsCount:EconomyManagerImpl.kt:EconomyManagerImpl$override fun withdraw: Either&lt;KerriaError, BigDecimal></ID>
+    <ID>ThrowsCount:ExchangeRateManagerImpl.kt:ExchangeRateManagerImpl$override fun convert: Either&lt;KerriaError, BigDecimal></ID>
+    <ID>TooGenericExceptionCaught:ConfigManagerImpl.kt:ConfigManagerImpl$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:CrossServerEconomy.kt:CrossServerEconomy$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Kerria.kt:Kerria$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:KerriaVelocity.kt:KerriaVelocity$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:MessageManagerImpl.kt:MessageManagerImpl$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:VelocityConfigManager.kt:VelocityConfigManager$e: Exception</ID>
+    <ID>TooManyFunctions:AccountRepository.kt:AccountRepository</ID>
+    <ID>TooManyFunctions:BankManagerImpl.kt:BankManagerImpl : BankManagerKoinComponent</ID>
+    <ID>TooManyFunctions:Kerria.kt:Kerria : SuspendingJavaPluginKerriaAPI</ID>
+    <ID>TooManyFunctions:VaultEconomy.kt:VaultEconomy : AbstractEconomyKoinComponent</ID>
+    <ID>UnderscoresInNumericLiterals:Config.kt:ConnectionPoolConfig$1800000</ID>
+    <ID>UnderscoresInNumericLiterals:Config.kt:ConnectionPoolConfig$30000</ID>
+    <ID>UnderscoresInNumericLiterals:Config.kt:ConnectionPoolConfig$600000</ID>
+    <ID>UndocumentedPublicClass:BankRepository.kt:BankRepository$Companion</ID>
+    <ID>UndocumentedPublicClass:CrossServerEconomy.kt:CrossServerEconomy.TransferResult$AccountNotFound : TransferResult</ID>
+    <ID>UndocumentedPublicClass:CrossServerEconomy.kt:CrossServerEconomy.TransferResult$Error : TransferResult</ID>
+    <ID>UndocumentedPublicClass:CrossServerEconomy.kt:CrossServerEconomy.TransferResult$InsufficientFunds : TransferResult</ID>
+    <ID>UndocumentedPublicClass:CrossServerEconomy.kt:CrossServerEconomy.TransferResult$Success : TransferResult</ID>
+    <ID>UndocumentedPublicClass:KerriaBootstrap.kt:KerriaBootstrap$Companion</ID>
+    <ID>UndocumentedPublicClass:KerriaTransactionCompletedEvent.kt:KerriaTransactionCompletedEvent$Companion</ID>
+    <ID>UndocumentedPublicClass:KerriaTransactionEvent.kt:KerriaTransactionEvent$Companion</ID>
+    <ID>UndocumentedPublicClass:LogCommand.kt:LogCommand$Companion</ID>
+    <ID>UndocumentedPublicClass:MessageManagerImpl.kt:MessageManagerImpl$Companion</ID>
+    <ID>UndocumentedPublicClass:PlayerTargetParser.kt:PlayerTargetParser$Companion</ID>
+    <ID>UndocumentedPublicClass:VKerriaCommand.kt:VKerriaCommand$Companion</ID>
+    <ID>UndocumentedPublicFunction:AdminEconomyCommand.kt:AdminEconomyCommand$@Command("give &lt;player> &lt;amount> [currencyId]") @Permission("kerria.admin.economy") @Suppress("UnstableApiUsage") fun give</ID>
+    <ID>UndocumentedPublicFunction:AdminEconomyCommand.kt:AdminEconomyCommand$@Command("set &lt;player> &lt;amount> [currencyId]") @Permission("kerria.admin.economy") @Suppress("UnstableApiUsage") fun set</ID>
+    <ID>UndocumentedPublicFunction:AdminEconomyCommand.kt:AdminEconomyCommand$@Command("take &lt;player> &lt;amount> [currencyId]") @Permission("kerria.admin.economy") @Suppress("UnstableApiUsage") fun take</ID>
+    <ID>UndocumentedPublicFunction:BalanceCommand.kt:BalanceCommand$@Command("balance [currencyId]") @Command("bal [currencyId]") @Command("kerria balance [currencyId]") @Permission("kerria.balance") @Suppress("UnstableApiUsage") fun balance</ID>
+    <ID>UndocumentedPublicFunction:ConvertCommand.kt:ConvertCommand$@Command("convert &lt;amount> &lt;fromCurrency> &lt;toCurrency>") @Permission("kerria.convert") @Suppress("UnstableApiUsage") fun convert</ID>
+    <ID>UndocumentedPublicFunction:ConvertCommand.kt:ConvertCommand$@Command("rate delete &lt;fromCurrency> &lt;toCurrency>") @Permission("kerria.admin.currency") @Suppress("UnstableApiUsage") fun deleteRate</ID>
+    <ID>UndocumentedPublicFunction:ConvertCommand.kt:ConvertCommand$@Command("rate list") @Permission("kerria.admin.currency") @Suppress("UnstableApiUsage") fun listRates</ID>
+    <ID>UndocumentedPublicFunction:ConvertCommand.kt:ConvertCommand$@Command("rate set &lt;fromCurrency> &lt;toCurrency> &lt;rate>") @Permission("kerria.admin.currency") @Suppress("UnstableApiUsage") fun setRate</ID>
+    <ID>UndocumentedPublicFunction:CurrencyCommand.kt:CurrencyCommand$@Command("create &lt;name> &lt;symbol> [decimals]") @Permission("kerria.admin.currency") @Suppress("UnstableApiUsage") fun create</ID>
+    <ID>UndocumentedPublicFunction:CurrencyCommand.kt:CurrencyCommand$@Command("default &lt;name>") @Permission("kerria.admin.currency") @Suppress("UnstableApiUsage") fun default</ID>
+    <ID>UndocumentedPublicFunction:CurrencyCommand.kt:CurrencyCommand$@Command("delete &lt;name>") @Permission("kerria.admin.currency") @Suppress("UnstableApiUsage") fun delete</ID>
+    <ID>UndocumentedPublicFunction:CurrencyCommand.kt:CurrencyCommand$@Command("edit &lt;name> &lt;property> &lt;newValue>") @Permission("kerria.admin.currency") @Suppress("UnstableApiUsage") fun edit</ID>
+    <ID>UndocumentedPublicFunction:CurrencyCommand.kt:CurrencyCommand$@Command("info &lt;name>") @Permission("kerria.admin.currency") @Suppress("UnstableApiUsage") fun info</ID>
+    <ID>UndocumentedPublicFunction:CurrencyCommand.kt:CurrencyCommand$@Command("list") @Permission("kerria.admin.currency") @Suppress("UnstableApiUsage") fun list</ID>
+    <ID>UndocumentedPublicFunction:KerriaVelocity.kt:KerriaVelocity$@Subscribe fun onProxyInitialize</ID>
+    <ID>UndocumentedPublicFunction:LogCommand.kt:LogCommand$@Command("log [page]") @Permission("kerria.log") @Suppress("UnstableApiUsage") fun logSelf</ID>
+    <ID>UndocumentedPublicFunction:LogCommand.kt:LogCommand$@Command("log clear &lt;days>") // ログの削除は取り消せないため、他プレイヤーの履歴の閲覧（kerria.admin.log）とは別の権限にする @Permission("kerria.admin.log.clear") @Suppress("UnstableApiUsage") fun clear</ID>
+    <ID>UndocumentedPublicFunction:LogCommand.kt:LogCommand$@Command("log player &lt;player> [page]") @Permission("kerria.admin.log") @Suppress("UnstableApiUsage") fun logOther</ID>
+    <ID>UndocumentedPublicFunction:PayCommand.kt:PayCommand$@Command("pay &lt;player> &lt;amount> [currencyId]") @Command("kerria pay &lt;player> &lt;amount> [currencyId]") @Permission("kerria.pay") @Suppress("UnstableApiUsage") fun pay</ID>
+    <ID>UndocumentedPublicFunction:ReloadCommand.kt:ReloadCommand$@Command("reload") @Permission("kerria.admin.reload") @Suppress("UnstableApiUsage") fun reload</ID>
+    <ID>UndocumentedPublicFunction:TopCommand.kt:TopCommand$@Command("top [currencyId] [page]") @Permission("kerria.top") @Suppress("UnstableApiUsage") fun top</ID>
+    <ID>UndocumentedPublicProperty:AccountBalanceTable.kt:AccountBalanceTable$// 対象アカウントへの外部キー val accountId = reference("account_id", AccountTable)</ID>
+    <ID>UndocumentedPublicProperty:AccountBalanceTable.kt:AccountBalanceTable$// 対象通貨への外部キー val currencyId = reference("currency_id", CurrencyTable)</ID>
+    <ID>UndocumentedPublicProperty:AccountBalanceTable.kt:AccountBalanceTable$// 残高（桁数は AmountScale と共有する） val balance = decimal("balance", precision = AmountScale.PRECISION, scale = AmountScale.SCALE)</ID>
+    <ID>UndocumentedPublicProperty:AccountTable.kt:AccountTable$// アカウント名（プレイヤー名またはサービス名） val name = varchar("name", 128).nullable()</ID>
+    <ID>UndocumentedPublicProperty:AccountTable.kt:AccountTable$// アカウント種別（PLAYER / SERVER / PLUGIN / SYSTEM） val accountType = varchar("account_type", 16).default("PLAYER")</ID>
+    <ID>UndocumentedPublicProperty:AccountTable.kt:AccountTable$// プレイヤーのUUID（PLAYERの場合のみ、一意） val playerUniqueId = varchar("player_unique_id", 36).nullable().uniqueIndex()</ID>
+    <ID>UndocumentedPublicProperty:BankMemberTable.kt:BankMemberTable$// メンバーのプレイヤーUUID val memberUniqueId = varchar("member_unique_id", 36)</ID>
+    <ID>UndocumentedPublicProperty:BankMemberTable.kt:BankMemberTable$// 役割（OWNER / MEMBER） val role = varchar("role", 16)</ID>
+    <ID>UndocumentedPublicProperty:BankMemberTable.kt:BankMemberTable$// 銀行アカウント（AccountType.BANK）への外部キー val bankAccountId = reference("bank_account_id", AccountTable)</ID>
+    <ID>UndocumentedPublicProperty:Config.kt:DatabaseConfig$val pool: ConnectionPoolConfig = ConnectionPoolConfig()</ID>
+    <ID>UndocumentedPublicProperty:CrossServerEconomy.kt:CrossServerEconomy.TransferResult.Error$val message: String</ID>
+    <ID>UndocumentedPublicProperty:CurrencyTable.kt:CurrencyTable$// 3桁ごとの桁区切り文字（既存行にはデフォルト値を適用） val thousandsSeparator = varchar("thousands_separator", 8).default(",")</ID>
+    <ID>UndocumentedPublicProperty:CurrencyTable.kt:CurrencyTable$// 小数点以下の桁数 val fractionalDigits = integer("fractional_digits")</ID>
+    <ID>UndocumentedPublicProperty:CurrencyTable.kt:CurrencyTable$// 小数点記号（既存行にはデフォルト値を適用） val decimalSeparator = varchar("decimal_separator", 8).default(".")</ID>
+    <ID>UndocumentedPublicProperty:CurrencyTable.kt:CurrencyTable$// 通貨の複数形 val plural = varchar("plural", 50)</ID>
+    <ID>UndocumentedPublicProperty:CurrencyTable.kt:CurrencyTable$// 通貨フォーマット val format = varchar("format", 100)</ID>
+    <ID>UndocumentedPublicProperty:CurrencyTable.kt:CurrencyTable$// 通貨名 val name = varchar("name", 50)</ID>
+    <ID>UndocumentedPublicProperty:CurrencyTable.kt:CurrencyTable$// 通貨記号 val symbol = varchar("sign", 10)</ID>
+    <ID>UndocumentedPublicProperty:DefaultCurrencySeed.kt:DefaultCurrencySeed$// 3桁ごとの桁区切り文字 const val THOUSANDS_SEPARATOR = ","</ID>
+    <ID>UndocumentedPublicProperty:DefaultCurrencySeed.kt:DefaultCurrencySeed$// 小数点以下の桁数 const val FRACTIONAL_DIGITS = 2</ID>
+    <ID>UndocumentedPublicProperty:DefaultCurrencySeed.kt:DefaultCurrencySeed$// 小数点記号 const val DECIMAL_SEPARATOR = "."</ID>
+    <ID>UndocumentedPublicProperty:DefaultCurrencySeed.kt:DefaultCurrencySeed$// 通貨の複数形 const val PLURAL = "円"</ID>
+    <ID>UndocumentedPublicProperty:DefaultCurrencySeed.kt:DefaultCurrencySeed$// 通貨フォーマット const val FORMAT = "%amount% %plural%"</ID>
+    <ID>UndocumentedPublicProperty:DefaultCurrencySeed.kt:DefaultCurrencySeed$// 通貨名 const val NAME = "JPY"</ID>
+    <ID>UndocumentedPublicProperty:DefaultCurrencySeed.kt:DefaultCurrencySeed$// 通貨記号 const val SYMBOL = "¥"</ID>
+    <ID>UndocumentedPublicProperty:ExchangeRateTable.kt:ExchangeRateTable$// 変換元通貨への外部キー val fromCurrencyId = reference("from_currency_id", CurrencyTable)</ID>
+    <ID>UndocumentedPublicProperty:ExchangeRateTable.kt:ExchangeRateTable$// 変換先通貨への外部キー val toCurrencyId = reference("to_currency_id", CurrencyTable)</ID>
+    <ID>UndocumentedPublicProperty:ExchangeRateTable.kt:ExchangeRateTable$// 為替レート（fromCurrency * rate = toCurrency） val rate = decimal("rate", precision = 20, scale = 8)</ID>
+    <ID>UndocumentedPublicProperty:KerriaBootstrap.kt:KerriaBootstrap.Companion$// Bootstrap が実行されたか（実際の Paper サーバー上かどうか） // テスト環境(MockBukkit)では Bootstrap が実行されず、コマンドマネージャーも作成できないため判定に使う var bootstrapped: Boolean = false private set</ID>
+    <ID>UndocumentedPublicProperty:KerriaError.kt:KerriaError.AccountNotFound$val identifier: String</ID>
+    <ID>UndocumentedPublicProperty:KerriaError.kt:KerriaError.BankAlreadyExists$val name: String</ID>
+    <ID>UndocumentedPublicProperty:KerriaError.kt:KerriaError.BankNotFound$val name: String</ID>
+    <ID>UndocumentedPublicProperty:KerriaError.kt:KerriaError.CurrencyAlreadyExists$val name: String</ID>
+    <ID>UndocumentedPublicProperty:KerriaError.kt:KerriaError.CurrencyNotFound$val currencyId: String</ID>
+    <ID>UndocumentedPublicProperty:KerriaError.kt:KerriaError.InsufficientBalance$val actual: BigDecimal</ID>
+    <ID>UndocumentedPublicProperty:KerriaError.kt:KerriaError.InsufficientBalance$val required: BigDecimal</ID>
+    <ID>UndocumentedPublicProperty:KerriaError.kt:KerriaError.InvalidAmount$val amount: BigDecimal</ID>
+    <ID>UndocumentedPublicProperty:KerriaError.kt:KerriaError.InvalidAmount$val reason: String</ID>
+    <ID>UndocumentedPublicProperty:KerriaError.kt:KerriaError.PlayerAlreadyExists$val uuid: String</ID>
+    <ID>UndocumentedPublicProperty:KerriaTransactionCompletedEvent.kt:KerriaTransactionCompletedEvent.Companion$@JvmStatic val handlerList = HandlerList()</ID>
+    <ID>UndocumentedPublicProperty:KerriaTransactionEvent.kt:KerriaTransactionEvent.Companion$@JvmStatic val handlerList = HandlerList()</ID>
+    <ID>UndocumentedPublicProperty:KerriaTransactionEvent.kt:KerriaTransactionEvent.TransactionType$CONVERT</ID>
+    <ID>UndocumentedPublicProperty:KerriaTransactionEvent.kt:KerriaTransactionEvent.TransactionType$DEPOSIT</ID>
+    <ID>UndocumentedPublicProperty:KerriaTransactionEvent.kt:KerriaTransactionEvent.TransactionType$SET_BALANCE</ID>
+    <ID>UndocumentedPublicProperty:KerriaTransactionEvent.kt:KerriaTransactionEvent.TransactionType$TRANSFER</ID>
+    <ID>UndocumentedPublicProperty:KerriaTransactionEvent.kt:KerriaTransactionEvent.TransactionType$WITHDRAW</ID>
+    <ID>UndocumentedPublicProperty:ShopTradeType.kt:ShopTradeType$PURCHASE</ID>
+    <ID>UndocumentedPublicProperty:ShopTradeType.kt:ShopTradeType$SALE</ID>
+    <ID>UndocumentedPublicProperty:TransactionLogTable.kt:TransactionLogTable$// 取引を実行したプラグイン名 val treatePluginName = varchar("treate_plugin_name", 128).nullable()</ID>
+    <ID>UndocumentedPublicProperty:TransactionLogTable.kt:TransactionLogTable$// 取引メモ・説明 val message = varchar("message", 512).nullable()</ID>
+    <ID>UndocumentedPublicProperty:TransactionLogTable.kt:TransactionLogTable$// 取引時刻 val timestamp = datetime("timestamp")</ID>
+    <ID>UndocumentedPublicProperty:TransactionLogTable.kt:TransactionLogTable$// 取引金額（桁数は AmountScale と共有する） val amount = decimal("amount", precision = AmountScale.PRECISION, scale = AmountScale.SCALE)</ID>
+    <ID>UndocumentedPublicProperty:TransactionLogTable.kt:TransactionLogTable$// 送金元アカウントへの外部キー val fromAccountId = reference("from_account_id", AccountTable)</ID>
+    <ID>UndocumentedPublicProperty:TransactionLogTable.kt:TransactionLogTable$// 送金先アカウントへの外部キー val toAccountId = reference("to_account_id", AccountTable)</ID>
+    <ID>UndocumentedPublicProperty:TransactionLogTable.kt:TransactionLogTable$// 通貨への外部キー val currencyId = reference("currency_id", CurrencyTable)</ID>
+    <ID>UnnecessaryParentheses:AccountRepository.kt:AccountRepository$(AccountBalanceTable.accountId eq accountId)</ID>
+    <ID>UnnecessaryParentheses:AccountRepository.kt:AccountRepository$(AccountTable.accountType eq AccountType.PLAYER.name)</ID>
+    <ID>UnnecessaryParentheses:AccountRepository.kt:AccountRepository$(AccountTable.name eq name)</ID>
+    <ID>UnnecessaryParentheses:BankRepository.kt:BankRepository$(AccountTable.name eq name)</ID>
+    <ID>UnnecessaryParentheses:BankRepository.kt:BankRepository$(BankMemberTable.bankAccountId eq accountId)</ID>
+    <ID>UnnecessaryParentheses:ExchangeRateRepository.kt:ExchangeRateRepository$(ExchangeRateTable.fromCurrencyId eq fromCurrencyId)</ID>
+    <ID>UnnecessaryParentheses:TransactionLogRepository.kt:TransactionLogRepository$(TransactionLogTable.fromAccountId eq accountId)</ID>
+    <ID>UnnecessaryParentheses:UuidV7.kt:UuidV7$(random.nextLong() and 0x3FFF_FFFF_FFFF_FFFFL)</ID>
+    <ID>UnnecessaryParentheses:UuidV7.kt:UuidV7$(timestamp shl 16)</ID>
+    <ID>UnusedParameter:KerriaVelocity.kt:KerriaVelocity$event: ProxyInitializeEvent</ID>
+    <ID>UnusedParameter:KerriaVelocity.kt:KerriaVelocity$event: ProxyShutdownEvent</ID>
+    <ID>UseIfInsteadOfWhen:EconomyManagerImpl.kt:EconomyManagerImpl$when (e) { is KerriaError -> e.left() else -> KerriaError.DatabaseError("Deposit failed: ${e.message}", e).left() }</ID>
+    <ID>UseIfInsteadOfWhen:EconomyManagerImpl.kt:EconomyManagerImpl$when (e) { is KerriaError -> e.left() else -> KerriaError.DatabaseError("Set balance failed: ${e.message}", e).left() }</ID>
+    <ID>UseIfInsteadOfWhen:EconomyManagerImpl.kt:EconomyManagerImpl$when (e) { is KerriaError -> e.left() else -> KerriaError.DatabaseError("Transfer failed: ${e.message}", e).left() }</ID>
+    <ID>UseIfInsteadOfWhen:EconomyManagerImpl.kt:EconomyManagerImpl$when (e) { is KerriaError -> e.left() else -> KerriaError.DatabaseError("Withdraw failed: ${e.message}", e).left() }</ID>
+    <ID>UseIfInsteadOfWhen:ExchangeRateManagerImpl.kt:ExchangeRateManagerImpl$when (e) { is KerriaError -> e.left() else -> KerriaError.DatabaseError("Currency conversion failed: ${e.message}", e).left() }</ID>
+  </CurrentIssues>
 </SmellBaseline>

@@ -16,8 +16,9 @@ import party.morino.kerria.paper.Kerria
  * 参加したプレイヤーが /pay や /kerria give の対象にならなかった。参加時に作成しておくことで、
  * 一度でも参加したプレイヤーは常にコマンドの対象にできる。
  */
-class AccountCreateListener : Listener, KoinComponent {
-
+class AccountCreateListener :
+    Listener,
+    KoinComponent {
     private val accountManager: AccountManager by inject()
     private val plugin: Kerria by inject()
 

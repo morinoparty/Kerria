@@ -15,8 +15,11 @@ import java.io.File
  *
  * HOCON形式の設定ファイル（config.conf）の読み込み・保存・リロードを提供する。
  */
-class ConfigManagerImpl(private val plugin: JavaPlugin) : ConfigManager {
+class ConfigManagerImpl(
+    private val plugin: JavaPlugin,
+) : ConfigManager {
     private val configFile = File(plugin.dataFolder, CONFIG_FILE_NAME)
+
     // 既定ファイルはプラグイン JAR 内のリソースから読み込む（他の JAR の config.conf と衝突しないよう名前空間を付ける）
     private val loader = HoconConfigLoader(javaClass.classLoader, DEFAULT_CONFIG_RESOURCE)
     private var currentConfig = Config()
@@ -37,27 +40,30 @@ class ConfigManagerImpl(private val plugin: JavaPlugin) : ConfigManager {
 
     override fun getConfig(): Config = currentConfig
 
-    override fun reloadConfig(): Either<KerriaError, Unit> = try {
-        plugin.logger.info("Loading config...")
-        currentConfig = loader.load(configFile, Config.serializer())
-        plugin.logger.info("Config loaded.")
-        Unit.right()
-    } catch (e: Exception) {
-        KerriaError.ConfigLoadError(e.message ?: "Unknown error").left()
-    }
+    override fun reloadConfig(): Either<KerriaError, Unit> =
+        try {
+            plugin.logger.info("Loading config...")
+            currentConfig = loader.load(configFile, Config.serializer())
+            plugin.logger.info("Config loaded.")
+            Unit.right()
+        } catch (e: Exception) {
+            KerriaError.ConfigLoadError(e.message ?: "Unknown error").left()
+        }
 
-    override fun updateConfig(config: Config): Either<KerriaError, Unit> = try {
-        // 現在の設定からの変更点だけをディスクへ書き出し、成功したらメモリ上の設定を差し替える
-        loader.save(configFile, Config.serializer(), currentConfig, config)
-        currentConfig = config
-        Unit.right()
-    } catch (e: Exception) {
-        KerriaError.ConfigLoadError(e.message ?: "Unknown error").left()
-    }
+    override fun updateConfig(config: Config): Either<KerriaError, Unit> =
+        try {
+            // 現在の設定からの変更点だけをディスクへ書き出し、成功したらメモリ上の設定を差し替える
+            loader.save(configFile, Config.serializer(), currentConfig, config)
+            currentConfig = config
+            Unit.right()
+        } catch (e: Exception) {
+            KerriaError.ConfigLoadError(e.message ?: "Unknown error").left()
+        }
 
     private companion object {
         // 設定ファイル名
         const val CONFIG_FILE_NAME = "config.conf"
+
         // コメント付きの既定ファイルのリソース名
         const val DEFAULT_CONFIG_RESOURCE = "kerria/config.conf"
     }

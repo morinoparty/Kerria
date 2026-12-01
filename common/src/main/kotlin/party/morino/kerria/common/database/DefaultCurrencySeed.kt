@@ -9,16 +9,22 @@ package party.morino.kerria.common.database
 object DefaultCurrencySeed {
     // 通貨名
     const val NAME = "JPY"
+
     // 通貨記号
     const val SYMBOL = "¥"
+
     // 通貨の複数形
     const val PLURAL = "円"
+
     // 通貨フォーマット
     const val FORMAT = "%amount% %plural%"
+
     // 小数点以下の桁数
     const val FRACTIONAL_DIGITS = 2
+
     // 3桁ごとの桁区切り文字
     const val THOUSANDS_SEPARATOR = ","
+
     // 小数点記号
     const val DECIMAL_SEPARATOR = "."
 }

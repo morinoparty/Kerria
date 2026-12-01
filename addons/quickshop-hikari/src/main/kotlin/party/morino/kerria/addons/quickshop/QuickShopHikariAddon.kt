@@ -11,7 +11,6 @@ import party.morino.kerria.addons.quickshop.listener.ShopTradeListener
  * Kerria と QuickShop-Hikari は paper-plugin.yml の dependencies で必須にしているため、ここでは存在確認をしない。
  */
 class QuickShopHikariAddon : JavaPlugin() {
-
     override fun onEnable() {
         // QuickShop の取引イベントを購読する
         server.pluginManager.registerEvents(ShopTradeListener(this), this)

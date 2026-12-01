@@ -16,8 +16,11 @@ import java.util.UUID
  * @property logLabel 既定の取引ログメッセージに使う操作名
  * @property allowsMiniMessage `--message` で MiniMessage のタグを許可するか（受取人へ通知する give のみ）
  */
-enum class AdminBalanceOperation(val key: String, val logLabel: String, val allowsMiniMessage: Boolean) {
-
+enum class AdminBalanceOperation(
+    val key: String,
+    val logLabel: String,
+    val allowsMiniMessage: Boolean,
+) {
     /** 残高を指定額に設定する */
     SET("set", "Admin set", allowsMiniMessage = false) {
         override fun apply(

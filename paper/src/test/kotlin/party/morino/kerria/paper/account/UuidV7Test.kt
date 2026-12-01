@@ -17,7 +17,6 @@ import kotlin.test.assertTrue
  */
 @ExtendWith(KerriaTest::class)
 class UuidV7Test : KoinTest {
-
     private val accountManager: AccountManager by inject()
 
     @Test

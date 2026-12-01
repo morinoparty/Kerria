@@ -16,7 +16,6 @@ import party.morino.kerria.api.files.MessageManager
  */
 @Command("kerria")
 class ReloadCommand : KoinComponent {
-
     // ConfigManager は KerriaAPI に公開されていないため直接注入する
     private val configManager: ConfigManager by inject()
     private val messages: MessageManager by inject()
@@ -28,7 +27,8 @@ class ReloadCommand : KoinComponent {
         val sender = stack.sender
 
         // 設定を再読み込みし、成功したらメッセージも再読み込みする
-        configManager.reloadConfig()
+        configManager
+            .reloadConfig()
             .flatMap { messages.reloadMessages() }
             .fold(
                 ifLeft = { error ->

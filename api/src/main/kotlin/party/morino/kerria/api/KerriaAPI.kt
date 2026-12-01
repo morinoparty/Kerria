@@ -14,7 +14,6 @@ import party.morino.kerria.api.log.LogManager
  * アカウント管理、通貨管理、経済操作、為替レート、ログ管理の機能を提供します。
  */
 interface KerriaAPI {
-
     /**
      * アカウント管理機能へのアクセスを提供します
      *

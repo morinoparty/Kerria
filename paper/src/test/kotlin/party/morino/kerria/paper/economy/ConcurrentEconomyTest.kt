@@ -16,7 +16,6 @@ import kotlin.test.assertEquals
 
 @ExtendWith(KerriaTest::class)
 class ConcurrentEconomyTest : KoinTest {
-
     private val economyManager: EconomyManager by inject()
     private val accountManager: AccountManager by inject()
 
@@ -24,20 +23,22 @@ class ConcurrentEconomyTest : KoinTest {
     @DisplayName("Concurrent balance updates all succeed")
     fun concurrentUpdatesSucceed() {
         // 非同期に実行されるコマンド（set と give の同時実行など）を想定し、複数スレッドから同時に更新する
-        val accounts = (1..2).map { i ->
-            accountManager.getOrCreateAccount(UUID.randomUUID(), "Concurrent$i").getOrNull()!!.accountId
-        }
+        val accounts =
+            (1..2).map { i ->
+                accountManager.getOrCreateAccount(UUID.randomUUID(), "Concurrent$i").getOrNull()!!.accountId
+            }
         val executor = Executors.newFixedThreadPool(8)
-        val results = (1..40).map { i ->
-            executor.submit<Boolean> {
-                val account = accounts[i % accounts.size]
-                if (i % 2 == 0) {
-                    economyManager.setBalance(account, 1, BigDecimal("1000")).isRight()
-                } else {
-                    economyManager.deposit(account, 1, BigDecimal("10")).isRight()
+        val results =
+            (1..40).map { i ->
+                executor.submit<Boolean> {
+                    val account = accounts[i % accounts.size]
+                    if (i % 2 == 0) {
+                        economyManager.setBalance(account, 1, BigDecimal("1000")).isRight()
+                    } else {
+                        economyManager.deposit(account, 1, BigDecimal("10")).isRight()
+                    }
                 }
             }
-        }
         executor.shutdown()
         executor.awaitTermination(60, TimeUnit.SECONDS)
         assertEquals(40, results.count { it.get() })

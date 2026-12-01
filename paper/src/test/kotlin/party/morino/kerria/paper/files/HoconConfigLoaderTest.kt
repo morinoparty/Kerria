@@ -13,13 +13,14 @@ import kotlin.test.assertTrue
  * HOCON 設定ローダーのテスト
  */
 class HoconConfigLoaderTest {
-
     // テスト用クラスパスに含まれる Paper の既定ファイルを使う
     private val loader = HoconConfigLoader(javaClass.classLoader, "kerria/config.conf")
 
     @Test
     @DisplayName("Missing file is created from the commented default resource")
-    fun createsDefaultFile(@TempDir dir: File) {
+    fun createsDefaultFile(
+        @TempDir dir: File,
+    ) {
         val file = File(dir, "config.conf")
         val config = loader.load(file, Config.serializer())
 
@@ -30,10 +31,13 @@ class HoconConfigLoaderTest {
 
     @Test
     @DisplayName("Missing keys fall back to defaults and kebab-case keys are read")
-    fun fallsBackToDefaults(@TempDir dir: File) {
-        val file = File(dir, "config.conf").apply {
-            writeText("economy { initial-balance = 100.5 }\ndatabase.pool.maximum-pool-size = 3\n")
-        }
+    fun fallsBackToDefaults(
+        @TempDir dir: File,
+    ) {
+        val file =
+            File(dir, "config.conf").apply {
+                writeText("economy { initial-balance = 100.5 }\ndatabase.pool.maximum-pool-size = 3\n")
+            }
         val config = loader.load(file, Config.serializer())
 
         // 書いたキーだけが反映され、それ以外は既定値になる
@@ -45,11 +49,15 @@ class HoconConfigLoaderTest {
 
     @Test
     @DisplayName("Save rewrites only changed lines and keeps comments and substitutions")
-    fun saveRewritesOnlyChangedLines(@TempDir dir: File) {
+    fun saveRewritesOnlyChangedLines(
+        @TempDir dir: File,
+    ) {
         val file = File(dir, "config.conf")
         loader.load(file, Config.serializer())
         // 環境変数による置換を含む行を用意する（未設定なので既定値の password が使われる）
-        file.writeText(file.readText().replace("password = \"password\"", "password = \"password\"\n  password = ${'$'}{?KERRIA_TEST_UNSET_ENV}"))
+        file.writeText(
+            file.readText().replace("password = \"password\"", "password = \"password\"\n  password = ${'$'}{?KERRIA_TEST_UNSET_ENV}"),
+        )
         val before = file.readText()
 
         val config = loader.load(file, Config.serializer())
@@ -63,7 +71,9 @@ class HoconConfigLoaderTest {
 
     @Test
     @DisplayName("Save appends an override when the key is not written in the file")
-    fun saveAppendsMissingKey(@TempDir dir: File) {
+    fun saveAppendsMissingKey(
+        @TempDir dir: File,
+    ) {
         val file = File(dir, "config.conf").apply { writeText("debug = true\n") }
         val config = loader.load(file, Config.serializer())
         loader.save(file, Config.serializer(), config, config.copy(economy = config.economy.copy(defaultCurrencyId = 7)))
@@ -77,7 +87,9 @@ class HoconConfigLoaderTest {
 
     @Test
     @DisplayName("Save keeps unrelated edits made to the file after loading")
-    fun saveKeepsOutOfBandEdits(@TempDir dir: File) {
+    fun saveKeepsOutOfBandEdits(
+        @TempDir dir: File,
+    ) {
         val file = File(dir, "config.conf")
         val config = loader.load(file, Config.serializer())
         // 読み込み後にファイルだけが手で編集された状態を作る
@@ -93,10 +105,13 @@ class HoconConfigLoaderTest {
 
     @Test
     @DisplayName("Save does not break lines that hold several keys")
-    fun saveHandlesCompactLines(@TempDir dir: File) {
-        val file = File(dir, "config.conf").apply {
-            writeText("economy { default-currency-id = 1, initial-balance = 50 }\n")
-        }
+    fun saveHandlesCompactLines(
+        @TempDir dir: File,
+    ) {
+        val file =
+            File(dir, "config.conf").apply {
+                writeText("economy { default-currency-id = 1, initial-balance = 50 }\n")
+            }
         val config = loader.load(file, Config.serializer())
         loader.save(file, Config.serializer(), config, config.copy(economy = config.economy.copy(defaultCurrencyId = 4)))
 

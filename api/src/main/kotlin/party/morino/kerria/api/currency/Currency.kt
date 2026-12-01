@@ -39,12 +39,13 @@ data class Currency(
      */
     fun format(amount: BigDecimal): String {
         // 桁区切り・小数点記号を適用した数値文字列を生成する
-        val formattedAmount = CurrencyFormatter.format(
-            amount = amount,
-            fractionalDigits = fractionalDigits,
-            thousandsSeparator = thousandsSeparator,
-            decimalSeparator = decimalSeparator,
-        )
+        val formattedAmount =
+            CurrencyFormatter.format(
+                amount = amount,
+                fractionalDigits = fractionalDigits,
+                thousandsSeparator = thousandsSeparator,
+                decimalSeparator = decimalSeparator,
+            )
         return format
             .replace("%amount%", formattedAmount)
             .replace("%plural%", plural)
@@ -58,7 +59,5 @@ data class Currency(
      * @param amount 丸める金額
      * @return 丸められた金額
      */
-    fun round(amount: BigDecimal): BigDecimal {
-        return amount.setScale(fractionalDigits, RoundingMode.HALF_UP)
-    }
+    fun round(amount: BigDecimal): BigDecimal = amount.setScale(fractionalDigits, RoundingMode.HALF_UP)
 }

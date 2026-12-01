@@ -19,6 +19,8 @@ package party.morino.kerria.api.economy
  *
  * イベントをまたいで処理が進む場合（取引前イベントで設定し、取引後イベントで解除する等）は、
  * [setMessage] と [clear] を使う。解除し忘れると後続の取引にもメッセージが付くため、必ず [clear] を呼ぶこと。
+ * [setMessage] と [clear] は値を上書き・削除するだけで、元の値を覚えない。
+ * 外側の [withMessage] の値を残したい場合は、設定前に [currentMessage] で元の値を取得し、解除の代わりにその値を設定し直すこと。
  */
 object TransactionContext {
     // スレッドごとのメッセージ（未設定なら null）
@@ -35,6 +37,9 @@ object TransactionContext {
     /**
      * 現在のスレッドで以降に行われる取引のメッセージを設定する
      *
+     * 既に設定されている値（外側の [withMessage] が設定した値を含む）は上書きされ、元の値は保存されない。
+     * 外側の [withMessage] の値は、そのブロックが終了したときに元へ戻される。
+     *
      * @param message 取引に付けるメッセージ（プレーンテキスト）
      */
     @JvmStatic
@@ -44,6 +49,10 @@ object TransactionContext {
 
     /**
      * 現在のスレッドに設定されているメッセージを解除する
+     *
+     * 外側の [withMessage] が設定した値も含めて解除するため、そのブロックの残りの取引にはメッセージが付かなくなる
+     * （ブロックの終了時には、[withMessage] が元の値へ戻す）。
+     * 外側の値を残したい場合は、解除せずに設定前の値を [setMessage] で設定し直すこと。
      */
     @JvmStatic
     fun clear() {
@@ -53,14 +62,18 @@ object TransactionContext {
     /**
      * ブロックの実行中だけメッセージを設定する
      *
-     * ブロックの終了後は、入れ子で呼ばれた場合も含めて元のメッセージに戻す。
+     * ブロックの終了後は、入れ子で呼ばれた場合や、ブロック内で [setMessage] / [clear] が呼ばれた場合も含めて、
+     * 呼び出し前のメッセージに戻す。
      *
      * @param message 取引に付けるメッセージ（プレーンテキスト）
      * @param block メッセージを付けたい取引を行う処理
      * @return ブロックの戻り値
      */
     @JvmStatic
-    fun <T> withMessage(message: String, block: () -> T): T {
+    fun <T> withMessage(
+        message: String,
+        block: () -> T,
+    ): T {
         val previous = currentMessage.get()
         currentMessage.set(message)
         try {

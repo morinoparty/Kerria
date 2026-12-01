@@ -13,7 +13,6 @@ import java.util.UUID
  * すべての操作は [Either] を返し、型安全にエラーを扱う。
  */
 interface BankManager {
-
     /**
      * 銀行を作成する
      *
@@ -21,7 +20,10 @@ interface BankManager {
      * @param ownerUuid 所有者プレイヤーのUUID
      * @return 作成された銀行、もしくはエラー（同名が存在する場合は [KerriaError.BankAlreadyExists]）
      */
-    fun createBank(name: String, ownerUuid: UUID): Either<KerriaError, Bank>
+    fun createBank(
+        name: String,
+        ownerUuid: UUID,
+    ): Either<KerriaError, Bank>
 
     /**
      * 銀行を削除する
@@ -53,7 +55,10 @@ interface BankManager {
      * @param currencyId 通貨のID
      * @return 残高、もしくはエラー
      */
-    fun bankBalance(name: String, currencyId: Int): Either<KerriaError, BigDecimal>
+    fun bankBalance(
+        name: String,
+        currencyId: Int,
+    ): Either<KerriaError, BigDecimal>
 
     /**
      * 銀行に入金する
@@ -94,7 +99,10 @@ interface BankManager {
      * @param uuid プレイヤーのUUID
      * @return 所有者なら true、もしくはエラー
      */
-    fun isOwner(name: String, uuid: UUID): Either<KerriaError, Boolean>
+    fun isOwner(
+        name: String,
+        uuid: UUID,
+    ): Either<KerriaError, Boolean>
 
     /**
      * 指定プレイヤーが銀行のメンバー（所有者を含む）かどうかを返す
@@ -103,7 +111,10 @@ interface BankManager {
      * @param uuid プレイヤーのUUID
      * @return メンバーなら true、もしくはエラー
      */
-    fun isMember(name: String, uuid: UUID): Either<KerriaError, Boolean>
+    fun isMember(
+        name: String,
+        uuid: UUID,
+    ): Either<KerriaError, Boolean>
 
     /**
      * 銀行にメンバーを追加する
@@ -112,7 +123,10 @@ interface BankManager {
      * @param uuid プレイヤーのUUID
      * @return 成功時はUnit、失敗時はエラー
      */
-    fun addMember(name: String, uuid: UUID): Either<KerriaError, Unit>
+    fun addMember(
+        name: String,
+        uuid: UUID,
+    ): Either<KerriaError, Unit>
 
     /**
      * 銀行からメンバーを削除する（所有者は削除できない）
@@ -121,5 +135,8 @@ interface BankManager {
      * @param uuid プレイヤーのUUID
      * @return 成功時はUnit、失敗時はエラー
      */
-    fun removeMember(name: String, uuid: UUID): Either<KerriaError, Unit>
+    fun removeMember(
+        name: String,
+        uuid: UUID,
+    ): Either<KerriaError, Unit>
 }

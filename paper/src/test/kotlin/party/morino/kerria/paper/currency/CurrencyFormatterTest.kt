@@ -13,7 +13,6 @@ import kotlin.test.assertEquals
  * 外部依存の無い純粋ロジックのため Koin 等は不要。主要な分岐のみを検証する。
  */
 class CurrencyFormatterTest {
-
     @Test
     @DisplayName("Group integer part every three digits")
     fun groupsThousands() {
@@ -59,31 +58,47 @@ class CurrencyFormatterTest {
     @Test
     @DisplayName("Currency format replaces symbol placeholder as prefix")
     fun currencyFormatSymbolPrefix() {
-        val usd = Currency(
-            id = 2, name = "USD", plural = "Dollars", symbol = "$",
-            format = "%symbol%%amount%", fractionalDigits = 2,
-        )
+        val usd =
+            Currency(
+                id = 2,
+                name = "USD",
+                plural = "Dollars",
+                symbol = "$",
+                format = "%symbol%%amount%",
+                fractionalDigits = 2,
+            )
         assertEquals("$1,234.56", usd.format(BigDecimal("1234.56")))
     }
 
     @Test
     @DisplayName("Currency format supports suffix symbol with custom separators")
     fun currencyFormatSymbolSuffix() {
-        val eur = Currency(
-            id = 3, name = "EUR", plural = "Euros", symbol = "€",
-            format = "%amount%%symbol%", fractionalDigits = 2,
-            thousandsSeparator = ".", decimalSeparator = ",",
-        )
+        val eur =
+            Currency(
+                id = 3,
+                name = "EUR",
+                plural = "Euros",
+                symbol = "€",
+                format = "%amount%%symbol%",
+                fractionalDigits = 2,
+                thousandsSeparator = ".",
+                decimalSeparator = ",",
+            )
         assertEquals("1.234,56€", eur.format(BigDecimal("1234.56")))
     }
 
     @Test
     @DisplayName("Default plural format reflects grouping")
     fun currencyFormatDefaultPlural() {
-        val jpy = Currency(
-            id = 1, name = "JPY", plural = "円", symbol = "¥",
-            format = "%amount% %plural%", fractionalDigits = 0,
-        )
+        val jpy =
+            Currency(
+                id = 1,
+                name = "JPY",
+                plural = "円",
+                symbol = "¥",
+                format = "%amount% %plural%",
+                fractionalDigits = 0,
+            )
         assertEquals("1,234 円", jpy.format(BigDecimal("1234")))
     }
 }

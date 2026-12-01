@@ -9,7 +9,6 @@ import party.morino.kerria.api.error.KerriaError
  * 通貨の取得・作成・一覧取得の機能を提供します。
  */
 interface CurrencyManager {
-
     /**
      * 通貨IDから通貨を取得する
      *

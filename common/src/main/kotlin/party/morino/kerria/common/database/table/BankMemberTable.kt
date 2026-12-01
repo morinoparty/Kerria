@@ -11,8 +11,10 @@ import org.jetbrains.exposed.v1.core.dao.id.LongIdTable
 object BankMemberTable : LongIdTable("bank_members") {
     // 銀行アカウント（AccountType.BANK）への外部キー
     val bankAccountId = reference("bank_account_id", AccountTable)
+
     // メンバーのプレイヤーUUID
     val memberUniqueId = varchar("member_unique_id", 36)
+
     // 役割（OWNER / MEMBER）
     val role = varchar("role", 16)
 

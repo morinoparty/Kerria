@@ -12,7 +12,9 @@ import party.morino.kerria.common.database.DatabaseInitializer
  *
  * 実際の接続・スキーマ作成はプラットフォーム非依存の [DatabaseInitializer] へ委譲する。
  */
-class DatabaseManager(private val plugin: JavaPlugin) : KoinComponent {
+class DatabaseManager(
+    private val plugin: JavaPlugin,
+) : KoinComponent {
     private val configManager: ConfigManager by inject()
     private var dataSource: HikariDataSource? = null
 
@@ -28,7 +30,7 @@ class DatabaseManager(private val plugin: JavaPlugin) : KoinComponent {
             return
         }
         dataSource = result.dataSource
-        DatabaseInitializer.createTables()
+        DatabaseInitializer.createTables(warn = { plugin.logger.warning(it) })
         DatabaseInitializer.seedDefaultCurrency { plugin.logger.info(it) }
     }
 

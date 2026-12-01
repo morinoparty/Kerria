@@ -1,6 +1,6 @@
-import java.time.Duration
 import xyz.jpenilla.resourcefactory.bukkit.Permission
 import xyz.jpenilla.resourcefactory.paper.PaperPluginYaml
+import java.time.Duration
 
 plugins {
     java
@@ -82,7 +82,11 @@ val generatePaperLibraries by tasks.registering {
     inputs.property("libraries", libraries)
     outputs.dir(outputDirectory)
     doLast {
-        outputDirectory.get().file("paper-libraries.txt").asFile.writeText(libraries.get().joinToString("\n"))
+        outputDirectory
+            .get()
+            .file("paper-libraries.txt")
+            .asFile
+            .writeText(libraries.get().joinToString("\n"))
     }
 }
 
@@ -112,9 +116,10 @@ tasks {
     }
     runServer {
         minecraftVersion("26.3")
-        val plugins = runPaper.downloadPluginsSpec {
-            url("https://github.com/MilkBowl/Vault/releases/download/1.7.3/Vault.jar")
-        }
+        val plugins =
+            runPaper.downloadPluginsSpec {
+                url("https://github.com/MilkBowl/Vault/releases/download/1.7.3/Vault.jar")
+            }
         downloadPlugins {
             downloadPlugins.from(plugins)
         }
@@ -151,8 +156,20 @@ testing {
                         },
                     )
                     // 出力先と作業ディレクトリの既定値（-Pfukurou.outDir / FUKUROU_OUT_DIR があればそちらが優先される）
-                    systemProperty("fukurou.outDir.default", layout.buildDirectory.dir("fukurou/out").get().asFile.absolutePath)
-                    systemProperty("fukurou.workDir.default", layout.buildDirectory.dir("fukurou/work").get().asFile.absolutePath)
+                    systemProperty(
+                        "fukurou.outDir.default",
+                        layout.buildDirectory
+                            .dir("fukurou/out")
+                            .get()
+                            .asFile.absolutePath,
+                    )
+                    systemProperty(
+                        "fukurou.workDir.default",
+                        layout.buildDirectory
+                            .dir("fukurou/work")
+                            .get()
+                            .asFile.absolutePath,
+                    )
                     // サーバーのリースとメモリ予算は 1 つの JVM を前提にしている
                     maxParallelForks = 1
                     forkEvery = 0

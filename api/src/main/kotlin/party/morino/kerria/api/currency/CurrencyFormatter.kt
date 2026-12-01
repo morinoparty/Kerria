@@ -10,7 +10,6 @@ import java.math.RoundingMode
  * [BigDecimal.toPlainString] を分解して自前で桁区切り・小数点記号を適用する。
  */
 object CurrencyFormatter {
-
     /**
      * 金額を桁区切り付きの数値文字列へ整形する
      *
@@ -43,11 +42,12 @@ object CurrencyFormatter {
         val groupedInteger = groupIntegerPart(integerPart, thousandsSeparator)
 
         // 小数部があれば小数点記号で連結する
-        val body = if (fractionPart.isNotEmpty()) {
-            groupedInteger + decimalSeparator + fractionPart
-        } else {
-            groupedInteger
-        }
+        val body =
+            if (fractionPart.isNotEmpty()) {
+                groupedInteger + decimalSeparator + fractionPart
+            } else {
+                groupedInteger
+            }
 
         // 元が負数なら負号を戻す
         return if (negative) "-$body" else body
@@ -60,7 +60,10 @@ object CurrencyFormatter {
      * @param separator 区切り文字（空文字なら何もしない）
      * @return 桁区切り済みの整数部
      */
-    private fun groupIntegerPart(integerPart: String, separator: String): String {
+    private fun groupIntegerPart(
+        integerPart: String,
+        separator: String,
+    ): String {
         // 区切り不要、もしくは区切る桁が無い場合はそのまま返す
         if (separator.isEmpty() || integerPart.length <= 3) return integerPart
 

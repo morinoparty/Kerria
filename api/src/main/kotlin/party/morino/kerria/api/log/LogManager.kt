@@ -12,16 +12,23 @@ import java.util.UUID
  * 取引の記録と履歴取得を行います。
  */
 interface LogManager {
-
     /**
      * 取引ログを記録します
+     *
+     * `message` は MiniMessage 形式の文字列として保存され、取引履歴では色や装飾などのタグのみが解釈されます。
+     * 保存できる長さを超える値は、エラーにせず切り詰めて記録します。
+     * - `message` は 512 文字まで。超える場合は末尾を「…」に置き換え、途中で切れたタグやエスケープは取り除きます。
+     * - `treatePluginName` は 128 文字まで。超える部分は切り捨てます。
+     *
+     * 送金元と送金先が同じアカウントの取引（入金・出金・残高設定）では、`amount` は残高の変化量です
+     * （入金は正、出金は負、残高設定は設定前の残高からの差分）。
      *
      * @param fromAccountId 送金元アカウントのUUID
      * @param toAccountId 送金先アカウントのUUID
      * @param currencyId 通貨のID
      * @param amount 取引金額
-     * @param message 取引メモ（任意）
-     * @param treatePluginName 取引を実行したプラグイン名（任意）
+     * @param message 取引メモ（任意、最大 512 文字）
+     * @param treatePluginName 取引を実行したプラグイン名（任意、最大 128 文字）
      * @param timestamp 取引時刻
      * @return 成功時はUnit、失敗時はエラー
      */

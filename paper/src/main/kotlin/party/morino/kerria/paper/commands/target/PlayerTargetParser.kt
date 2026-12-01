@@ -19,8 +19,10 @@ import org.incendo.cloud.suggestion.BlockingSuggestionProvider
 class PlayerTargetParser<C : Any> :
     ArgumentParser<C, PlayerTarget>,
     BlockingSuggestionProvider.Strings<C> {
-
-    override fun parse(commandContext: CommandContext<C>, commandInput: CommandInput): ArgumentParseResult<PlayerTarget> {
+    override fun parse(
+        commandContext: CommandContext<C>,
+        commandInput: CommandInput,
+    ): ArgumentParseResult<PlayerTarget> {
         // セレクタの引数部分（例: @a[distance=..10]）も含めて空白までを1つの入力として読む
         val input = commandInput.readString()
         if (input.isEmpty()) {
@@ -29,7 +31,10 @@ class PlayerTargetParser<C : Any> :
         return ArgumentParseResult.success(PlayerTarget(input))
     }
 
-    override fun stringSuggestions(commandContext: CommandContext<C>, input: CommandInput): Iterable<String> {
+    override fun stringSuggestions(
+        commandContext: CommandContext<C>,
+        input: CommandInput,
+    ): Iterable<String> {
         // Brigadier を経由しない環境向けの補完（セレクタとオンラインプレイヤー名）
         return SELECTORS + Bukkit.getOnlinePlayers().map { it.name }
     }

@@ -26,10 +26,11 @@ class HoconConfigLoader(
     private val resourceName: String,
 ) {
     // camelCase のプロパティ名を kebab-case のキーへ対応付ける。書き戻し時に全項目を出すため既定値も出力する
-    private val hocon = Hocon {
-        useConfigNamingConvention = true
-        encodeDefaults = true
-    }
+    private val hocon =
+        Hocon {
+            useConfigNamingConvention = true
+            encodeDefaults = true
+        }
 
     /**
      * 設定ファイルを読み込む（無ければ既定ファイルを書き出してから読み込む）
@@ -40,15 +41,20 @@ class HoconConfigLoader(
      * @throws com.typesafe.config.ConfigException HOCON の構文が不正な場合
      * @throws kotlinx.serialization.SerializationException 値の型が設定クラスと一致しない場合
      */
-    fun <T> load(file: File, serializer: KSerializer<T>): T {
+    fun <T> load(
+        file: File,
+        serializer: KSerializer<T>,
+    ): T {
         // 初回起動時はコメント付きの既定ファイルを配置する
         if (!file.exists()) {
             writeDefault(file)
         }
         // ユーザーの設定にリソースの既定値を重ね、${?ENV} などの置換を解決する
-        val config = ConfigFactory.parseFile(file, strictParseOptions())
-            .withFallback(defaultConfig())
-            .resolve()
+        val config =
+            ConfigFactory
+                .parseFile(file, strictParseOptions())
+                .withFallback(defaultConfig())
+                .resolve()
         return hocon.decodeFromConfig(serializer, config)
     }
 
@@ -70,7 +76,12 @@ class HoconConfigLoader(
      * @param value 書き出す設定
      * @throws com.typesafe.config.ConfigException 現在の設定ファイルの構文が不正な場合
      */
-    fun <T> save(file: File, serializer: KSerializer<T>, previous: T, value: T) {
+    fun <T> save(
+        file: File,
+        serializer: KSerializer<T>,
+        previous: T,
+        value: T,
+    ) {
         // 初回はコメント付きの既定ファイルを元にする
         if (!file.exists()) {
             writeDefault(file)
@@ -84,22 +95,28 @@ class HoconConfigLoader(
         // 現在のファイルが壊れている場合は、追記しても読めないままなので書き込まずにエラーにする
         parseText(original)
         // まずは該当行の値だけを置き換え、置き換えられないキーは追記する
-        val patched = changed.entries.fold(original) { text, (path, rendered) ->
-            replaceValue(text, path, rendered) ?: appendValue(text, path, rendered)
-        }
+        val patched =
+            changed.entries.fold(original) { text, (path, rendered) ->
+                replaceValue(text, path, rendered) ?: appendValue(text, path, rendered)
+            }
         // 置き換えで他のキーを壊していないか確認し、だめなら全て追記で書き込む
-        val result = if (isExpected(original, patched, changed)) {
-            patched
-        } else {
-            changed.entries.fold(original) { text, (path, rendered) -> appendValue(text, path, rendered) }
-        }
+        val result =
+            if (isExpected(original, patched, changed)) {
+                patched
+            } else {
+                changed.entries.fold(original) { text, (path, rendered) -> appendValue(text, path, rendered) }
+            }
         file.writeText(result)
     }
 
     /**
      * 書き換え後の内容が「変更したキーだけが新しい値になり、他のキーは元のまま」になっているかを確認する
      */
-    private fun isExpected(original: String, patched: String, changed: Map<String, String>): Boolean {
+    private fun isExpected(
+        original: String,
+        patched: String,
+        changed: Map<String, String>,
+    ): Boolean {
         val before = runCatching { flatten(parseText(original)) }.getOrNull() ?: return false
         val after = runCatching { flatten(parseText(patched)) }.getOrNull() ?: return false
         return after == before + changed
@@ -108,8 +125,7 @@ class HoconConfigLoader(
     /**
      * 設定ファイルの文字列を、リソースの既定値で補完したうえで読み込む（置換は環境変数も含めて解決する）
      */
-    private fun parseText(text: String): Config =
-        ConfigFactory.parseString(text).withFallback(defaultConfig()).resolve()
+    private fun parseText(text: String): Config = ConfigFactory.parseString(text).withFallback(defaultConfig()).resolve()
 
     /**
      * 設定を「パス → HOCON 表記の値」の平坦な表へ変換する
@@ -125,16 +141,21 @@ class HoconConfigLoader(
      *
      * @return 置き換え後の文字列。対象の行が見つからない・複数ある場合は null
      */
-    private fun replaceValue(text: String, path: String, rendered: String): String? {
+    private fun replaceValue(
+        text: String,
+        path: String,
+        rendered: String,
+    ): String? {
         // 葉のキー名（例: economy.default-currency-id → default-currency-id）か、パスそのもので書かれた行を探す
         val leaf = path.substringAfterLast('.')
         val keys = listOf(path, leaf).distinct().joinToString("|") { Regex.escape(it) }
         // 値は「引用符付き文字列」か「空白・カンマ・括弧・引用符・コメント記号を含まない連続した文字」のどちらか
         val value = """"(?:[^"\\\n]|\\.)*"|[^\s,{}\[\]#"/]+"""
-        val line = Regex(
-            """^([ \t]*)($keys)([ \t]*[=:][ \t]*)(?:$value)([ \t]*(?:(?:#|//).*)?)\r?$""",
-            RegexOption.MULTILINE,
-        )
+        val line =
+            Regex(
+                """^([ \t]*)($keys)([ \t]*[=:][ \t]*)(?:$value)([ \t]*(?:(?:#|//).*)?)\r?$""",
+                RegexOption.MULTILINE,
+            )
         val match = line.findAll(text).singleOrNull() ?: return null
         val (indent, key, separator, trailing) = match.destructured
         // 行末の \r は一致範囲に含まれるので、元の改行コードを保つため戻す
@@ -145,7 +166,11 @@ class HoconConfigLoader(
     /**
      * ファイル末尾に `パス = 値` を追記する
      */
-    private fun appendValue(text: String, path: String, rendered: String): String {
+    private fun appendValue(
+        text: String,
+        path: String,
+        rendered: String,
+    ): String {
         val separator = if (text.endsWith("\n")) "" else "\n"
         return "$text$separator$path = $rendered\n"
     }
@@ -157,29 +182,30 @@ class HoconConfigLoader(
      */
     private fun writeDefault(file: File) {
         file.parentFile?.mkdirs()
-        val stream = classLoader.getResourceAsStream(resourceName)
-            ?: error("Default config resource '$resourceName' was not found")
+        val stream =
+            classLoader.getResourceAsStream(resourceName)
+                ?: error("Default config resource '$resourceName' was not found")
         stream.use { input -> file.outputStream().use { output -> input.copyTo(output) } }
     }
 
     /**
      * リソースの既定ファイルを読み込む（読み込み時のフォールバック用）
      */
-    private fun defaultConfig(): Config =
-        ConfigFactory.parseResources(classLoader, resourceName, strictParseOptions())
+    private fun defaultConfig(): Config = ConfigFactory.parseResources(classLoader, resourceName, strictParseOptions())
 
     /**
      * ファイル（リソース）が存在しない場合に空として扱わず、エラーにする読み込みオプション
      */
-    private fun strictParseOptions(): ConfigParseOptions =
-        ConfigParseOptions.defaults().setAllowMissing(false)
+    private fun strictParseOptions(): ConfigParseOptions = ConfigParseOptions.defaults().setAllowMissing(false)
 
     /**
      * 書き戻し時の出力形式（JSON ではなく HOCON で、コメントを残し、origin コメントは出さない）
      */
-    private fun renderOptions(): ConfigRenderOptions = ConfigRenderOptions.defaults()
-        .setJson(false)
-        .setComments(true)
-        .setOriginComments(false)
-        .setFormatted(true)
+    private fun renderOptions(): ConfigRenderOptions =
+        ConfigRenderOptions
+            .defaults()
+            .setJson(false)
+            .setComments(true)
+            .setOriginComments(false)
+            .setFormatted(true)
 }

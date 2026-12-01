@@ -1,22 +1,31 @@
 package party.morino.kerria.paper.account
 
+import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.ExtendWith
 import org.koin.test.KoinTest
 import org.koin.test.inject
+import party.morino.kerria.api.account.AccountManager
 import party.morino.kerria.api.account.BankManager
 import party.morino.kerria.api.error.KerriaError
+import party.morino.kerria.api.log.LogManager
+import party.morino.kerria.common.database.repository.AccountRepository
 import java.math.BigDecimal
 import java.util.UUID
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNotEquals
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 @ExtendWith(party.morino.kerria.paper.KerriaTest::class)
 class BankManagerImplTest : KoinTest {
-
     private val bankManager: BankManager by inject()
+    private val accountManager: AccountManager by inject()
+    private val logManager: LogManager by inject()
+    private val accountRepository: AccountRepository by inject()
 
     // テスト間の衝突を避けるため一意な銀行名を生成する
     private fun uniqueName(prefix: String): String = "$prefix-${UUID.randomUUID()}"
@@ -100,5 +109,80 @@ class BankManagerImplTest : KoinTest {
         assertTrue(bankManager.bankBalance(missing, 1).leftOrNull() is KerriaError.BankNotFound)
         assertTrue(bankManager.deposit(missing, 1, BigDecimal("10")).leftOrNull() is KerriaError.BankNotFound)
         assertTrue(bankManager.isOwner(missing, UUID.randomUUID()).leftOrNull() is KerriaError.BankNotFound)
+    }
+
+    @Test
+    @DisplayName("Bank deposit truncates to the DB scale and rejects amounts that become zero")
+    fun bankDepositTruncatesToDbScale() {
+        val name = uniqueName("scale")
+        bankManager.createBank(name, UUID.randomUUID())
+
+        assertTrue(bankManager.deposit(name, 1, BigDecimal("0.00001")).leftOrNull() is KerriaError.InvalidAmount)
+        val deposited = bankManager.deposit(name, 1, BigDecimal("1.23456")).getOrNull()!!
+        assertEquals(0, deposited.compareTo(BigDecimal("1.2345")))
+        assertTrue(bankManager.withdraw(name, 1, BigDecimal("0.00009")).leftOrNull() is KerriaError.InvalidAmount)
+        assertEquals(0, bankManager.bankBalance(name, 1).getOrNull()!!.compareTo(BigDecimal("1.2345")))
+    }
+
+    @Test
+    @DisplayName("Deleting a bank with transaction history keeps the history and frees the name")
+    fun deleteBankWithHistory() {
+        val name = uniqueName("history")
+        val oldId = bankManager.createBank(name, UUID.randomUUID()).getOrNull()!!.accountId
+        assertTrue(bankManager.deposit(name, 1, BigDecimal("100")).isRight())
+
+        // 取引ログが参照していても（外部キー有効でも）削除できる
+        val deleted = bankManager.deleteBank(name)
+        assertTrue(deleted.isRight(), deleted.toString())
+        assertTrue(bankManager.getBank(name).leftOrNull() is KerriaError.BankNotFound)
+        assertTrue(bankManager.listBanks().getOrNull()!!.none { it.accountId == oldId })
+
+        // 取引履歴は残り、アカウント行は名前を消した墓標として残る
+        assertTrue(logManager.getTransactionHistory(oldId).getOrNull()!!.isNotEmpty())
+        val tombstone = transaction { accountRepository.findById(oldId) }
+        assertNotNull(tombstone)
+        assertNull(tombstone.name)
+        assertEquals(0, accountManager.getBalance(oldId, 1).getOrNull()!!.compareTo(BigDecimal.ZERO))
+
+        // 同じ名前で新しい銀行を作り直せる
+        val recreated = bankManager.createBank(name, UUID.randomUUID())
+        assertTrue(recreated.isRight(), recreated.toString())
+        assertNotEquals(oldId, recreated.getOrNull()!!.accountId)
+        assertEquals(0, bankManager.bankBalance(name, 1).getOrNull()!!.compareTo(BigDecimal.ZERO))
+    }
+
+    @Test
+    @DisplayName("Deleting a bank without transaction history removes its account row")
+    fun deleteBankWithoutHistory() {
+        val name = uniqueName("empty")
+        val bank = bankManager.createBank(name, UUID.randomUUID()).getOrNull()!!
+        bankManager.addMember(name, UUID.randomUUID())
+
+        assertTrue(bankManager.deleteBank(name).isRight())
+        assertNull(transaction { accountRepository.findById(bank.accountId) })
+        assertTrue(bankManager.deleteBank(name).leftOrNull() is KerriaError.BankNotFound)
+    }
+
+    @Test
+    @DisplayName("Removing a member succeeds only for an existing non-owner member")
+    fun removeMemberResults() {
+        val name = uniqueName("members")
+        val owner = UUID.randomUUID()
+        val member = UUID.randomUUID()
+        bankManager.createBank(name, owner)
+        bankManager.addMember(name, member)
+
+        assertTrue(bankManager.removeMember(name, member).isRight())
+        assertFalse(bankManager.isMember(name, member).getOrNull()!!)
+
+        // 既に削除済み・メンバーでないプレイヤーはエラーになる
+        assertTrue(bankManager.removeMember(name, member).isLeft())
+        assertTrue(bankManager.removeMember(name, UUID.randomUUID()).isLeft())
+
+        // 所有者は削除できず、所有者のまま残る
+        assertTrue(bankManager.removeMember(name, owner).isLeft())
+        assertTrue(bankManager.isOwner(name, owner).getOrNull()!!)
+
+        assertTrue(bankManager.removeMember(uniqueName("missing"), member).leftOrNull() is KerriaError.BankNotFound)
     }
 }

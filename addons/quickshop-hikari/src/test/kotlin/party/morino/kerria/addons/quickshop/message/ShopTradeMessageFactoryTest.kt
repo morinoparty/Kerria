@@ -8,7 +8,6 @@ import kotlin.test.assertEquals
  * QuickShop の取引メッセージの組み立てのテスト
  */
 class ShopTradeMessageFactoryTest {
-
     @Test
     @DisplayName("Purchase from a selling shop names both players and the item")
     fun purchaseMessage() {

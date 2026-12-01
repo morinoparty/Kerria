@@ -17,7 +17,6 @@ import kotlin.test.assertTrue
  */
 @ExtendWith(party.morino.kerria.paper.KerriaTest::class)
 class ReloadTest : KoinTest {
-
     private val configManager: ConfigManager by inject()
     private val messageManager: MessageManager by inject()
 

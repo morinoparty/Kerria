@@ -17,12 +17,8 @@ import party.morino.kerria.api.files.MessageManager
  */
 @Command("kerria")
 class TopCommand : KoinComponent {
-
     private val api: KerriaAPI by inject()
     private val messages: MessageManager by inject()
-
-    // 1ページあたりの表示件数
-    private val pageSize = 10
 
     @Command("top [currencyId] [page]")
     @Permission("kerria.top")
@@ -35,20 +31,24 @@ class TopCommand : KoinComponent {
         val sender = stack.sender
 
         // 通貨を取得（省略時はデフォルト通貨）
-        val currency = api.getCurrencyManager().getCurrencyOrDefault(currencyId).getOrNull() ?: run {
-            sender.sendMessage(messages.get("common.currency-not-found"))
-            return
-        }
+        val currency =
+            api.getCurrencyManager().getCurrencyOrDefault(currencyId).getOrNull() ?: run {
+                sender.sendMessage(messages.get("common.currency-not-found"))
+                return
+            }
 
-        // ページバリデーション
-        val safePage = if (page < 1) 1 else page
-        val offset = (safePage - 1) * pageSize
+        // ページバリデーション（オフセットが Int をオーバーフローしないよう上限も設ける）
+        val safePage = clampPage(page)
+        val offset = (safePage - 1) * PAGE_SIZE
 
-        // ランキングデータを取得
-        val entries = api.getAccountManager().getTopBalances(currency.id, pageSize, offset).getOrNull() ?: run {
-            sender.sendMessage(messages.get("top.fetch-failed"))
-            return
-        }
+        // 次ページの有無を判定するため、1件多く取得する
+        val fetched =
+            api.getAccountManager().getTopBalances(currency.id, PAGE_SIZE + 1, offset).getOrNull() ?: run {
+                sender.sendMessage(messages.get("top.fetch-failed"))
+                return
+            }
+        val hasNextPage = fetched.size > PAGE_SIZE
+        val entries = fetched.take(PAGE_SIZE)
 
         if (entries.isEmpty()) {
             sender.sendMessage(messages.get("top.empty"))
@@ -75,14 +75,31 @@ class TopCommand : KoinComponent {
             )
         }
 
-        // フッター表示（次ページへのヒント）
-        if (entries.size == pageSize) {
+        // フッター表示（次ページが存在する場合のみ）
+        if (hasNextPage) {
             val nextPage = safePage + 1
             // クリックコマンドはコード側で組み立てる（テンプレート内のタグ引数は解決されないため）
             sender.sendMessage(
-                messages.get("top.next-page", "page" to nextPage.toString())
+                messages
+                    .get("top.next-page", "page" to nextPage.toString())
                     .clickEvent(ClickEvent.runCommand("/kerria top ${currency.id} $nextPage")),
             )
         }
+    }
+
+    internal companion object {
+        // 1ページあたりの表示件数
+        const val PAGE_SIZE = 10
+
+        // オフセット（(page - 1) * PAGE_SIZE）が Int に収まる最大ページ
+        const val MAX_PAGE = Int.MAX_VALUE / PAGE_SIZE + 1
+
+        /**
+         * 入力されたページ番号を 1..[MAX_PAGE] の範囲に収める
+         *
+         * 上限を超えるページはオフセットが負の値にオーバーフローし、DB によってはエラーや
+         * 1ページ目の誤表示になるため、範囲外のページは空のページとして扱われる位置に丸める。
+         */
+        fun clampPage(page: Int): Int = page.coerceIn(1, MAX_PAGE)
     }
 }

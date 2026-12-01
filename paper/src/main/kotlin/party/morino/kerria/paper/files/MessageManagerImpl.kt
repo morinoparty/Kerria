@@ -32,8 +32,10 @@ import java.util.Properties
  * 初回起動時にバンドル済みのデフォルトをデータフォルダへ書き出す。以降はディスク上の
  * ファイルを読み込むため、サーバー管理者が編集できる。
  */
-class MessageManagerImpl(private val plugin: JavaPlugin) : MessageManager, KoinComponent {
-
+class MessageManagerImpl(
+    private val plugin: JavaPlugin,
+) : MessageManager,
+    KoinComponent {
     // デフォルトロケール解決のため設定を参照する
     private val configManager: ConfigManager by inject()
 
@@ -52,7 +54,10 @@ class MessageManagerImpl(private val plugin: JavaPlugin) : MessageManager, KoinC
         load().onLeft { plugin.logger.warning("Failed to load messages: ${it.message}") }
     }
 
-    override fun get(key: String, vararg placeholders: Pair<String, String>): Component {
+    override fun get(
+        key: String,
+        vararg placeholders: Pair<String, String>,
+    ): Component {
         // 未登録のキーは警告を出し、視認できるフォールバックを返す
         if (key !in knownKeys) {
             plugin.logger.warning("Missing message key: $key")
@@ -86,30 +91,31 @@ class MessageManagerImpl(private val plugin: JavaPlugin) : MessageManager, KoinC
      *
      * 読み込みに失敗した場合は差し替えを行わず、直前のメッセージを維持する。
      */
-    private fun load(): Either<KerriaError, Unit> = try {
-        // 新しいストアを構築してから差し替えることで、失敗時に旧状態を保持する
-        val newStore = MiniMessageTranslationStore.create(Key.key("kerria", "messages"))
-        newStore.defaultLocale(resolveDefaultLocale())
-        val keys = mutableSetOf<String>()
-        BUNDLED_LOCALES.forEach { (locale, fileName) ->
-            loadProperties(fileName).forEach { (rawKey, rawValue) ->
-                val key = rawKey.toString()
-                newStore.register(key, locale, rawValue.toString())
-                keys += key
+    private fun load(): Either<KerriaError, Unit> =
+        try {
+            // 新しいストアを構築してから差し替えることで、失敗時に旧状態を保持する
+            val newStore = MiniMessageTranslationStore.create(Key.key("kerria", "messages"))
+            newStore.defaultLocale(resolveDefaultLocale())
+            val keys = mutableSetOf<String>()
+            BUNDLED_LOCALES.forEach { (locale, fileName) ->
+                loadProperties(fileName).forEach { (rawKey, rawValue) ->
+                    val key = rawKey.toString()
+                    newStore.register(key, locale, rawValue.toString())
+                    keys += key
+                }
             }
-        }
 
-        // ここまで到達したら成功。旧ソースを解除して新ソースを登録する。
-        // GlobalTranslator は JVM グローバルかつ同一 Key の二重登録を許さないため、
-        // 登録済みストアを companion で追跡し、必ず解除してから登録する。
-        registeredStore?.let { GlobalTranslator.translator().removeSource(it) }
-        GlobalTranslator.translator().addSource(newStore)
-        registeredStore = newStore
-        knownKeys = keys
-        Unit.right()
-    } catch (e: Exception) {
-        KerriaError.ConfigLoadError(e.message ?: "Unknown error").left()
-    }
+            // ここまで到達したら成功。旧ソースを解除して新ソースを登録する。
+            // GlobalTranslator は JVM グローバルかつ同一 Key の二重登録を許さないため、
+            // 登録済みストアを companion で追跡し、必ず解除してから登録する。
+            registeredStore?.let { GlobalTranslator.translator().removeSource(it) }
+            GlobalTranslator.translator().addSource(newStore)
+            registeredStore = newStore
+            knownKeys = keys
+            Unit.right()
+        } catch (e: Exception) {
+            KerriaError.ConfigLoadError(e.message ?: "Unknown error").left()
+        }
 
     /**
      * 指定ロケールの properties を読み込む（無ければバンドル済みリソースから書き出す）
@@ -126,11 +132,12 @@ class MessageManagerImpl(private val plugin: JavaPlugin) : MessageManager, KoinC
             }
         }
         // バンドル済みの既定値を先に読み込む
-        val merged = Properties().apply {
-            javaClass.getResourceAsStream("/translation/$fileName.properties")?.use { input ->
-                load(input.reader(Charsets.UTF_8))
+        val merged =
+            Properties().apply {
+                javaClass.getResourceAsStream("/translation/$fileName.properties")?.use { input ->
+                    load(input.reader(Charsets.UTF_8))
+                }
             }
-        }
         // ディスク上の値（管理者の編集内容）で上書きする
         if (file.exists()) {
             file.inputStream().use { input -> merged.load(input.reader(Charsets.UTF_8)) }
@@ -151,10 +158,11 @@ class MessageManagerImpl(private val plugin: JavaPlugin) : MessageManager, KoinC
 
     companion object {
         // バンドルするロケールと、対応する properties ファイル名（Locale.toString() に一致）
-        private val BUNDLED_LOCALES: Map<Locale, String> = linkedMapOf(
-            Locale.JAPAN to "ja_JP",
-            Locale.US to "en_US",
-        )
+        private val BUNDLED_LOCALES: Map<Locale, String> =
+            linkedMapOf(
+                Locale.JAPAN to "ja_JP",
+                Locale.US to "en_US",
+            )
 
         // GlobalTranslator に登録中の Kerria ストア（JVM グローバルに一意）
         private var registeredStore: MiniMessageTranslationStore? = null

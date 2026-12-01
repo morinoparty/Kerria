@@ -17,7 +17,6 @@ import kotlin.test.assertTrue
 
 @ExtendWith(KerriaTest::class)
 class MessageManagerImplTest : KoinTest {
-
     private val messageManager: MessageManager by inject()
 
     /** データフォルダ上の日本語バンドル */
@@ -25,8 +24,10 @@ class MessageManagerImplTest : KoinTest {
         get() = File(File(KerriaTest.plugin.dataFolder, "translation"), "ja_JP.properties")
 
     /** Component を指定ロケールで解決し、プレーンテキストへ変換する */
-    private fun render(component: Component, locale: Locale): String =
-        PlainTextComponentSerializer.plainText().serialize(GlobalTranslator.render(component, locale))
+    private fun render(
+        component: Component,
+        locale: Locale,
+    ): String = PlainTextComponentSerializer.plainText().serialize(GlobalTranslator.render(component, locale))
 
     @Test
     @DisplayName("Message renders in the requested locale")
@@ -85,12 +86,13 @@ class MessageManagerImplTest : KoinTest {
     @Test
     @DisplayName("Component placeholders keep their formatting")
     fun componentPlaceholdersAreEmbedded() {
-        val component = messageManager.get(
-            "pay.received-with-message",
-            mapOf("message" to Component.text("ガラス代")),
-            "player" to "Steve",
-            "amount" to "100 円",
-        )
+        val component =
+            messageManager.get(
+                "pay.received-with-message",
+                mapOf("message" to Component.text("ガラス代")),
+                "player" to "Steve",
+                "amount" to "100 円",
+            )
         // 受取通知とメッセージが1行にまとまる
         assertEquals("Steveから100 円 送られてきました。 (メッセージ: ガラス代)", render(component, Locale.JAPAN))
     }

@@ -15,6 +15,11 @@ import java.util.UUID
  *
  * スコアボードの更新・通知・外部システムへの同期など、確定した残高変更を観測する用途に用いる。
  *
+ * 経済操作を呼び出したスレッドでそのまま発火するため、非同期スレッドで発火することがある
+ * （Kerria 自身のコマンドは非同期で実行され、Vault 経由の呼び出し元も非同期の場合がある）。
+ * その場合 [isAsynchronous] は true になる。スコアボードの更新など Bukkit API を操作する場合は、
+ * `Bukkit.getScheduler().runTask` などでメインスレッドに移すこと。
+ *
  * @property type 取引の種類
  * @property fromAccountId 送金元アカウントID
  * @property toAccountId 送金先アカウントID
@@ -34,7 +39,6 @@ class KerriaTransactionCompletedEvent(
     val fromBalance: BigDecimal,
     val toBalance: BigDecimal,
 ) : Event(!Bukkit.isPrimaryThread()) {
-
     override fun getHandlers(): HandlerList = handlerList
 
     companion object {

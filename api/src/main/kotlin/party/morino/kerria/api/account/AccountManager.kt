@@ -13,7 +13,6 @@ import java.util.UUID
  * すべての操作は[Either]を返し、エラーハンドリングを型安全に行います。
  */
 interface AccountManager {
-
     /**
      * プレイヤーのUUIDからアカウントを取得します
      *
@@ -37,10 +36,17 @@ interface AccountManager {
      * プレイヤーのUUIDからアカウントを取得し、存在しない場合は作成します
      *
      * @param playerUniqueId プレイヤーのUUID
-     * @param playerName プレイヤー名（新規作成時に使用）
+     * 既存アカウントの名前が [playerName] と異なる場合は名前を更新し、同じ名前（大文字小文字を区別しない）を
+     * 持っていた他のプレイヤーアカウントの名前は解除します。そのため、[playerName] には現在の正しい名前
+     * （参加時のプレイヤー名など）を渡してください。キャッシュ由来の古い名前を渡すと、別のプレイヤーから名前を奪います。
+     *
+     * @param playerName プレイヤーの現在の名前（新規作成時と名前の更新に使用）
      * @return アカウントの取得または作成結果
      */
-    fun getOrCreateAccount(playerUniqueId: UUID, playerName: String): Either<KerriaError, Account>
+    fun getOrCreateAccount(
+        playerUniqueId: UUID,
+        playerName: String,
+    ): Either<KerriaError, Account>
 
     /**
      * サービス名からサービスアカウントを取得し、存在しない場合は作成します
@@ -48,6 +54,9 @@ interface AccountManager {
      * プラグインやシステムが通貨の発行・回収を行う際に使用するアカウントです。
      *
      * @param serviceName サービス名（例: "shop_plugin", "lottery"）
+     * 同名のアカウントが別の種別（プレイヤー、銀行、別種別のサービス）で既に存在する場合は、
+     * そのアカウントを返さずにエラーになります。
+     *
      * @param accountType アカウント種別（SERVER, PLUGIN, SYSTEMのいずれか）
      * @return サービスアカウントの取得または作成結果
      */
@@ -63,7 +72,10 @@ interface AccountManager {
      * @param currencyId 通貨のID
      * @return 残高の取得結果
      */
-    fun getBalance(accountId: UUID, currencyId: Int): Either<KerriaError, BigDecimal>
+    fun getBalance(
+        accountId: UUID,
+        currencyId: Int,
+    ): Either<KerriaError, BigDecimal>
 
     /**
      * 指定通貨の残高ランキングを取得します
