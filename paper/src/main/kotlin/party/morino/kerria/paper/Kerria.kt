@@ -2,12 +2,17 @@ package party.morino.kerria.paper
 
 import com.github.shynixn.mccoroutine.bukkit.SuspendingJavaPlugin
 import net.milkbowl.vault.economy.Economy
+import org.bukkit.command.CommandSender
 import org.bukkit.plugin.ServicePriority
 import io.papermc.paper.command.brigadier.CommandSourceStack
 import io.papermc.paper.command.brigadier.argument.ArgumentTypes
 import io.leangen.geantyref.TypeToken
 import org.incendo.cloud.execution.ExecutionCoordinator
+import org.incendo.cloud.CommandManager
+import org.incendo.cloud.SenderMapper
+import org.incendo.cloud.paper.LegacyPaperCommandManager
 import org.incendo.cloud.paper.PaperCommandManager
+import party.morino.kerria.paper.commands.BukkitCommandSourceStack
 import org.incendo.cloud.setting.ManagerSetting
 import party.morino.kerria.paper.listener.AccountCreateListener
 import party.morino.kerria.paper.commands.target.PlayerTarget
@@ -208,11 +213,11 @@ open class Kerria : SuspendingJavaPlugin(), KerriaAPI {
      * 実際の値の解析とプレイヤーの解決は Cloud 側（[PlayerTargetParser]）で行う。
      */
     @Suppress("UnstableApiUsage")
-    private fun registerPlayerTargetParser(commandManager: PaperCommandManager<CommandSourceStack>) {
+    private fun registerPlayerTargetParser(commandManager: CommandManager<CommandSourceStack>) {
         commandManager.parserRegistry().registerParserSupplier(TypeToken.get(PlayerTarget::class.java)) {
             PlayerTargetParser()
         }
-        if (commandManager.hasBrigadierManager()) {
+        if (commandManager is PaperCommandManager && commandManager.hasBrigadierManager()) {
             commandManager.brigadierManager().registerMapping(
                 object : TypeToken<PlayerTargetParser<CommandSourceStack>>() {},
             ) { builder -> builder.toConstant(ArgumentTypes.players()).nativeSuggestions() }
@@ -221,17 +226,47 @@ open class Kerria : SuspendingJavaPlugin(), KerriaAPI {
 
     /**
      * Cloud のコマンドマネージャーを作成する
+     *
+     * 通常は Paper のコマンド API（Brigadier）を使う [PaperCommandManager] を作る。
+     * cloud-paper 2.0.1 は Minecraft 26.4 で削除された NMS クラス（ArgumentTypeInfos）を
+     * 初期化時に参照するため、そのクラスが無いサーバーでは Bukkit のコマンドマップに登録する
+     * [LegacyPaperCommandManager] を使う（送信者は [BukkitCommandSourceStack] で包む）。
+     * cloud-minecraft が 26.4 に対応したら、この分岐は不要になる。
      */
     @Suppress("UnstableApiUsage")
-    private fun createCommandManager(): PaperCommandManager<CommandSourceStack> =
-        PaperCommandManager
-            .builder()
-            .executionCoordinator(ExecutionCoordinator.asyncCoordinator())
-            .buildOnEnable(this)
-            .also { manager ->
-                // 省略可能な引数（currencyId）を省略したままフラグ（--message）を指定できるようにする
-                manager.settings().set(ManagerSetting.LIBERAL_FLAG_PARSING, true)
+    private fun createCommandManager(): CommandManager<CommandSourceStack> {
+        val manager: CommandManager<CommandSourceStack> =
+            if (hasNmsArgumentTypeRegistry()) {
+                PaperCommandManager
+                    .builder()
+                    .executionCoordinator(ExecutionCoordinator.asyncCoordinator())
+                    .buildOnEnable(this)
+            } else {
+                logger.warning(
+                    "This server has no Brigadier argument type registry that Cloud supports. " +
+                        "Registering commands through the Bukkit command map instead.",
+                )
+                LegacyPaperCommandManager(
+                    this,
+                    ExecutionCoordinator.asyncCoordinator(),
+                    SenderMapper.create<CommandSender, CommandSourceStack>(
+                        { sender -> BukkitCommandSourceStack(sender) },
+                        { stack -> stack.sender },
+                    ),
+                )
             }
+        // 省略可能な引数（currencyId）を省略したままフラグ（--message）を指定できるようにする
+        manager.settings().set(ManagerSetting.LIBERAL_FLAG_PARSING, true)
+        return manager
+    }
+
+    /**
+     * cloud-paper の Brigadier 連携が参照する NMS クラスがサーバーにあるかを調べる
+     */
+    private fun hasNmsArgumentTypeRegistry(): Boolean =
+        runCatching {
+            Class.forName(NMS_ARGUMENT_TYPE_REGISTRY, false, server.javaClass.classLoader)
+        }.isSuccess
 
     /**
      * Cloud Annotations を使ってコマンドを登録する
@@ -263,5 +298,9 @@ open class Kerria : SuspendingJavaPlugin(), KerriaAPI {
             ConvertCommand(),
             ReloadCommand(),
         )
+    }
+
+    private companion object {
+        const val NMS_ARGUMENT_TYPE_REGISTRY = "net.minecraft.commands.synchronization.ArgumentTypeInfos"
     }
 }
