@@ -1,5 +1,5 @@
 "use client";
-import { create } from "@orama/orama";
+import { create } from "zbsearch";
 import { createTokenizer } from "@orama/tokenizers/japanese";
 import { stopwords as japaneseStopwords } from "@orama/stopwords/japanese";
 import { useDocsSearch } from "fumadocs-core/search/client";
@@ -17,8 +17,8 @@ import {
     type SharedProps,
 } from "fumadocs-ui/components/dialog/search";
 
-// 日本語トークナイザーを使用したOramaデータベースを初期化
-function initOrama() {
+// 日本語トークナイザーを使用した検索データベース（zbsearch）を初期化
+function initSearchDB() {
     return create({
         schema: { _: "string" },
         components: {
@@ -34,7 +34,7 @@ export default function DefaultSearchDialog(props: SharedProps) {
     const { search, setSearch, query } = useDocsSearch({
         type: "static",
         from: `${basePath}/api/search/index.json`,
-        initOrama,
+        initDB: initSearchDB,
     });
 
     return (
