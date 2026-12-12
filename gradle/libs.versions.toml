@@ -21,9 +21,8 @@ typesafeConfig = "1.4.10"
 postgresql = "42.7.15"
 hikaricp = "7.1.0"
 allure = "2.35.6"
-# fukurou の Kotlin ハーネス（JitPack）。v3 はまだタグが無いため、コミット d87616a2521ec540af8e8a2d8f3358c48b340353 の短縮ハッシュに固定する
-# （JitPack は最初のビルドを永久にキャッシュするので、ブランチ名ではなく正確なコミットを指定する）
-fukurou = "d87616a252"
+# fukurou の Kotlin ハーネス（JitPack）。JitPack はタグの最初のビルドを永久にキャッシュするので、正確なタグに固定する
+fukurou = "v3.0.1"
 
 [libraries]
 paper-api = { group = "io.papermc.paper", name = "paper-api", version.ref = "paper" }

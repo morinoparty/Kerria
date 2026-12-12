@@ -18,6 +18,7 @@ val javaVersion = libs.versions.java.get()
 
 buildscript {
     repositories {
+        maven("https://maven-central.storage-download.googleapis.com/maven2/")
         mavenCentral()
     }
 }
@@ -29,7 +30,12 @@ allprojects {
     apply(plugin = "org.jetbrains.kotlin.jvm")
 
     repositories {
-        mavenCentral()
+        // Maven Central の Google Cloud Storage ミラー（settings.gradle.kts 参照）。429 を避けるため先に見る。
+        // fukurou は JitPack にしかないため、Maven Central とそのミラーには問い合わせない
+        maven("https://maven-central.storage-download.googleapis.com/maven2/") {
+            content { excludeModule("com.github.morinoparty", "fukurou") }
+        }
+        mavenCentral { content { excludeModule("com.github.morinoparty", "fukurou") } }
         maven("https://repo.papermc.io/repository/maven-public/")
         maven("https://oss.sonatype.org/content/groups/public/")
         maven("https://oss.sonatype.org/content/repositories/snapshots/")
@@ -83,6 +89,7 @@ dependencies {
     implementation(kotlin("stdlib-jdk8"))
 }
 repositories {
+    maven("https://maven-central.storage-download.googleapis.com/maven2/")
     mavenCentral()
 }
 kotlin {

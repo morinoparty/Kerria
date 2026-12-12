@@ -21,8 +21,8 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-# fukurou v3 はまだタグが無いため、すべてのアクションをコミット d87616a2521ec540af8e8a2d8f3358c48b340353 に固定する。
-# gradle/libs.versions.toml の fukurou（d87616a252）と同じコミットにそろえること
+# fukurou の versions・setup・ui アクションは v3.0.1 のコミットに固定する。
+# gradle/libs.versions.toml の fukurou（v3.0.1）と同じリリースにそろえること
 jobs:
   # テストするバージョンの一覧を fukurou から受け取り、test ジョブの matrix にする
   versions:
@@ -31,7 +31,7 @@ jobs:
       matrix: ${{ steps.versions.outputs.matrix }}
     steps:
       - id: versions
-        uses: morinoparty/fukurou/versions@d87616a2521ec540af8e8a2d8f3358c48b340353
+        uses: morinoparty/fukurou/versions@5c6d193e67962d17d47b8e5920f6759e1bcebb02 # v3.0.1
         with:
           # 26.x 系のみを確認する（1.21.x は対象外）
           minecraft-version: ${{ inputs.minecraft-versions || '26.1-' }}
@@ -98,37 +98,59 @@ jobs:
           name: plugin
           path: ${{ runner.temp }}/plugins
 
-      # fukurou のアクションの gradle-args は空白区切りで、引用符は使えない。
-      # 入力は env 経由で受け取り、ここで組み立てる（シェルインジェクション対策）
-      - id: args
-        name: Build the Gradle arguments
+      - uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
+        with:
+          distribution: temurin
+          # Kerria の toolchain（gradle/libs.versions.toml の java）と同じ
+          java-version: "25"
+
+      - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5.0.2
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+
+      # Xvfb・xdotool・xmodmap・Mesa/lavapipe を入れ、PortableMC とアセットのキャッシュを戻す。
+      # lavapipe（Vulkan のソフトウェア描画）が無いと、GPU の無いランナーでは 26.4 以降のクライアントが起動できない
+      - id: fukurou
+        uses: morinoparty/fukurou/setup@5c6d193e67962d17d47b8e5920f6759e1bcebb02 # v3.0.1
+        with:
+          minecraft-version: ${{ matrix.minecraft-version }}
+
+      - id: game-test
+        name: Run the game tests
         env:
+          MINECRAFT_VERSION: ${{ matrix.minecraft-version }}
+          PAPER_CHANNEL: ${{ inputs.paper-channel || 'alpha' }}
           TESTS: ${{ inputs.tests }}
+          OUT_DIR: ${{ runner.temp }}/fukurou-out
+          WORK_DIR: ${{ steps.fukurou.outputs.work-dir }}
           PLUGIN_JAR: ${{ runner.temp }}/plugins/kerria.jar
         run: |
-          args="-Pfukurou.plugin.kerria=$PLUGIN_JAR"
+          # 入力は env 経由で受け取り、配列に積んで渡す（シェルインジェクション対策）。
+          # fukurou.acceptEula で Minecraft EULA（https://aka.ms/MinecraftEULA）に同意する
+          args=(:paper:gameTest --no-daemon --console=plain
+            -Pfukurou.acceptEula=true
+            "-Pfukurou.minecraftVersion=$MINECRAFT_VERSION"
+            "-Pfukurou.paperChannel=$PAPER_CHANNEL"
+            "-Pfukurou.plugin.kerria=$PLUGIN_JAR"
+            "-Pfukurou.outDir=$OUT_DIR"
+            "-Pfukurou.workDir=$WORK_DIR")
           if [ -n "$TESTS" ]; then
             IFS=',' read -ra ids <<< "$TESTS"
             # テスト id = メソッド名。引数を取るメソッドは "name(KerriaServer)" と報告されるため末尾も * にする
-            for id in "${ids[@]}"; do
-              id="$(echo "$id" | xargs)"
-              args="$args --tests *.${id}*"
-            done
-            args="$args -Pfukurou.selection.tests=$(echo "$TESTS" | tr -d ' ')"
+            for id in "${ids[@]}"; do args+=(--tests "*.$(echo "$id" | xargs)*"); done
+            args+=("-Pfukurou.selection.tests=$(echo "$TESTS" | tr -d ' ')")
           fi
-          echo "gradle-args=$args" >> "$GITHUB_OUTPUT"
+          chmod +x ./gradlew
+          ./gradlew "${args[@]}"
 
-      # Xvfb・xdotool・xmodmap・Mesa を入れ、Java 25 で ./gradlew :paper:gameTest を実行し、結果を artifact にする
-      - id: fukurou
-        uses: morinoparty/fukurou@d87616a2521ec540af8e8a2d8f3358c48b340353
+      # 1 バージョン = 1 artifact。中にサーバーごとの paper-<ver>-<label>/ が入る（fukurou/ui が入れ子を展開する）
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
         with:
-          accept-eula: "true" # Minecraft EULA に同意する: https://aka.ms/MinecraftEULA
-          minecraft-version: ${{ matrix.minecraft-version }}
-          paper-channel: ${{ inputs.paper-channel || 'alpha' }}
-          gradle-task: :paper:gameTest
-          gradle-args: ${{ steps.args.outputs.gradle-args }}
-          # Kerria の toolchain（gradle/libs.versions.toml の java）と同じ
-          java-version: "25"
+          name: fukurou-paper-${{ matrix.minecraft-version }}
+          path: ${{ runner.temp }}/fukurou-out
+          if-no-files-found: warn
+          retention-days: 7
 
       # 失敗の詳細（スタックトレース）を見るための JUnit の XML。ui の artifact-pattern（fukurou-paper-*）には一致しない
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -158,7 +180,7 @@ jobs:
       # fork や Dependabot の PR には secret が渡らず、aws-access-key-id が空になる。
       # そのとき（upload: auto）はアップロードを飛ばし、サイトは artifact としてだけ残る
       - id: ui
-        uses: morinoparty/fukurou/ui@d87616a2521ec540af8e8a2d8f3358c48b340353
+        uses: morinoparty/fukurou/ui@5c6d193e67962d17d47b8e5920f6759e1bcebb02 # v3.0.1
         with:
           title: Kerria ${{ needs.build.outputs.sha }}
           upload: auto
