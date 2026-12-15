@@ -449,6 +449,7 @@
     <ID>MaxLineLength:VKerriaCommand.kt:VKerriaCommand$private</ID>
     <ID>MaxLineLength:VaultEconomy.kt:VaultEconomy$override</ID>
     <ID>MaxLineLength:VaultEconomy.kt:VaultEconomy$private</ID>
+    <ID>OneTopLevelClassOrObjectPerFile:Config.kt:DatabaseConfig</ID>
     <ID>OutdatedDocumentation:Config.kt:DatabaseConfig</ID>
     <ID>OutdatedDocumentation:HoconConfigLoader.kt:HoconConfigLoader</ID>
     <ID>OutdatedDocumentation:HoconConfigLoader.kt:HoconConfigLoader$fun &lt;T> load: T</ID>
