@@ -12,7 +12,8 @@ on:
 permissions:
   pull-requests: write
   contents: write
-  actions: read
+  # deploy_docs.yml を起動するため
+  actions: write
 
 concurrency:
   group: dependabot-auto-merge-${{ github.event.workflow_run.head_sha }}
@@ -59,3 +60,11 @@ jobs:
           done
 
           gh pr merge "$pr" --repo "$REPO" --squash --match-head-commit "$HEAD_SHA"
+
+          # GITHUB_TOKEN によるマージは main への push のワークフローを起動しないため、
+          # docs/ を変更した PR では deploy_docs.yml を手動実行と同じ形で起動して公開する
+          files=$(gh pr view "$pr" --repo "$REPO" --json files --jq '.files[].path')
+          if grep -q '^docs/' <<<"$files"; then
+            gh workflow run deploy_docs.yml --repo "$REPO" --ref main
+            echo "Dispatched deploy_docs.yml"
+          fi
