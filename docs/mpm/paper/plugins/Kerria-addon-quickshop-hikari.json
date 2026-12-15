@@ -1,7 +1,7 @@
 {
   "$schema": "https://repo.mpm.nikomaru.dev/schema/plugin-info/v1.json",
   "id": "Kerria-addon-quickshop-hikari",
-  "website": "https://kerria.plugin.morino.party/docs/addons",
+  "website": "https://kerria.plugin.morino.party/addons/",
   "source": "https://github.com/morinoparty/Kerria",
   "repositories": [
     {

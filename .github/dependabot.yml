@@ -13,16 +13,25 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
-  # docs/（Next.js + fumadocs、pnpm-lock.yaml は npm エコシステムとして扱われる）
+    # ワークフローを変える PR は GITHUB_TOKEN では自動マージできず人がマージするので、すべて 1 つの PR にまとめる
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+  # docs/ (pnpm)。vite / vite-plus は docs/pnpm-workspace.yaml の catalog で管理している
+  # 更新時は同じファイルの minimumReleaseAgeExclude の版番号も合わせて更新すること
   - package-ecosystem: "npm"
     directory: "/docs"
     schedule:
       interval: "weekly"
     groups:
-      # minor / patch はまとめて 1 つの PR にする（major は個別に確認する）
-      docs-minor-and-patch:
+      tanstack:
         patterns:
-          - "*"
-        update-types:
-          - "minor"
-          - "patch"
+          - "@tanstack/*"
+      fumadocs:
+        patterns:
+          - "fumadocs-*"
+      vite-plus:
+        patterns:
+          - "vite"
+          - "vite-plus"

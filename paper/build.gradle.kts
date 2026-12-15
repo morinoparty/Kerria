@@ -43,8 +43,7 @@ dependencies {
     compileOnly(libs.miniplaceholders.api)
 
     // テスト依存関係
-    // MockBukkit が 26.3 に未対応のため、テストは MockBukkit と同じ 26.2 の API で実行する
-    testImplementation(libs.paper.api.test)
+    testImplementation(libs.paper.api)
     testImplementation(libs.vault.api)
     testImplementation(libs.miniplaceholders.api)
     testImplementation(libs.bundles.junit.jupiter)

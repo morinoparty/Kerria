@@ -22,7 +22,7 @@ dependencies {
     // Kotlin 標準ライブラリはアドオンのローダーが実行時に取得する（JAR には同梱しない）
     implementation(kotlin("stdlib"))
 
-    testImplementation(libs.paper.api.test)
+    testImplementation(libs.paper.api)
     testImplementation(libs.bundles.junit.jupiter)
     testImplementation(kotlin("test"))
 }

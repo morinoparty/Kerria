@@ -1,35 +1,31 @@
 [versions]
 java = "25"
-paper = "26.3.build.157-beta"
-# MockBukkit（mockbukkit-v26.2）が対応する paper-api。26.3 対応版が出るまでテストのみこの版を使う
-paperTest = "26.2.build.130-stable"
-kotlin = "2.5.0-Beta1"
-detekt = "2.0.0-alpha.6"
+paper = "26.3.build.273-stable"
+kotlin = "2.5.0"
+detekt = "2.0.0-alpha.8"
 mccoroutine = "2.23.0"
 cloud = "2.1.0"
 cloudPaper = "2.0.1"
 koin = "4.2.2"
 coroutine = "1.11.0"
-serialization = "1.12.0-RC"
-ktlint = "14.2.0"
-mockk = "1.14.11"
+serialization = "1.13.0"
+ktlint = "15.0.1"
+mockk = "1.14.13"
 junit = "6.1.3"
-mockBukkit = "4.116.1"
-exposed = "1.5.0"
-arrow = "2.3.0-alpha.4"
+mockBukkit = "4.134.1"
+exposed = "1.6.1"
+arrow = "2.3.0.1"
 adventure = "5.2.0"
-sqlite = "3.53.4.0"
-typesafeConfig = "1.4.9"
-postgresql = "42.7.13"
+sqlite = "3.55.0.0"
+typesafeConfig = "1.4.10"
+postgresql = "42.7.15"
 hikaricp = "7.1.0"
-allure = "2.35.5"
-# fukurou の Kotlin ハーネス（JitPack）。v3 はまだタグが無いため、コミット d87616a2521ec540af8e8a2d8f3358c48b340353 の短縮ハッシュに固定する
-# （JitPack は最初のビルドを永久にキャッシュするので、ブランチ名ではなく正確なコミットを指定する）
-fukurou = "d87616a252"
+allure = "2.35.6"
+# fukurou の Kotlin ハーネス（JitPack）。JitPack はタグの最初のビルドを永久にキャッシュするので、正確なタグに固定する
+fukurou = "v3.0.1"
 
 [libraries]
 paper-api = { group = "io.papermc.paper", name = "paper-api", version.ref = "paper" }
-paper-api-test = { group = "io.papermc.paper", name = "paper-api", version.ref = "paperTest" }
 
 cloud = { group = "org.incendo", name = "cloud-core", version.ref = "cloud" }
 cloud-annotations = { group = "org.incendo", name = "cloud-annotations", version.ref = "cloud" }
@@ -72,10 +68,10 @@ vault-api = { group = "com.github.MilkBowl", name = "vaultAPI", version = "1.7.1
 miniplaceholders-api = { group = "io.github.miniplaceholders", name = "miniplaceholders-api", version = "3.2.0" }
 # QuickShop-Hikari 連携アドオン用（codemc リポジトリで配布）
 quickshop-api = { group = "com.ghostchu", name = "quickshop-api", version = "6.3.0.0" }
-velocity-api = { group = "com.velocitypowered", name = "velocity-api", version = "4.2.0" }
+velocity-api = { group = "com.velocitypowered", name = "velocity-api", version = "4.3.1" }
 
 mockk = { group = "io.mockk", name = "mockk", version.ref = "mockk" }
-mock-bukkit = { group = "org.mockbukkit.mockbukkit", name = "mockbukkit-v26.2", version.ref = "mockBukkit" }
+mock-bukkit = { group = "org.mockbukkit.mockbukkit", name = "mockbukkit-v26.3", version.ref = "mockBukkit" }
 junit-jupiter = { group = "org.junit.jupiter", name = "junit-jupiter", version.ref = "junit" }
 junit-platform-launcher = { group = "org.junit.platform", name = "junit-platform-launcher" }
 koin-test = { group = "io.insert-koin", name = "koin-test", version.ref = "koin" }
@@ -85,11 +81,11 @@ fukurou = { group = "com.github.morinoparty", name = "fukurou", version.ref = "f
 
 [plugins]
 run-paper = { id = "xyz.jpenilla.run-paper", version = "3.1.0" }
-resource-factory = { id = "xyz.jpenilla.resource-factory", version = "1.4.0" }
+resource-factory = { id = "xyz.jpenilla.resource-factory", version = "1.5.0" }
 shadow = { id = "com.gradleup.shadow", version = "9.6.1" }
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
-dokka = { id = "org.jetbrains.dokka", version = "2.3.0-Beta" }
+dokka = { id = "org.jetbrains.dokka", version = "2.3.1" }
 ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlint" }
 detekt = { id = "dev.detekt", version.ref = "detekt" }
 

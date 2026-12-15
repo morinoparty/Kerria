@@ -16,11 +16,11 @@ Kerria はサーバー内のお金（通貨）を管理するプラグインで�
 
 | 機能 | コマンド | 内容 |
 |------|----------|------|
-| [残高確認](/docs/player/commands#balance) | `/balance`・`/bal` | 自分の残高を確認できます。通貨IDを指定すると、その通貨の残高を表示します。 |
-| [送金](/docs/player/commands#pay) | `/pay` | ほかのプレイヤーにお金を送れます。`--message` でメモを添えることもできます。 |
-| [取引履歴](/docs/player/commands#log) | `/kerria log` | 自分の入出金の履歴をページ送りで確認できます。 |
-| [通貨変換](/docs/player/commands#convert) | `/kerria convert` | 管理者が設定した為替レートで、ある通貨を別の通貨に両替できます。 |
-| [プロキシのコマンド](/docs/player/commands#proxy-commands) | `/vkerria` | ネットワーク全体で使える残高確認・送金のコマンドです（プロキシに Kerria が導入されている場合のみ）。 |
+| [残高確認](/player/commands#balance) | `/balance`・`/bal` | 自分の残高を確認できます。通貨IDを指定すると、その通貨の残高を表示します。 |
+| [送金](/player/commands#pay) | `/pay` | ほかのプレイヤーにお金を送れます。`--message` でメモを添えることもできます。 |
+| [取引履歴](/player/commands#log) | `/kerria log` | 自分の入出金の履歴をページ送りで確認できます。 |
+| [通貨変換](/player/commands#convert) | `/kerria convert` | 管理者が設定した為替レートで、ある通貨を別の通貨に両替できます。 |
+| [プロキシのコマンド](/player/commands#proxy-commands) | `/vkerria` | ネットワーク全体で使える残高確認・送金のコマンドです（プロキシに Kerria が導入されている場合のみ）。 |
 
 ## Paper のコマンドとプロキシのコマンド
 
@@ -46,4 +46,4 @@ flowchart LR
 - **Paper のコマンド**（`/balance`・`/pay`・`/kerria ...`）は、いま接続しているサーバー上で実行されます。通常はこちらを使います。
 - **プロキシのコマンド**（`/vkerria ...`）は、プロキシ上で実行されます。プロキシに Kerria が導入されているネットワークでのみ使えます。
 
-詳しい使い方は [コマンド](/docs/player/commands) を参照してください。
+詳しい使い方は [コマンド](/player/commands) を参照してください。
