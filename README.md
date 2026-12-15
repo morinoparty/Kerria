@@ -20,7 +20,7 @@ morinoparty の Minecraft 経済プラグインです。Paper / Velocity 両対�
 - **Koin** - 依存性注入
 - **MCCoroutine** - Kotlin Coroutines の Minecraft 統合
 - **ShadowJar** - Fat JAR 生成
-- **Fumadocs** - ドキュメントサイト (Next.js)
+- **Fumadocs** - ドキュメントサイト (TanStack Start + Vite+)
 
 ## 必要環境
 
