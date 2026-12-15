@@ -12,8 +12,8 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
-    # ワークフローを変える PR は GITHUB_TOKEN では自動マージできず人がマージするので、すべて 1 つの PR にまとめる
+      interval: "daily"
+    # 更新は moripa-morinoco App のトークンで自動マージされるので、毎日確認して 1 つの PR にまとめる
     groups:
       github-actions:
         patterns:
