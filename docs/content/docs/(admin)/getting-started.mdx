@@ -24,8 +24,8 @@ Paper 版の Kerria の JAR には依存ライブラリを同梱していませ�
 
 Kerria は単体で動作します。追加のプラグインは必須ではありません。
 
-- **Vault**（任意）: Kerria は Vault の Economy プロバイダーを提供します。ショップや他の経済系プラグインと連携する場合は、サーバーに Vault を導入してください。導入されていれば、Kerria が自動的に経済プロバイダーとして登録されます。詳しくは[API 連携](/docs/api)を参照してください。
-- **MiniPlaceholders**（任意）: 残高などをプレースホルダーとして表示できます（Paper / Velocity の両方に対応）。詳しくは[プレースホルダー](/docs/placeholders)を参照してください。
+- **Vault**（任意）: Kerria は Vault の Economy プロバイダーを提供します。ショップや他の経済系プラグインと連携する場合は、サーバーに Vault を導入してください。導入されていれば、Kerria が自動的に経済プロバイダーとして登録されます。詳しくは[API 連携](/api)を参照してください。
+- **MiniPlaceholders**（任意）: 残高などをプレースホルダーとして表示できます（Paper / Velocity の両方に対応）。詳しくは[プレースホルダー](/placeholders)を参照してください。
 
 ## インストール手順
 
@@ -46,11 +46,11 @@ Kerria は残高データを扱います。運用中の導入・アップデー�
 Velocity 版は、複数の Paper サーバーで残高を共有する場合にのみ導入します。Paper サーバー 1 台で運用する場合は不要です。
 サーバー間で残高を共有するには、Paper 版と Velocity 版のすべてが同じ PostgreSQL データベースに接続している必要があります。
 
-1. 残高を共有するすべての Paper サーバーに Paper 版の Kerria を導入し、データベースを PostgreSQL に設定します（[データベース](/docs/database)を参照）。
+1. 残高を共有するすべての Paper サーバーに Paper 版の Kerria を導入し、データベースを PostgreSQL に設定します（[データベース](/database)を参照）。
 2. [リリースページ](https://github.com/morinoparty/Kerria/releases) から `Kerria-velocity-<version>.jar` をダウンロードし、Velocity プロキシの `plugins/` ディレクトリに配置します。
 3. プロキシを起動すると、`plugins/kerria/config.conf` が生成されます。Paper 側と同じ PostgreSQL を指定して、プロキシを再起動してください。
 
-詳しい手順とプロキシ用の `/vkerria` コマンドについては、[クロスサーバー対応](/docs/cross-server)を参照してください。
+詳しい手順とプロキシ用の `/vkerria` コマンドについては、[クロスサーバー対応](/cross-server)を参照してください。
 
 ## 初回起動後
 
@@ -69,11 +69,11 @@ Paper サーバーの初回起動時に、次のファイルが生成されま�
 
 | ページ | 内容 |
 |------|------|
-| [設定ファイル](/docs/configuration) | 言語・初期残高・デフォルト通貨・通貨の表示形式 |
-| [データベース](/docs/database) | SQLite / PostgreSQL の設定とテーブル構造 |
-| [コマンド](/docs/commands) | 管理者向けを含むコマンドの一覧 |
-| [パーミッション](/docs/permissions) | 各コマンドに必要な権限 |
-| [プレイヤー向けコマンド](/docs/player/commands) | プレイヤーが使うコマンドの使い方 |
+| [設定ファイル](/configuration) | 言語・初期残高・デフォルト通貨・通貨の表示形式 |
+| [データベース](/database) | SQLite / PostgreSQL の設定とテーブル構造 |
+| [コマンド](/commands) | 管理者向けを含むコマンドの一覧 |
+| [パーミッション](/permissions) | 各コマンドに必要な権限 |
+| [プレイヤー向けコマンド](/player/commands) | プレイヤーが使うコマンドの使い方 |
 
 :::note
 Kerria は現在開発中のため、バージョンアップにより破壊的な仕様変更が発生する可能性があります。

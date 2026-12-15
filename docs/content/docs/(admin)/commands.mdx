@@ -6,7 +6,7 @@ description: Paper サーバーとプロキシ（Velocity）で使える管理�
 Kerria のコマンドは、**Paper サーバー上で実行するコマンド**（`/kerria ...`）と、**プロキシ（Velocity）上で実行するコマンド**（`/vkerria ...`）の 2 種類に分かれています。
 `<param>` は必須パラメータ、`[param]` はオプションパラメータを示します。
 
-プレイヤー向けのコマンド（`/balance`・`/pay`・`/kerria log` など）は[プレイヤー向けコマンド](/docs/player/commands)を参照してください。
+プレイヤー向けのコマンド（`/balance`・`/pay`・`/kerria log` など）は[プレイヤー向けコマンド](/player/commands)を参照してください。
 
 ## コマンド一覧
 
@@ -49,7 +49,7 @@ flowchart LR
 
 ## Paper サーバーのコマンド
 
-以下のコマンドは Paper サーバー上で実行します。すべて適切なパーミッションが必要です（パーミッションの既定値は[パーミッション](/docs/permissions)を参照してください）。
+以下のコマンドは Paper サーバー上で実行します。すべて適切なパーミッションが必要です（パーミッションの既定値は[パーミッション](/permissions)を参照してください）。
 
 ### 残高操作
 
@@ -143,7 +143,7 @@ flowchart LR
 ```
 
 日数には 1 以上の整数を指定します。削除した取引ログは元に戻せません。
-取引ログの保存先については[データベース](/docs/database)を参照してください。
+取引ログの保存先については[データベース](/database)を参照してください。
 
 - **パーミッション:** `kerria.admin.log.clear`
 
@@ -175,7 +175,7 @@ flowchart LR
 `decimals` は小数点以下の桁数で、省略時は 2 になります。
 フォーマットはデフォルトで `%amount% <name>` が設定されます。
 
-フォーマットでは `%amount%`（桁区切り済みの金額）・`%plural%`・`%symbol%`・`%name%` のプレースホルダが利用できます。桁区切り文字や小数点記号は、後述の `/kerria currency edit` で `thousandsSeparator` / `decimalSeparator` を変更して通貨ごとに調整できます。表示例は[設定ファイル](/docs/configuration#通貨の表示形式)を参照してください。
+フォーマットでは `%amount%`（桁区切り済みの金額）・`%plural%`・`%symbol%`・`%name%` のプレースホルダが利用できます。桁区切り文字や小数点記号は、後述の `/kerria currency edit` で `thousandsSeparator` / `decimalSeparator` を変更して通貨ごとに調整できます。表示例は[設定ファイル](/configuration#通貨の表示形式)を参照してください。
 
 - **パーミッション:** `kerria.admin.currency`
 
@@ -222,7 +222,7 @@ flowchart LR
 
 :::warning[プロキシの設定は自動で更新されません]
 このコマンドが書き換えるのは、実行した Paper サーバーの設定ファイルだけです。
-プロキシ（Velocity）の `default-currency-id` は自動では更新されないため、`/vkerria` で扱う通貨を合わせる場合は手動で同じ値に変更してください。詳しくは[クロスサーバー](/docs/cross-server)を参照してください。
+プロキシ（Velocity）の `default-currency-id` は自動では更新されないため、`/vkerria` で扱う通貨を合わせる場合は手動で同じ値に変更してください。詳しくは[クロスサーバー](/cross-server)を参照してください。
 :::
 
 - **パーミッション:** `kerria.admin.currency`
@@ -320,7 +320,7 @@ flowchart LR
 
 ## プロキシ（Velocity）のコマンド
 
-以下のコマンドは Velocity プロキシ上で実行します。プロキシに Kerria（Velocity 版）を導入し、Paper サーバーと同じデータベースに接続している場合に利用できます。導入方法は[クロスサーバー](/docs/cross-server)を参照してください。
+以下のコマンドは Velocity プロキシ上で実行します。プロキシに Kerria（Velocity 版）を導入し、Paper サーバーと同じデータベースに接続している場合に利用できます。導入方法は[クロスサーバー](/cross-server)を参照してください。
 
 プロキシ上で処理されるため、プレイヤーがどのサーバーにいても実行でき、送金相手が別のサーバーにいても送金できます。
 扱う通貨は、プロキシの設定ファイルの `default-currency-id` で指定した通貨に固定されます。
@@ -364,7 +364,7 @@ flowchart LR
 
 :::warning[Paper の `/pay` との違い]
 `/vkerria pay` は通貨IDや `--message` を指定できず、現在は取引ログ（`/kerria log` で表示される履歴）にも記録されません。
-メッセージも英語の固定文言で表示され、[メッセージファイル](/docs/messages)の設定は反映されません。
+メッセージも英語の固定文言で表示され、[メッセージファイル](/messages)の設定は反映されません。
 :::
 
 - **パーミッション:** なし

@@ -73,9 +73,7 @@ const loadPlugins = (platform) => {
             continue;
         }
         // type と id が欠けた配布元はクライアントが解決できないため、ここで落とす
-        const invalidRepository = definition.repositories.find(
-            (repository) => !repository.type || !repository.id,
-        );
+        const invalidRepository = definition.repositories.find((repository) => !repository.type || !repository.id);
         if (invalidRepository) {
             errors.push(`${file}: repositories に type または id が無いエントリがあります`);
             continue;
@@ -88,7 +86,7 @@ const loadPlugins = (platform) => {
             }
         }
 
-        const { $schema, ...rest } = definition;
+        const { $schema: _schema, ...rest } = definition;
         plugins[name] = rest;
     }
     return plugins;
@@ -111,7 +109,9 @@ const loadChildren = (platform) => {
     const seen = new Set();
     for (const link of children) {
         if (typeof link?.index !== "string" || !CHILD_INDEX_PATTERN.test(link.index)) {
-            errors.push(`${platform}/children.json: index は https で始まり .json で終わるURLである必要があります (${link?.index})`);
+            errors.push(
+                `${platform}/children.json: index は https で始まり .json で終わるURLである必要があります (${link?.index})`,
+            );
             continue;
         }
         if (seen.has(link.index)) {
@@ -126,7 +126,9 @@ const loadChildren = (platform) => {
                     (source) => typeof source === "string" && ALLOWED_SOURCE_PATTERN.test(source),
                 );
             if (!valid) {
-                errors.push(`${platform}/children.json: allowedSources は "type:id" 形式の文字列配列である必要があります (${link.index})`);
+                errors.push(
+                    `${platform}/children.json: allowedSources は "type:id" 形式の文字列配列である必要があります (${link.index})`,
+                );
             }
         }
     }
