@@ -12,7 +12,8 @@ on:
 permissions:
   pull-requests: write
   contents: write
-  actions: read
+  # deploy_docs.yml を起動するため
+  actions: write
 
 concurrency:
   group: dependabot-auto-merge-${{ github.event.workflow_run.head_sha }}
@@ -47,6 +48,14 @@ jobs:
             exit 0
           fi
 
+          # GITHUB_TOKEN には workflows 権限がなく、.github/workflows を変える PR をマージできない
+          # (マージが拒否されて失敗する) ので、人がマージするよう通知だけ出す
+          changed=$(gh pr view "$pr" --repo "$REPO" --json files --jq '.files[].path')
+          if grep -q '^\.github/workflows/' <<<"$changed"; then
+            echo "::notice::PR #$pr changes .github/workflows; GITHUB_TOKEN cannot merge it, so merge it by hand"
+            exit 0
+          fi
+
           # 3 つのワークフローの、このコミットでの最新の実行がすべて success であること
           for wf in check_pull_request.yml preview.yml game_test.yml; do
             conclusion=$(gh api "repos/$REPO/actions/workflows/$wf/runs?head_sha=$HEAD_SHA&event=pull_request&per_page=1" \
@@ -59,3 +68,11 @@ jobs:
           done
 
           gh pr merge "$pr" --repo "$REPO" --squash --match-head-commit "$HEAD_SHA"
+
+          # GITHUB_TOKEN によるマージは main への push のワークフローを起動しないため、
+          # docs/ を変更した PR では deploy_docs.yml を手動実行と同じ形で起動して公開する
+          files=$(gh pr view "$pr" --repo "$REPO" --json files --jq '.files[].path')
+          if grep -q '^docs/' <<<"$files"; then
+            gh workflow run deploy_docs.yml --repo "$REPO" --ref main
+            echo "Dispatched deploy_docs.yml"
+          fi
