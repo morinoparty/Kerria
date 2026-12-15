@@ -4,7 +4,6 @@ import com.mojang.brigadier.CommandDispatcher
 import io.leangen.geantyref.TypeToken
 import org.incendo.cloud.CommandManager
 import org.incendo.cloud.SenderMapper
-import org.incendo.cloud.setting.ManagerSetting
 import org.incendo.cloud.annotation.specifier.Greedy
 import org.incendo.cloud.annotations.AnnotationParser
 import org.incendo.cloud.annotations.Argument
@@ -14,6 +13,7 @@ import org.incendo.cloud.annotations.Flag
 import org.incendo.cloud.brigadier.CloudBrigadierManager
 import org.incendo.cloud.execution.ExecutionCoordinator
 import org.incendo.cloud.internal.CommandRegistrationHandler
+import org.incendo.cloud.setting.ManagerSetting
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Test
@@ -30,7 +30,6 @@ import kotlin.test.assertTrue
  * 実際のコマンドクラスは Koin や Bukkit に依存するため、同じ引数構成の代替コマンドで検証する。
  */
 class CommandSyntaxTest {
-
     /** テスト用のコマンド送信者 */
     class TestSender
 
@@ -83,12 +82,16 @@ class CommandSyntaxTest {
 
     @BeforeEach
     fun setUp() {
-        manager = object : CommandManager<TestSender>(
-            ExecutionCoordinator.simpleCoordinator(),
-            CommandRegistrationHandler.nullCommandRegistrationHandler(),
-        ) {
-            override fun hasPermission(sender: TestSender, permission: String): Boolean = true
-        }
+        manager =
+            object : CommandManager<TestSender>(
+                ExecutionCoordinator.simpleCoordinator(),
+                CommandRegistrationHandler.nullCommandRegistrationHandler(),
+            ) {
+                override fun hasPermission(
+                    sender: TestSender,
+                    permission: String,
+                ): Boolean = true
+            }
         // 本番（Kerria.createCommandManager）と同じく、省略可能な引数の手前でもフラグを解析できるようにする
         manager.settings().set(ManagerSetting.LIBERAL_FLAG_PARSING, true)
         manager.parserRegistry().registerParserSupplier(TypeToken.get(PlayerTarget::class.java)) {
@@ -105,13 +108,17 @@ class CommandSyntaxTest {
     }
 
     /** Cloud のコマンドツリーから Brigadier のノードを生成し、入力を解析できるか判定する */
-    private fun brigadierAccepts(label: String, input: String): Boolean {
+    private fun brigadierAccepts(
+        label: String,
+        input: String,
+    ): Boolean {
         val brigadier = CloudBrigadierManager(manager, SenderMapper.identity())
-        val node = brigadier.literalBrigadierNodeFactory().createNode(
-            label,
-            manager.commandTree().getNamedNode(label)!!,
-            { 1 },
-        ) { _, _ -> true }
+        val node =
+            brigadier.literalBrigadierNodeFactory().createNode(
+                label,
+                manager.commandTree().getNamedNode(label)!!,
+                { 1 },
+            ) { _, _ -> true }
         val dispatcher = CommandDispatcher<TestSender>()
         dispatcher.root.addChild(node)
         val result = dispatcher.parse(input, TestSender())

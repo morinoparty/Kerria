@@ -15,7 +15,6 @@ import net.kyori.adventure.text.minimessage.tag.standard.StandardTags
  * 保存形式を MiniMessage に統一することで、取引履歴ではどちらも同じ方法で表示できる。
  */
 object TransactionMessageFormatter {
-
     /** 取引ログの message カラム（varchar(512)）に収まる最大文字数 */
     const val MAX_LENGTH = 512
 
@@ -24,17 +23,18 @@ object TransactionMessageFormatter {
 
     // 装飾系タグのみを解釈する MiniMessage（取引履歴の表示に使う）
     // click / hover などは、他プラグインが記録したメッセージ経由で閲覧者を誘導できるため許可しない
-    private val styleOnlyMiniMessage = MiniMessage.builder()
-        .tags(
-            TagResolver.resolver(
-                StandardTags.color(),
-                StandardTags.decorations(),
-                StandardTags.gradient(),
-                StandardTags.rainbow(),
-                StandardTags.reset(),
-            ),
-        )
-        .build()
+    private val styleOnlyMiniMessage =
+        MiniMessage
+            .builder()
+            .tags(
+                TagResolver.resolver(
+                    StandardTags.color(),
+                    StandardTags.decorations(),
+                    StandardTags.gradient(),
+                    StandardTags.rainbow(),
+                    StandardTags.reset(),
+                ),
+            ).build()
 
     /**
      * プレイヤーが入力したプレーンテキストを保存形式に変換する

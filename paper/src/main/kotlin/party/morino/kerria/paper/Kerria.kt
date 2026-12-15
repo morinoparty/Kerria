@@ -1,23 +1,19 @@
 package party.morino.kerria.paper
 
 import com.github.shynixn.mccoroutine.bukkit.SuspendingJavaPlugin
+import io.leangen.geantyref.TypeToken
+import io.papermc.paper.command.brigadier.CommandSourceStack
+import io.papermc.paper.command.brigadier.argument.ArgumentTypes
 import net.milkbowl.vault.economy.Economy
 import org.bukkit.command.CommandSender
 import org.bukkit.plugin.ServicePriority
-import io.papermc.paper.command.brigadier.CommandSourceStack
-import io.papermc.paper.command.brigadier.argument.ArgumentTypes
-import io.leangen.geantyref.TypeToken
-import org.incendo.cloud.execution.ExecutionCoordinator
 import org.incendo.cloud.CommandManager
 import org.incendo.cloud.SenderMapper
+import org.incendo.cloud.annotations.AnnotationParser
+import org.incendo.cloud.execution.ExecutionCoordinator
 import org.incendo.cloud.paper.LegacyPaperCommandManager
 import org.incendo.cloud.paper.PaperCommandManager
-import party.morino.kerria.paper.commands.BukkitCommandSourceStack
 import org.incendo.cloud.setting.ManagerSetting
-import party.morino.kerria.paper.listener.AccountCreateListener
-import party.morino.kerria.paper.commands.target.PlayerTarget
-import party.morino.kerria.paper.commands.target.PlayerTargetParser
-import org.incendo.cloud.annotations.AnnotationParser
 import org.koin.core.context.GlobalContext
 import org.koin.core.context.GlobalContext.getOrNull
 import org.koin.dsl.module
@@ -26,43 +22,49 @@ import party.morino.kerria.api.account.AccountManager
 import party.morino.kerria.api.account.BankManager
 import party.morino.kerria.api.currency.CurrencyManager
 import party.morino.kerria.api.economy.EconomyManager
+import party.morino.kerria.api.economy.ExchangeRateManager
 import party.morino.kerria.api.files.ConfigManager
 import party.morino.kerria.api.files.MessageManager
 import party.morino.kerria.api.log.LogManager
 import party.morino.kerria.common.account.AccountManagerImpl
+import party.morino.kerria.common.currency.CurrencyManagerImpl
+import party.morino.kerria.common.database.repository.AccountRepository
+import party.morino.kerria.common.database.repository.BankRepository
+import party.morino.kerria.common.database.repository.CurrencyRepository
+import party.morino.kerria.common.database.repository.ExchangeRateRepository
+import party.morino.kerria.common.database.repository.TransactionLogRepository
+import party.morino.kerria.common.log.LogManagerImpl
+import party.morino.kerria.common.placeholder.KerriaPlaceholders
 import party.morino.kerria.paper.account.BankManagerImpl
 import party.morino.kerria.paper.commands.AdminEconomyCommand
 import party.morino.kerria.paper.commands.BalanceCommand
+import party.morino.kerria.paper.commands.BukkitCommandSourceStack
 import party.morino.kerria.paper.commands.ConvertCommand
 import party.morino.kerria.paper.commands.CurrencyCommand
 import party.morino.kerria.paper.commands.LogCommand
 import party.morino.kerria.paper.commands.PayCommand
 import party.morino.kerria.paper.commands.ReloadCommand
 import party.morino.kerria.paper.commands.TopCommand
-import party.morino.kerria.common.currency.CurrencyManagerImpl
+import party.morino.kerria.paper.commands.target.PlayerTarget
+import party.morino.kerria.paper.commands.target.PlayerTargetParser
 import party.morino.kerria.paper.database.DatabaseManager
-import party.morino.kerria.common.database.repository.AccountRepository
-import party.morino.kerria.common.database.repository.BankRepository
-import party.morino.kerria.common.database.repository.CurrencyRepository
-import party.morino.kerria.common.database.repository.ExchangeRateRepository
-import party.morino.kerria.common.database.repository.TransactionLogRepository
-import party.morino.kerria.api.economy.ExchangeRateManager
 import party.morino.kerria.paper.economy.EconomyManagerImpl
 import party.morino.kerria.paper.economy.ExchangeRateManagerImpl
 import party.morino.kerria.paper.economy.VaultEconomy
 import party.morino.kerria.paper.files.ConfigManagerImpl
 import party.morino.kerria.paper.files.MessageManagerImpl
-import party.morino.kerria.common.placeholder.KerriaPlaceholders
 import party.morino.kerria.paper.integration.placeholder.PaperPlaceholderBalanceSource
-import party.morino.kerria.common.log.LogManagerImpl
+import party.morino.kerria.paper.listener.AccountCreateListener
+import java.util.logging.Level
 
 /**
  * Kerriaプラグインのメインクラス
  *
  * DI設定、DB初期化、Vault登録を行うエントリーポイント。
  */
-open class Kerria : SuspendingJavaPlugin(), KerriaAPI {
-
+open class Kerria :
+    SuspendingJavaPlugin(),
+    KerriaAPI {
     private lateinit var accountManager: AccountManager
     private lateinit var currencyManager: CurrencyManager
     private lateinit var economyManager: EconomyManager
@@ -83,8 +85,15 @@ open class Kerria : SuspendingJavaPlugin(), KerriaAPI {
         exchangeRateManager = GlobalContext.get().get()
 
         // データベースの初期化
+        // 失敗した場合は DB 無しで Vault・API・リスナーを登録しないよう、ここで無効化して終了する
         val databaseManager: DatabaseManager = GlobalContext.get().get()
-        databaseManager.initialize()
+        try {
+            databaseManager.initialize()
+        } catch (e: Exception) {
+            logger.log(Level.SEVERE, "Database initialization failed. Disabling ${pluginMeta.name}.", e)
+            server.pluginManager.disablePlugin(this)
+            return
+        }
 
         // コマンドの登録
         registerCommands()
@@ -120,35 +129,36 @@ open class Kerria : SuspendingJavaPlugin(), KerriaAPI {
      * Koin DI コンテナの初期化
      */
     private fun setupKoin() {
-        val appModule = module {
-            // プラグイン本体
-            single<Kerria> { this@Kerria }
-            single<KerriaAPI> { this@Kerria }
+        val appModule =
+            module {
+                // プラグイン本体
+                single<Kerria> { this@Kerria }
+                single<KerriaAPI> { this@Kerria }
 
-            // 設定
-            single<ConfigManager> { ConfigManagerImpl(this@Kerria) }
+                // 設定
+                single<ConfigManager> { ConfigManagerImpl(this@Kerria) }
 
-            // メッセージ
-            single<MessageManager> { MessageManagerImpl(this@Kerria) }
+                // メッセージ
+                single<MessageManager> { MessageManagerImpl(this@Kerria) }
 
-            // リポジトリ
-            single { AccountRepository() }
-            single { CurrencyRepository() }
-            single { TransactionLogRepository() }
-            single { ExchangeRateRepository() }
-            single { BankRepository() }
+                // リポジトリ
+                single { AccountRepository() }
+                single { CurrencyRepository() }
+                single { TransactionLogRepository() }
+                single { ExchangeRateRepository() }
+                single { BankRepository() }
 
-            // DB管理
-            single { DatabaseManager(this@Kerria) }
+                // DB管理
+                single { DatabaseManager(this@Kerria) }
 
-            // マネージャー
-            single<AccountManager> { AccountManagerImpl() }
-            single<CurrencyManager> { CurrencyManagerImpl() }
-            single<LogManager> { LogManagerImpl() }
-            single<EconomyManager> { EconomyManagerImpl() }
-            single<ExchangeRateManager> { ExchangeRateManagerImpl() }
-            single<BankManager> { BankManagerImpl() }
-        }
+                // マネージャー
+                single<AccountManager> { AccountManagerImpl() }
+                single<CurrencyManager> { CurrencyManagerImpl() }
+                single<LogManager> { LogManagerImpl() }
+                single<EconomyManager> { EconomyManagerImpl() }
+                single<ExchangeRateManager> { ExchangeRateManagerImpl() }
+                single<BankManager> { BankManagerImpl() }
+            }
 
         // 既存の Koin がある場合はモジュールを追加、なければ新規開始
         val koin = getOrNull()
@@ -199,10 +209,15 @@ open class Kerria : SuspendingJavaPlugin(), KerriaAPI {
     }
 
     override fun getAccountManager(): AccountManager = accountManager
+
     override fun getCurrencyManager(): CurrencyManager = currencyManager
+
     override fun getEconomyManager(): EconomyManager = economyManager
+
     override fun getLogManager(): LogManager = logManager
+
     override fun getBankManager(): BankManager = bankManager
+
     override fun getExchangeRateManager(): ExchangeRateManager = exchangeRateManager
 
     /**
@@ -284,10 +299,11 @@ open class Kerria : SuspendingJavaPlugin(), KerriaAPI {
         registerPlayerTargetParser(commandManager)
 
         @Suppress("UnstableApiUsage")
-        val annotationParser = AnnotationParser(
-            commandManager,
-            CommandSourceStack::class.java,
-        )
+        val annotationParser =
+            AnnotationParser(
+                commandManager,
+                CommandSourceStack::class.java,
+            )
         annotationParser.parse(
             BalanceCommand(),
             PayCommand(),

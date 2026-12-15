@@ -20,7 +20,8 @@ import java.util.UUID
  * - `<kerria_balance_raw[:通貨][:桁数]>` 残高（数値のみ）
  * - `<kerria_currency_default>` デフォルト通貨の名前
  *
- * 通貨には通貨ID・通貨名・`default` を指定できる。桁数を指定すると、小数点以下をその桁数で切り捨てて表示する。
+ * 通貨には通貨ID・通貨名・`default` を指定できる。小数点以下は、指定した桁数（省略時は通貨の桁数）で切り捨てて表示する。
+ * 描画のたびにデータベースへ問い合わせないよう、取得元は [CachingPlaceholderBalanceSource] で包んで使う。
  *
  * MiniPlaceholders が無い環境ではこのクラスを読み込まないよう、呼び出し側でプラグインの有無を確認すること。
  */
@@ -34,30 +35,41 @@ object KerriaPlaceholders {
     /**
      * プレースホルダーを定義したエクスパンションを作成する
      *
-     * @param source 残高・通貨の取得元
+     * @param source 残高・通貨の取得元（[CachingPlaceholderBalanceSource] でなければキャッシュ付きで包む）
      * @param version エクスパンションのバージョン（プラグインのバージョン）
      * @return 未登録のエクスパンション（[Expansion.register] で登録する）
      */
-    fun create(source: PlaceholderBalanceSource, version: String): Expansion =
-        Expansion.builder(NAMESPACE)
+    fun create(
+        source: PlaceholderBalanceSource,
+        version: String,
+    ): Expansion = buildExpansion(withCache(source), version)
+
+    /** 取得元がキャッシュ付きでなければ [CachingPlaceholderBalanceSource] で包む */
+    private fun withCache(source: PlaceholderBalanceSource): PlaceholderBalanceSource =
+        source as? CachingPlaceholderBalanceSource ?: CachingPlaceholderBalanceSource(source)
+
+    /** プレースホルダーを定義したエクスパンションを組み立てる */
+    private fun buildExpansion(
+        source: PlaceholderBalanceSource,
+        version: String,
+    ): Expansion =
+        Expansion
+            .builder(NAMESPACE)
             .author("morinoparty")
             .version(version)
             .audiencePlaceholder("balance") { audience, queue, _ ->
                 text(resolveBalance(source, audience, queue, BalancePlaceholderFormatter::formatted))
-            }
-            .audiencePlaceholder("balance_raw") { audience, queue, _ ->
+            }.audiencePlaceholder("balance_raw") { audience, queue, _ ->
                 text(resolveBalance(source, audience, queue, BalancePlaceholderFormatter::raw))
-            }
-            .globalPlaceholder("currency_default") { _, _ ->
+            }.globalPlaceholder("currency_default") { _, _ ->
                 text(source.defaultCurrency()?.name ?: "")
-            }
-            .build()
+            }.build()
 
     /**
      * 引数を読み取り、対象プレイヤーの残高を表示文字列にする
      *
-     * プレイヤー以外（コンソールなど）や、通貨が見つからない場合は空文字にする。
-     * アカウントが無いプレイヤーの残高は 0 として扱う。
+     * プレイヤー以外（コンソールなど）、通貨が見つからない場合、残高の取得に失敗した場合は空文字にする。
+     * アカウントが無いプレイヤーの残高は取得元が 0 を返すため、0 として表示される。
      */
     private fun resolveBalance(
         source: PlaceholderBalanceSource,
@@ -69,15 +81,19 @@ object KerriaPlaceholders {
         // 1 つ目の引数は通貨、2 つ目の引数は桁数
         val currencyArgument = if (queue.hasNext()) queue.pop().value() else null
         val digits = BalancePlaceholderFormatter.parseDigits(if (queue.hasNext()) queue.pop().value() else null)
-        val currency = resolveCurrency(source, currencyArgument) ?: return ""
-        val balance = source.balance(playerUniqueId, currency.id) ?: BigDecimal.ZERO
-        return render(currency, balance, digits)
+        val currency = resolveCurrency(source, currencyArgument)
+        // 取得に失敗した残高を 0 と表示すると所持金が消えたように見えるため、何も表示しない
+        val balance = currency?.let { source.balance(playerUniqueId, it.id) }
+        return if (currency == null || balance == null) "" else render(currency, balance, digits)
     }
 
     /**
      * 通貨の引数から通貨を解決する（省略・`default` ならデフォルト通貨、数値なら ID、それ以外は名前）
      */
-    private fun resolveCurrency(source: PlaceholderBalanceSource, argument: String?): Currency? {
+    private fun resolveCurrency(
+        source: PlaceholderBalanceSource,
+        argument: String?,
+    ): Currency? {
         if (argument == null || argument.equals(DEFAULT_CURRENCY_ARGUMENT, ignoreCase = true)) {
             return source.defaultCurrency()
         }

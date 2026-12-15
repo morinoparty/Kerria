@@ -1,6 +1,7 @@
 package party.morino.kerria.common.database.table
 
 import org.jetbrains.exposed.v1.core.dao.id.LongIdTable
+import party.morino.kerria.common.economy.AmountScale
 
 /**
  * アカウント残高テーブルの定義
@@ -11,10 +12,12 @@ import org.jetbrains.exposed.v1.core.dao.id.LongIdTable
 object AccountBalanceTable : LongIdTable("account_balances") {
     // 対象アカウントへの外部キー
     val accountId = reference("account_id", AccountTable)
+
     // 対象通貨への外部キー
     val currencyId = reference("currency_id", CurrencyTable)
-    // 残高
-    val balance = decimal("balance", precision = 20, scale = 4)
+
+    // 残高（桁数は AmountScale と共有する）
+    val balance = decimal("balance", precision = AmountScale.PRECISION, scale = AmountScale.SCALE)
 
     init {
         uniqueIndex(accountId, currencyId)

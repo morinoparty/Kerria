@@ -18,7 +18,6 @@ class VelocityPlaceholderBalanceSource(
     private val economy: CrossServerEconomy,
     private val defaultCurrencyId: Int,
 ) : PlaceholderBalanceSource {
-
     override fun defaultCurrency(): Currency? = currencyById(defaultCurrencyId)
 
     override fun currencyById(id: Int): Currency? = runCatching { economy.currency(id) }.getOrNull()
@@ -26,6 +25,9 @@ class VelocityPlaceholderBalanceSource(
     override fun currencyByName(name: String): Currency? = runCatching { economy.currencyByName(name) }.getOrNull()
 
     // DB 接続の失敗などでプレースホルダーの描画を止めないよう、例外は null に畳み込む
-    override fun balance(playerUniqueId: UUID, currencyId: Int): BigDecimal? =
-        runCatching { economy.balanceOf(playerUniqueId, currencyId) }.getOrNull()
+    // アカウントが無い場合は 0 を返し、失敗（null）と区別する。アカウントと残高は 1 トランザクションで取得する
+    override fun balance(
+        playerUniqueId: UUID,
+        currencyId: Int,
+    ): BigDecimal? = runCatching { economy.balanceOf(playerUniqueId, currencyId) ?: BigDecimal.ZERO }.getOrNull()
 }

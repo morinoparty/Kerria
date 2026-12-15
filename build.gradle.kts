@@ -28,6 +28,8 @@ allprojects {
     apply(plugin = "java")
     apply(plugin = "org.jetbrains.dokka")
     apply(plugin = "org.jetbrains.kotlin.jvm")
+    // ルートだけでなく全モジュールのソースを ktlint の対象にする
+    apply(plugin = "org.jlleitschuh.gradle.ktlint")
 
     repositories {
         // Maven Central の Google Cloud Storage ミラー（settings.gradle.kts 参照）。429 を避けるため先に見る。
@@ -111,17 +113,19 @@ dokka {
 }
 detekt {
     toolVersion = libs.versions.detekt.get()
+    // 全サブプロジェクト（common・velocity・addons を含む）の main ソースを解析対象にする
     source.setFrom(
-        "api/src/main/java",
-        "api/src/main/kotlin",
-        "paper/src/main/java",
-        "paper/src/main/kotlin",
+        subprojects
+            .flatMap { listOf(it.file("src/main/java"), it.file("src/main/kotlin")) }
+            .filter { it.exists() },
     )
     parallel = true
     buildUponDefaultConfig = true
     allRules = true
+    config.setFrom(file("config/detekt/detekt.yml"))
     baseline = file("./detekt-baseline.xml")
     disableDefaultRuleSets = false
     debug = false
-    ignoreFailures = true
+    // 既存の指摘は detekt-baseline.xml で抑制し、新しい指摘があればビルドを失敗させる
+    ignoreFailures = false
 }

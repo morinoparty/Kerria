@@ -18,7 +18,6 @@ import java.util.UUID
  * 取引ログのDB操作を集約するリポジトリ
  */
 class TransactionLogRepository {
-
     /**
      * 取引ログを記録する
      */
@@ -31,15 +30,16 @@ class TransactionLogRepository {
         treatePluginName: String?,
         timestamp: LocalDateTime,
     ): TransactionLog {
-        val id = TransactionLogTable.insertAndGetId {
-            it[TransactionLogTable.fromAccountId] = fromAccountId
-            it[TransactionLogTable.toAccountId] = toAccountId
-            it[TransactionLogTable.currencyId] = currencyId
-            it[TransactionLogTable.amount] = amount
-            it[TransactionLogTable.message] = message
-            it[TransactionLogTable.treatePluginName] = treatePluginName
-            it[TransactionLogTable.timestamp] = timestamp
-        }
+        val id =
+            TransactionLogTable.insertAndGetId {
+                it[TransactionLogTable.fromAccountId] = fromAccountId
+                it[TransactionLogTable.toAccountId] = toAccountId
+                it[TransactionLogTable.currencyId] = currencyId
+                it[TransactionLogTable.amount] = amount
+                it[TransactionLogTable.message] = message
+                it[TransactionLogTable.treatePluginName] = treatePluginName
+                it[TransactionLogTable.timestamp] = timestamp
+            }
         return TransactionLog(
             id = id.value,
             fromAccountId = fromAccountId,
@@ -55,43 +55,42 @@ class TransactionLogRepository {
     /**
      * 指定アカウントの取引履歴を取得する（送金元 or 送金先のいずれか）
      */
-    fun findByAccountId(accountId: UUID, limit: Int, offset: Int): List<TransactionLog> {
-        return TransactionLogTable
+    fun findByAccountId(
+        accountId: UUID,
+        limit: Int,
+        offset: Int,
+    ): List<TransactionLog> =
+        TransactionLogTable
             .selectAll()
             .where {
                 (TransactionLogTable.fromAccountId eq accountId) or
                     (TransactionLogTable.toAccountId eq accountId)
-            }
-            .orderBy(TransactionLogTable.timestamp, SortOrder.DESC)
+            }.orderBy(TransactionLogTable.timestamp, SortOrder.DESC)
             .limit(limit)
             .offset(offset.toLong())
             .map { it.toTransactionLog() }
-    }
 
     /**
      * 指定日時より前の取引ログの件数を数える
      */
-    fun countOlderThan(cutoff: LocalDateTime): Long {
-        return TransactionLogTable
+    fun countOlderThan(cutoff: LocalDateTime): Long =
+        TransactionLogTable
             .selectAll()
             .where { TransactionLogTable.timestamp less cutoff }
             .count()
-    }
 
     /**
      * 指定日時より前の取引ログを削除する
      *
      * @return 削除した件数
      */
-    fun deleteOlderThan(cutoff: LocalDateTime): Int {
-        return TransactionLogTable.deleteWhere { TransactionLogTable.timestamp less cutoff }
-    }
+    fun deleteOlderThan(cutoff: LocalDateTime): Int = TransactionLogTable.deleteWhere { TransactionLogTable.timestamp less cutoff }
 
     /**
      * ResultRow を TransactionLog data class に変換する
      */
-    private fun ResultRow.toTransactionLog(): TransactionLog {
-        return TransactionLog(
+    private fun ResultRow.toTransactionLog(): TransactionLog =
+        TransactionLog(
             id = this[TransactionLogTable.id].value,
             fromAccountId = this[TransactionLogTable.fromAccountId].value,
             toAccountId = this[TransactionLogTable.toAccountId].value,
@@ -101,5 +100,4 @@ class TransactionLogRepository {
             treatePluginName = this[TransactionLogTable.treatePluginName],
             timestamp = this[TransactionLogTable.timestamp],
         )
-    }
 }

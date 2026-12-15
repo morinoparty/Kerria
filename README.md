@@ -10,6 +10,7 @@ morinoparty の Minecraft 経済プラグインです。Paper / Velocity 両対�
 | `common` | Paper/Velocity 共通コード（DBテーブル・リポジトリ・共有マネージャー・DB初期化） |
 | `paper` | Paper (Bukkit) プラグイン |
 | `velocity` | Velocity プロキシプラグイン（共有DBによるクロスサーバー残高・送金） |
+| `addons/quickshop-hikari` | QuickShop-Hikari 連携アドオン（独立したプラグイン JAR） |
 
 ## 技術スタック
 
@@ -32,12 +33,17 @@ morinoparty の Minecraft 経済プラグインです。Paper / Velocity 両対�
 ## ビルド
 
 ```bash
-# Gradle ビルド
+# Gradle ビルド（ユニットテストも実行）
+./gradlew build
+
+# テストを省略した高速ビルド（CI はテスト・ktlint・detekt を含む ./gradlew build を実行）
 ./gradlew build -x test
 
-# または Task を使用
+# または Task を使用（clean + ユニットテスト込みのビルド）
 task build
 ```
+
+ゲーム内テスト（`:paper:gameTest`）は fukurou で Paper サーバーを起動して実行します。通常は CI（`game_test.yml`）で実行されます。
 
 ## 開発サーバー起動
 
@@ -64,7 +70,7 @@ task docs
 
 | コマンド | 説明 |
 |---------|------|
-| `task build` | 全モジュールをビルド |
+| `task build` | 全モジュールをビルド（clean + ユニットテスト） |
 | `task run` | Paper 開発サーバーを起動 |
 | `task docs` | ドキュメント開発サーバーを起動 |
 | `task check` | フォーマット + ビルド |
@@ -75,6 +81,7 @@ task docs
 | ワークフロー | トリガー | 説明 |
 |-------------|---------|------|
 | `check_pull_request.yml` | Pull Request | ビルドチェック |
+| `game_test.yml` | Pull Request / workflow_dispatch | fukurou によるゲーム内テスト（`:paper:gameTest`） |
 | `preview.yml` | Pull Request | プレビュービルド・S3 アップロード・PR コメント |
 | `upload.yml` | Release published | GitHub Release にJAR をアップロード |
 | `release.yml` | Push to main | Release Drafter でドラフトリリース作成 |

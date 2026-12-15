@@ -8,8 +8,9 @@ package party.morino.kerria.paper.commands.target
  *
  * @property input コマンドに入力された文字列（例: "_NIKOMARU", "@a[distance=..10]"）
  */
-data class PlayerTarget(val input: String) {
-
+data class PlayerTarget(
+    val input: String,
+) {
     /** 入力がエンティティセレクタ（`@` で始まる）かどうか */
     val isSelector: Boolean
         get() = input.startsWith("@")

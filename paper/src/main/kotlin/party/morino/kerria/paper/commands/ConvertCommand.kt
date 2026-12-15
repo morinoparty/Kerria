@@ -10,6 +10,7 @@ import party.morino.kerria.api.KerriaAPI
 import party.morino.kerria.api.economy.ExchangeRateManager
 import party.morino.kerria.api.error.KerriaError
 import party.morino.kerria.api.files.MessageManager
+import party.morino.kerria.common.economy.AmountScale
 import java.math.BigDecimal
 
 /**
@@ -22,7 +23,6 @@ import java.math.BigDecimal
  */
 @Command("kerria")
 class ConvertCommand : KoinComponent {
-
     private val api: KerriaAPI by inject()
     private val exchangeRateManager: ExchangeRateManager by inject()
     private val messages: MessageManager by inject()
@@ -42,38 +42,42 @@ class ConvertCommand : KoinComponent {
             return
         }
 
-        // 金額バリデーション
-        if (amount <= 0) {
+        // 金額バリデーション（NaN・無限大は BigDecimal に変換できないため併せて拒否する）
+        if (!amount.isFinite() || amount <= 0) {
             sender.sendMessage(messages.get("common.invalid-amount"))
             return
         }
 
         // 変換元通貨を名前から取得
-        val from = api.getCurrencyManager().getCurrencyByName(fromCurrency).getOrNull() ?: run {
-            sender.sendMessage(messages.get("currency.not-found", "name" to fromCurrency))
-            return
-        }
+        val from =
+            api.getCurrencyManager().getCurrencyByName(fromCurrency).getOrNull() ?: run {
+                sender.sendMessage(messages.get("currency.not-found", "name" to fromCurrency))
+                return
+            }
 
         // 変換先通貨を名前から取得
-        val to = api.getCurrencyManager().getCurrencyByName(toCurrency).getOrNull() ?: run {
-            sender.sendMessage(messages.get("currency.not-found", "name" to toCurrency))
-            return
-        }
+        val to =
+            api.getCurrencyManager().getCurrencyByName(toCurrency).getOrNull() ?: run {
+                sender.sendMessage(messages.get("currency.not-found", "name" to toCurrency))
+                return
+            }
 
         // アカウントを取得
-        val account = api.getAccountManager().getAccount(sender.uniqueId).getOrNull() ?: run {
-            sender.sendMessage(messages.get("common.account-not-found"))
-            return
-        }
+        val account =
+            api.getAccountManager().getAccount(sender.uniqueId).getOrNull() ?: run {
+                sender.sendMessage(messages.get("common.account-not-found"))
+                return
+            }
 
-        // 通貨変換を実行
+        // 通貨変換を実行する。金額の切り捨て・変換後 0 の拒否は ExchangeRateManager 側で行う
         val bigAmount = BigDecimal.valueOf(amount)
         exchangeRateManager.convert(account.accountId, from.id, to.id, bigAmount).fold(
             ifLeft = { error ->
                 sender.sendMessage(messages.get("convert.failed", "error" to (error.message ?: "")))
             },
             ifRight = { convertedAmount ->
-                val fromFormatted = from.format(bigAmount)
+                // 実際に引き落とされた金額（DB の桁数で切り捨て後）を表示する
+                val fromFormatted = from.format(AmountScale.normalize(bigAmount))
                 val toFormatted = to.format(convertedAmount)
                 sender.sendMessage(
                     messages.get("convert.success", "from" to fromFormatted, "to" to toFormatted),
@@ -94,14 +98,16 @@ class ConvertCommand : KoinComponent {
         val sender = stack.sender
 
         // 通貨を名前から取得
-        val from = api.getCurrencyManager().getCurrencyByName(fromCurrency).getOrNull() ?: run {
-            sender.sendMessage(messages.get("currency.not-found", "name" to fromCurrency))
-            return
-        }
-        val to = api.getCurrencyManager().getCurrencyByName(toCurrency).getOrNull() ?: run {
-            sender.sendMessage(messages.get("currency.not-found", "name" to toCurrency))
-            return
-        }
+        val from =
+            api.getCurrencyManager().getCurrencyByName(fromCurrency).getOrNull() ?: run {
+                sender.sendMessage(messages.get("currency.not-found", "name" to fromCurrency))
+                return
+            }
+        val to =
+            api.getCurrencyManager().getCurrencyByName(toCurrency).getOrNull() ?: run {
+                sender.sendMessage(messages.get("currency.not-found", "name" to toCurrency))
+                return
+            }
 
         // レートを設定
         val bigRate = BigDecimal.valueOf(rate)
@@ -133,23 +139,26 @@ class ConvertCommand : KoinComponent {
         val sender = stack.sender
 
         // 通貨を名前から取得
-        val from = api.getCurrencyManager().getCurrencyByName(fromCurrency).getOrNull() ?: run {
-            sender.sendMessage(messages.get("currency.not-found", "name" to fromCurrency))
-            return
-        }
-        val to = api.getCurrencyManager().getCurrencyByName(toCurrency).getOrNull() ?: run {
-            sender.sendMessage(messages.get("currency.not-found", "name" to toCurrency))
-            return
-        }
+        val from =
+            api.getCurrencyManager().getCurrencyByName(fromCurrency).getOrNull() ?: run {
+                sender.sendMessage(messages.get("currency.not-found", "name" to fromCurrency))
+                return
+            }
+        val to =
+            api.getCurrencyManager().getCurrencyByName(toCurrency).getOrNull() ?: run {
+                sender.sendMessage(messages.get("currency.not-found", "name" to toCurrency))
+                return
+            }
 
         // レートを削除（存在しない場合は専用のメッセージを表示する）
         exchangeRateManager.deleteRate(from.id, to.id).fold(
             ifLeft = { error ->
-                val message = if (error is KerriaError.CurrencyNotFound) {
-                    messages.get("rate.delete.not-found", "from" to from.name, "to" to to.name)
-                } else {
-                    messages.get("rate.delete.failed", "error" to (error.message ?: ""))
-                }
+                val message =
+                    if (error is KerriaError.CurrencyNotFound) {
+                        messages.get("rate.delete.not-found", "from" to from.name, "to" to to.name)
+                    } else {
+                        messages.get("rate.delete.failed", "error" to (error.message ?: ""))
+                    }
                 sender.sendMessage(message)
             },
             ifRight = {
@@ -165,19 +174,24 @@ class ConvertCommand : KoinComponent {
         val sender = stack.sender
 
         // 設定済みの全レートを取得
-        val rates = exchangeRateManager.getAllRates().getOrNull() ?: run {
-            sender.sendMessage(messages.get("rate.list.failed"))
-            return
-        }
+        val rates =
+            exchangeRateManager.getAllRates().getOrNull() ?: run {
+                sender.sendMessage(messages.get("rate.list.failed"))
+                return
+            }
         if (rates.isEmpty()) {
             sender.sendMessage(messages.get("rate.list.empty"))
             return
         }
 
         // 通貨IDから通貨名を引くためのマップを構築（毎行のDBアクセスを避ける）
-        val currencyNameById = api.getCurrencyManager().getAllCurrencies().getOrNull()
-            .orEmpty()
-            .associate { it.id to it.name }
+        val currencyNameById =
+            api
+                .getCurrencyManager()
+                .getAllCurrencies()
+                .getOrNull()
+                .orEmpty()
+                .associate { it.id to it.name }
 
         sender.sendMessage(messages.get("rate.list.header", "count" to rates.size.toString()))
         rates.forEach { rate ->

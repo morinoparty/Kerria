@@ -9,7 +9,6 @@ import org.bukkit.Bukkit
  * Vault API 経由で操作を実行した外部プラグインを特定する。
  */
 object CallerPluginIdentifier {
-
     // Kerria自身のClassLoaderを保持
     private val kerriaClassLoader: ClassLoader = CallerPluginIdentifier::class.java.classLoader
 
@@ -23,10 +22,14 @@ object CallerPluginIdentifier {
      */
     fun identify(): String? {
         // 現在登録されている全プラグインのClassLoaderとプラグイン名のマッピング
-        val pluginsByClassLoader = Bukkit.getPluginManager().plugins
-            .associate { it.javaClass.classLoader to it.name }
+        val pluginsByClassLoader =
+            Bukkit
+                .getPluginManager()
+                .plugins
+                .associate { it.javaClass.classLoader to it.name }
 
-        return StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE)
+        return StackWalker
+            .getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE)
             .walk { frames ->
                 frames
                     // 各フレームのClassLoaderを取得

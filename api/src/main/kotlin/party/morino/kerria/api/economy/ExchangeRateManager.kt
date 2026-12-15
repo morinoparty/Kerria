@@ -10,7 +10,6 @@ import java.math.BigDecimal
  * レートの取得・設定・削除の機能を提供します。
  */
 interface ExchangeRateManager {
-
     /**
      * 通貨ペアの為替レートを取得する
      *
@@ -18,7 +17,10 @@ interface ExchangeRateManager {
      * @param toCurrencyId 変換先通貨ID
      * @return 為替レート、もしくはエラー
      */
-    fun getRate(fromCurrencyId: Int, toCurrencyId: Int): Either<KerriaError, BigDecimal>
+    fun getRate(
+        fromCurrencyId: Int,
+        toCurrencyId: Int,
+    ): Either<KerriaError, BigDecimal>
 
     /**
      * 為替レートを設定する（既存の場合は更新）
@@ -28,7 +30,11 @@ interface ExchangeRateManager {
      * @param rate 為替レート
      * @return 成功時はUnit、失敗時はエラー
      */
-    fun setRate(fromCurrencyId: Int, toCurrencyId: Int, rate: BigDecimal): Either<KerriaError, Unit>
+    fun setRate(
+        fromCurrencyId: Int,
+        toCurrencyId: Int,
+        rate: BigDecimal,
+    ): Either<KerriaError, Unit>
 
     /**
      * 通貨ペアの為替レートを削除する
@@ -37,7 +43,10 @@ interface ExchangeRateManager {
      * @param toCurrencyId 変換先通貨ID
      * @return 成功時はUnit、レートが存在しない場合は[KerriaError.CurrencyNotFound]、その他の失敗時はエラー
      */
-    fun deleteRate(fromCurrencyId: Int, toCurrencyId: Int): Either<KerriaError, Unit>
+    fun deleteRate(
+        fromCurrencyId: Int,
+        toCurrencyId: Int,
+    ): Either<KerriaError, Unit>
 
     /**
      * 設定されている全ての為替レートを取得する

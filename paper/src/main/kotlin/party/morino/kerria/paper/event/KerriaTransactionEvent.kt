@@ -12,6 +12,11 @@ import java.util.UUID
  *
  * キャンセル可能。キャンセルされた場合、操作は実行されない。
  *
+ * 経済操作を呼び出したスレッドでそのまま発火するため、非同期スレッドで発火することがある
+ * （Kerria 自身のコマンドは非同期で実行され、Vault 経由の呼び出し元も非同期の場合がある）。
+ * その場合 [isAsynchronous] は true になる。リスナーでワールド・プレイヤー・スコアボードなど
+ * Bukkit API を操作する場合は、`Bukkit.getScheduler().runTask` などでメインスレッドに移すこと。
+ *
  * @property type 取引の種類
  * @property fromAccountId 送金元アカウントID
  * @property toAccountId 送金先アカウントID
@@ -26,8 +31,8 @@ class KerriaTransactionEvent(
     val currencyId: Int,
     val amount: BigDecimal,
     val callerPluginName: String?,
-) : Event(!Bukkit.isPrimaryThread()), Cancellable {
-
+) : Event(!Bukkit.isPrimaryThread()),
+    Cancellable {
     private var cancelled = false
 
     override fun isCancelled(): Boolean = cancelled

@@ -16,10 +16,11 @@ object ShopTradeMessageFactory {
      * @param trade 取引の内容
      * @return 取引ログに記録するメッセージ（プレーンテキスト）
      */
-    fun create(trade: ShopTrade): String = when (trade.type) {
-        ShopTradeType.PURCHASE ->
-            "$PREFIX${trade.purchaserName} が ${trade.ownerName} のショップで ${trade.itemName} ×${trade.amount} を購入"
-        ShopTradeType.SALE ->
-            "$PREFIX${trade.purchaserName} が ${trade.ownerName} のショップに ${trade.itemName} ×${trade.amount} を売却"
-    }
+    fun create(trade: ShopTrade): String =
+        when (trade.type) {
+            ShopTradeType.PURCHASE ->
+                "$PREFIX${trade.purchaserName} が ${trade.ownerName} のショップで ${trade.itemName} ×${trade.amount} を購入"
+            ShopTradeType.SALE ->
+                "$PREFIX${trade.purchaserName} が ${trade.ownerName} のショップに ${trade.itemName} ×${trade.amount} を売却"
+        }
 }

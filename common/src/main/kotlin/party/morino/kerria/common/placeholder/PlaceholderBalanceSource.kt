@@ -39,7 +39,10 @@ interface PlaceholderBalanceSource {
      *
      * @param playerUniqueId プレイヤーの Minecraft UUID
      * @param currencyId 通貨ID
-     * @return 残高。アカウントが無い・取得に失敗した場合は null
+     * @return 残高。アカウントが無い場合は 0、取得に失敗した場合は null
      */
-    fun balance(playerUniqueId: UUID, currencyId: Int): BigDecimal?
+    fun balance(
+        playerUniqueId: UUID,
+        currencyId: Int,
+    ): BigDecimal?
 }

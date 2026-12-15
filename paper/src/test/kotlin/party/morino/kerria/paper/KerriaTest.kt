@@ -16,7 +16,6 @@ import org.mockbukkit.mockbukkit.ServerMock
 class KerriaTest :
     BeforeAllCallback,
     AfterAllCallback {
-
     companion object {
         lateinit var server: ServerMock
         lateinit var plugin: Kerria
@@ -27,9 +26,10 @@ class KerriaTest :
         server = MockBukkit.mock()
 
         // テスト用の Koin モジュールを設定
-        val appModule = module {
-            single<ServerMock> { server }
-        }
+        val appModule =
+            module {
+                single<ServerMock> { server }
+            }
 
         // Koin が未初期化の場合のみ開始
         getOrNull() ?: GlobalContext.startKoin {

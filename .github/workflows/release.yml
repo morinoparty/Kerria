@@ -4,15 +4,31 @@ on:
   push:
     branches:
       - main
+  # PR ではタイトル・ブランチ・変更ファイルからラベルを付ける（autolabeler のみ）
+  pull_request:
+    types: [opened, reopened, synchronize, edited]
 
 permissions:
   contents: write
-  pull-requests: read
+  pull-requests: write
 
 jobs:
+  # main への push では下書きリリースだけを更新する
   release-drafter:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - uses: release-drafter/release-drafter@d1a19e60e81a7e650d00a7de9277f87e439117ea # v7.11.0
         with:
           publish: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # PR ではラベル付けだけを行う
+  autolabeler:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: release-drafter/release-drafter/autolabeler@d1a19e60e81a7e650d00a7de9277f87e439117ea # v7.11.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

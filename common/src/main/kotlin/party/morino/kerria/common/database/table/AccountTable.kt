@@ -20,8 +20,10 @@ object AccountTable : IdTable<UUID>("accounts") {
 
     // アカウント種別（PLAYER / SERVER / PLUGIN / SYSTEM）
     val accountType = varchar("account_type", 16).default("PLAYER")
+
     // プレイヤーのUUID（PLAYERの場合のみ、一意）
     val playerUniqueId = varchar("player_unique_id", 36).nullable().uniqueIndex()
+
     // アカウント名（プレイヤー名またはサービス名）
     val name = varchar("name", 128).nullable()
 }

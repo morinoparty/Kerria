@@ -1,0 +1,8 @@
+# Kerria の detekt 設定（デフォルト設定 + allRules に対する上書き）
+comments:
+  # KDoc は日本語で書くため、英語の文末記号を前提とするルールは無効にする
+  EndOfSentenceFormat:
+    active: false
+  # private 関数にも KDoc を書く方針のため無効にする
+  DocumentationOverPrivateFunction:
+    active: false

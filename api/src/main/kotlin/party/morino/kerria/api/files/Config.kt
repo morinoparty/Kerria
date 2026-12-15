@@ -31,13 +31,13 @@ data class Config(
 
 @Serializable
 data class DatabaseConfig(
-    val mode : String = "sqlite",
-    val host : String = "localhost",
-    val port : Int = 5432,
-    val database : String = "kerria",
-    val username : String = "user",
-    val password : String = "password",
-    val pool : ConnectionPoolConfig = ConnectionPoolConfig()
+    val mode: String = "sqlite",
+    val host: String = "localhost",
+    val port: Int = 5432,
+    val database: String = "kerria",
+    val username: String = "user",
+    val password: String = "password",
+    val pool: ConnectionPoolConfig = ConnectionPoolConfig(),
 )
 
 /**
@@ -51,13 +51,12 @@ data class DatabaseConfig(
  */
 @Serializable
 data class ConnectionPoolConfig(
-    val maximumPoolSize : Int = 10,
-    val minimumIdle : Int = 2,
-    val connectionTimeout : Long = 30000,
-    val idleTimeout : Long = 600000,
-    val maxLifetime : Long = 1800000,
+    val maximumPoolSize: Int = 10,
+    val minimumIdle: Int = 2,
+    val connectionTimeout: Long = 30000,
+    val idleTimeout: Long = 600000,
+    val maxLifetime: Long = 1800000,
 )
-
 
 /**
  * 経済機能の設定を表現するデータクラス
@@ -70,6 +69,6 @@ data class ConnectionPoolConfig(
  */
 @Serializable
 data class EconomyConfig(
-    val initialBalance : Double = 0.0,
-    val defaultCurrencyId : Int = 1,
+    val initialBalance: Double = 0.0,
+    val defaultCurrencyId: Int = 1,
 )

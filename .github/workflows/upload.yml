@@ -43,9 +43,9 @@ jobs:
         run: |
           sed -i "s/VersionPlaceholder/${{ env.PLUGIN_VERSION }}/" ./gradle.properties
 
-      # 並列ビルド
+      # 並列ビルド（テストが失敗した JAR はリリースに添付しない）
       - name: Build with Gradle (parallel)
-        run: ./gradlew build -x test --parallel
+        run: ./gradlew build --parallel
 
       # ファイル名を変更
       - name: Rename artifacts

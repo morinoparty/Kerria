@@ -18,7 +18,6 @@ import party.morino.kerria.api.error.KerriaError
  * [get] の引数として名前と値のペアで渡します。
  */
 interface MessageManager {
-
     /**
      * メッセージキーとプレースホルダから翻訳可能な [Component] を生成する
      *
@@ -30,7 +29,10 @@ interface MessageManager {
      * @param placeholders プレースホルダ名と値のペア（例: "player" to "Steve"）
      * @return 翻訳可能なコンポーネント、もしくは欠落キーのフォールバック
      */
-    fun get(key: String, vararg placeholders: Pair<String, String>): Component
+    fun get(
+        key: String,
+        vararg placeholders: Pair<String, String>,
+    ): Component
 
     /**
      * メッセージキーと、装飾済みコンポーネントを含むプレースホルダから翻訳可能な [Component] を生成する

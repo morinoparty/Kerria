@@ -43,7 +43,11 @@ val generateAddonLibraries by tasks.registering {
     inputs.property("libraries", libraries)
     outputs.dir(outputDirectory)
     doLast {
-        outputDirectory.get().file("addon-libraries.txt").asFile.writeText(libraries.get().joinToString("\n"))
+        outputDirectory
+            .get()
+            .file("addon-libraries.txt")
+            .asFile
+            .writeText(libraries.get().joinToString("\n"))
     }
 }
 

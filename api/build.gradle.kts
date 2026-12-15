@@ -20,7 +20,8 @@ publishing {
 }
 
 dependencies {
-    implementation(libs.arrow.core)
+    // 公開 API の戻り値（Either）に使うため、利用側のコンパイルクラスパスにも載せる
+    api(libs.arrow.core)
     implementation(libs.arrow.fx.coroutines)
 
     implementation(kotlin("stdlib-jdk8"))

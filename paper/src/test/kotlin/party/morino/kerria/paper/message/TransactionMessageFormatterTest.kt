@@ -10,7 +10,6 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class TransactionMessageFormatterTest {
-
     /** コンポーネントをプレーンテキストへ変換する */
     private fun plain(component: Component): String = PlainTextComponentSerializer.plainText().serialize(component)
 

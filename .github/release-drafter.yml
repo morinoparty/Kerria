@@ -1,51 +1,85 @@
 name-template: 'v$RESOLVED_VERSION'
 tag-template: 'v$RESOLVED_VERSION'
+# カテゴリとバージョンの判定には .github/labels.json に定義済みのラベルだけを使う
 categories:
+  - title: '💥 Breaking Changes'
+    labels:
+      - 'breaking'
+  - title: '🚀 Features'
+    labels:
+      - 'enhancement'
+  - title: '🐛 Bug Fixes'
+    labels:
+      - 'bug'
+  - title: '🔒 Security'
+    labels:
+      - 'security'
+  - title: '♻️ Refactoring'
+    labels:
+      - 'refactor'
+  - title: '📝 Documentation'
+    labels:
+      - 'document'
+  - title: '🧰 Maintenance'
+    labels:
+      - 'chore'
   - title: '⬆️ Dependencies'
     collapse-after: 3
     labels:
       - 'dependencies'
-  - title: '🚀 Features'
-    labels:
-      - 'feature'
-      - 'enhancement'
-  - title: '🐛 Bug Fixes'
-    labels:
-      - 'fix'
-      - 'bugfix'
-      - 'bug'
-  - title: '🧰 Maintenance'
-    label: 'chore'
 exclude-labels:
   - 'skip-changelog'
+# PR タイトル先頭の gitmoji・ブランチ名・変更ファイルからラベルを付ける。
+# 異体字セレクタ (U+FE0F) の有無に関わらず一致するよう、絵文字の基底文字だけで判定する
 autolabeler:
-  - label: 'documentation'
-    files:
-      - '*.md'
-    branch:
-      - '/docs{0,1}\/.+/'
-  - label: 'bug'
-    branch:
-      - '/fix\/.+/'
+  - label: 'breaking'
     title:
-      - '/fix/i'
+      - '/^💥/'
   - label: 'enhancement'
     branch:
-      - '/feature\/.+/'
-    body:
-      - '/JIRA-[0-9]{1,4}/'
+      - '/^feature\/.+/'
+    title:
+      - '/^(✨|💄|⚡)/'
+  - label: 'bug'
+    branch:
+      - '/^fix\/.+/'
+    title:
+      - '/^(🐛|🚑)/'
+  - label: 'security'
+    title:
+      - '/^🔒/'
+  - label: 'document'
+    branch:
+      - '/^docs?\/.+/'
+    title:
+      - '/^📝/'
+  - label: 'refactor'
+    branch:
+      - '/^refactor\/.+/'
+    title:
+      - '/^♻/'
+  - label: 'chore'
+    branch:
+      - '/^chore\/.+/'
+    title:
+      - '/^(🔧|🔨|👷|💚|🙈|🔥|📦)/'
 change-template: '- $TITLE @$AUTHOR (#$NUMBER)'
 change-title-escapes: '\<*_&' # You can add # and @ to disable mentions, and add ` to disable code blocks.
 version-resolver:
   major:
     labels:
-      - 'major'
+      - 'breaking'
   minor:
     labels:
-      - 'minor'
+      - 'enhancement'
   patch:
     labels:
-      - 'patch'
+      - 'bug'
+      - 'chore'
+      - 'document'
+      - 'refactor'
+      - 'security'
+      - 'dependencies'
   default: patch
 template: |
   ## Changes

@@ -9,6 +9,7 @@ import org.koin.core.component.inject
 import party.morino.kerria.api.KerriaAPI
 import party.morino.kerria.api.files.ConfigManager
 import party.morino.kerria.api.files.MessageManager
+import party.morino.kerria.common.economy.AmountScale
 
 /**
  * 通貨管理コマンド
@@ -22,7 +23,6 @@ import party.morino.kerria.api.files.MessageManager
  */
 @Command("kerria currency")
 class CurrencyCommand : KoinComponent {
-
     private val api: KerriaAPI by inject()
     private val messages: MessageManager by inject()
     private val configManager: ConfigManager by inject()
@@ -37,6 +37,12 @@ class CurrencyCommand : KoinComponent {
         @Default("2") decimals: Int,
     ) {
         val sender = stack.sender
+
+        // 小数桁数は金額カラムの桁数（0〜4）に収まる値のみ許可する
+        if (!AmountScale.isValidFractionalDigits(decimals)) {
+            sender.sendMessage(invalidDecimalsMessage())
+            return
+        }
 
         // デフォルトフォーマット: "100 円" のような形式
         val format = "%amount% $name"
@@ -62,38 +68,45 @@ class CurrencyCommand : KoinComponent {
     @Command("edit <name> <property> <newValue>")
     @Permission("kerria.admin.currency")
     @Suppress("UnstableApiUsage")
-    fun edit(stack: CommandSourceStack, name: String, property: String, newValue: String) {
+    fun edit(
+        stack: CommandSourceStack,
+        name: String,
+        property: String,
+        newValue: String,
+    ) {
         val sender = stack.sender
 
         // 対象の通貨を名前から取得する
-        val currency = api.getCurrencyManager().getCurrencyByName(name).getOrNull() ?: run {
-            sender.sendMessage(messages.get("currency.not-found", "name" to name))
-            return
-        }
-
-        // 指定されたプロパティに応じて更新後の通貨を組み立てる（不正な場合は null）
-        val updated = when (property.lowercase()) {
-            "name" -> currency.copy(name = newValue)
-            "plural" -> currency.copy(plural = newValue)
-            "symbol" -> currency.copy(symbol = newValue)
-            "format" -> currency.copy(format = newValue)
-            "fractionaldigits", "decimals" -> {
-                // 小数桁数は 0 以上の整数のみ許可する
-                val digits = newValue.toIntOrNull()
-                if (digits == null || digits < 0) {
-                    sender.sendMessage(messages.get("currency.edit.invalid-decimals"))
-                    return
-                }
-                currency.copy(fractionalDigits = digits)
-            }
-            "thousandsseparator" -> currency.copy(thousandsSeparator = newValue)
-            "decimalseparator" -> currency.copy(decimalSeparator = newValue)
-            else -> {
-                sender.sendMessage(messages.get("currency.edit.unknown-property", "property" to property))
-                sender.sendMessage(messages.get("currency.edit.available-properties"))
+        val currency =
+            api.getCurrencyManager().getCurrencyByName(name).getOrNull() ?: run {
+                sender.sendMessage(messages.get("currency.not-found", "name" to name))
                 return
             }
-        }
+
+        // 指定されたプロパティに応じて更新後の通貨を組み立てる（不正な場合は null）
+        val updated =
+            when (property.lowercase()) {
+                "name" -> currency.copy(name = newValue)
+                "plural" -> currency.copy(plural = newValue)
+                "symbol" -> currency.copy(symbol = newValue)
+                "format" -> currency.copy(format = newValue)
+                "fractionaldigits", "decimals" -> {
+                    // 小数桁数は金額カラムの桁数（0〜4）に収まる整数のみ許可する
+                    val digits = newValue.toIntOrNull()
+                    if (digits == null || !AmountScale.isValidFractionalDigits(digits)) {
+                        sender.sendMessage(invalidDecimalsMessage())
+                        return
+                    }
+                    currency.copy(fractionalDigits = digits)
+                }
+                "thousandsseparator" -> currency.copy(thousandsSeparator = newValue)
+                "decimalseparator" -> currency.copy(decimalSeparator = newValue)
+                else -> {
+                    sender.sendMessage(messages.get("currency.edit.unknown-property", "property" to property))
+                    sender.sendMessage(messages.get("currency.edit.available-properties"))
+                    return
+                }
+            }
 
         api.getCurrencyManager().updateCurrency(updated).fold(
             ifLeft = { error ->
@@ -110,17 +123,25 @@ class CurrencyCommand : KoinComponent {
         )
     }
 
+    /** 小数桁数が範囲外のときのメッセージ（上限は金額カラムの桁数） */
+    private fun invalidDecimalsMessage() =
+        messages.get("currency.edit.invalid-decimals", "max" to AmountScale.MAX_FRACTIONAL_DIGITS.toString())
+
     @Command("default <name>")
     @Permission("kerria.admin.currency")
     @Suppress("UnstableApiUsage")
-    fun default(stack: CommandSourceStack, name: String) {
+    fun default(
+        stack: CommandSourceStack,
+        name: String,
+    ) {
         val sender = stack.sender
 
         // 変更先の通貨を名前から取得する
-        val currency = api.getCurrencyManager().getCurrencyByName(name).getOrNull() ?: run {
-            sender.sendMessage(messages.get("currency.not-found", "name" to name))
-            return
-        }
+        val currency =
+            api.getCurrencyManager().getCurrencyByName(name).getOrNull() ?: run {
+                sender.sendMessage(messages.get("currency.not-found", "name" to name))
+                return
+            }
 
         // 通貨の情報（名前・記号など）はDBにあるため、設定ファイルにはIDだけを書き込む
         val config = configManager.getConfig()
@@ -140,14 +161,18 @@ class CurrencyCommand : KoinComponent {
     @Command("delete <name>")
     @Permission("kerria.admin.currency")
     @Suppress("UnstableApiUsage")
-    fun delete(stack: CommandSourceStack, name: String) {
+    fun delete(
+        stack: CommandSourceStack,
+        name: String,
+    ) {
         val sender = stack.sender
 
         // 通貨名から通貨を取得
-        val currency = api.getCurrencyManager().getCurrencyByName(name).getOrNull() ?: run {
-            sender.sendMessage(messages.get("currency.not-found", "name" to name))
-            return
-        }
+        val currency =
+            api.getCurrencyManager().getCurrencyByName(name).getOrNull() ?: run {
+                sender.sendMessage(messages.get("currency.not-found", "name" to name))
+                return
+            }
 
         api.getCurrencyManager().deleteCurrency(currency.id).fold(
             ifLeft = { error ->
@@ -165,10 +190,11 @@ class CurrencyCommand : KoinComponent {
     fun list(stack: CommandSourceStack) {
         val sender = stack.sender
 
-        val currencies = api.getCurrencyManager().getAllCurrencies().getOrNull() ?: run {
-            sender.sendMessage(messages.get("currency.list.failed"))
-            return
-        }
+        val currencies =
+            api.getCurrencyManager().getAllCurrencies().getOrNull() ?: run {
+                sender.sendMessage(messages.get("currency.list.failed"))
+                return
+            }
 
         if (currencies.isEmpty()) {
             sender.sendMessage(messages.get("currency.list.empty"))
@@ -192,13 +218,17 @@ class CurrencyCommand : KoinComponent {
     @Command("info <name>")
     @Permission("kerria.admin.currency")
     @Suppress("UnstableApiUsage")
-    fun info(stack: CommandSourceStack, name: String) {
+    fun info(
+        stack: CommandSourceStack,
+        name: String,
+    ) {
         val sender = stack.sender
 
-        val currency = api.getCurrencyManager().getCurrencyByName(name).getOrNull() ?: run {
-            sender.sendMessage(messages.get("currency.not-found", "name" to name))
-            return
-        }
+        val currency =
+            api.getCurrencyManager().getCurrencyByName(name).getOrNull() ?: run {
+                sender.sendMessage(messages.get("currency.not-found", "name" to name))
+                return
+            }
 
         sender.sendMessage(messages.get("currency.info.header"))
         sender.sendMessage(messages.get("currency.info.id", "id" to currency.id.toString()))

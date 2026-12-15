@@ -18,7 +18,6 @@ import kotlin.test.assertTrue
 
 @ExtendWith(KerriaTest::class)
 class KerriaTransactionCompletedEventTest : KoinTest {
-
     private val accountManager: AccountManager by inject()
     private val economyManager: EconomyManager by inject()
 

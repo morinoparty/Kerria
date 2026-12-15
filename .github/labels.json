@@ -78,6 +78,11 @@
       "name": "security",
       "color": "#EE0701",
       "description": "種別: セキュリティ関連"
+    },
+    {
+      "name": "breaking",
+      "color": "#B60205",
+      "description": "種別: 破壊的変更"
     }
 ]
   

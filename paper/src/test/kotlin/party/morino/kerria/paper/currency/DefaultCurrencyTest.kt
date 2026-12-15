@@ -20,7 +20,6 @@ import kotlin.test.assertTrue
  */
 @ExtendWith(KerriaTest::class)
 class DefaultCurrencyTest : KoinTest {
-
     private val configManager: ConfigManager by inject()
     private val currencyManager: CurrencyManager by inject()
 
