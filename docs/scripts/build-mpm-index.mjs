@@ -154,7 +154,7 @@ for (const { platform, plugins, children } of indexes) {
     const index = {
         $schema: REPOSITORY_INDEX_SCHEMA,
         schemaVersion: 1,
-        name: "Kerria",
+        name: "moripa:kerria",
         generated,
         plugins,
         children,
