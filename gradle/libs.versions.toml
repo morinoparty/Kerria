@@ -67,7 +67,7 @@ vault-api = { group = "com.github.MilkBowl", name = "vaultAPI", version = "1.7.1
 # MiniPlaceholders 連携（Paper / Velocity。実行時は MiniPlaceholders プラグインが提供する）
 miniplaceholders-api = { group = "io.github.miniplaceholders", name = "miniplaceholders-api", version = "3.2.0" }
 # QuickShop-Hikari 連携アドオン用（codemc リポジトリで配布）
-quickshop-api = { group = "com.ghostchu", name = "quickshop-api", version = "6.3.0.0" }
+quickshop-api = { group = "com.ghostchu", name = "quickshop-api", version = "6.3.0.5" }
 velocity-api = { group = "com.velocitypowered", name = "velocity-api", version = "4.4.1" }
 
 mockk = { group = "io.mockk", name = "mockk", version.ref = "mockk" }
